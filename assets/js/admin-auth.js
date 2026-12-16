@@ -1,16 +1,17 @@
 
 import {
     API_BASE_URL,
-    API_PREFIX,
-    ADMIN_ROLES,
-    STORAGE_KEYS
+    ADMIN_ROLES
 } from "./utils/constants.js";
 
 let accessToken = null;
 let currentUser = null;
 let refreshPromise = null;
 
-const AUTH_ENDPOINT = `${API_PREFIX}/auth`;
+// API_BASE_URL already contains /api/v1.
+// Never append /api/v1 a second time.
+const AUTH_ENDPOINT = "/auth";
+const ADMIN_LOGIN_ENDPOINT = "/admin/login";
 
 function getApiUrl(path) {
     return `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
@@ -24,7 +25,9 @@ async function authRequest(path, options = {}) {
             "Content-Type": "application/json",
             ...(options.headers || {})
         },
-        body: options.body ? JSON.stringify(options.body) : undefined
+        body: options.body
+            ? JSON.stringify(options.body)
+            : undefined
     });
 
     let result = {};
@@ -36,11 +39,16 @@ async function authRequest(path, options = {}) {
     }
 
     if (!response.ok || result.success === false) {
-        throw new Error(
+        const error = new Error(
             result.error?.message ||
             result.message ||
             "Authentication request failed."
         );
+
+        error.status = response.status;
+        error.code = result.error?.code || "AUTHENTICATION_FAILED";
+
+        throw error;
     }
 
     return result;
@@ -50,14 +58,25 @@ function extractData(response) {
     return response?.data || {};
 }
 
+function getUserRole(user) {
+    return String(
+        user?.role ||
+        user?.account?.role ||
+        ""
+    ).toLowerCase();
+}
+
 function isAuthorizedRole(role) {
-    return ADMIN_ROLES.includes(String(role || "").toLowerCase());
+    return ADMIN_ROLES.includes(
+        String(role || "").toLowerCase()
+    );
 }
 
 export function setAccessToken(token) {
-    accessToken = typeof token === "string" && token.trim()
-        ? token.trim()
-        : null;
+    accessToken =
+        typeof token === "string" && token.trim()
+            ? token.trim()
+            : null;
 }
 
 export function getAccessToken() {
@@ -75,9 +94,11 @@ export function isAuthenticated() {
 export function hasAdminAccess() {
     return Boolean(
         currentUser &&
-        isAuthorizedRole(currentUser.role)
+        isAuthorizedRole(getUserRole(currentUser))
     );
 }
+
+/* REFRESH ACCESS TOKEN */
 
 export async function refreshAccessToken() {
     if (refreshPromise) {
@@ -94,10 +115,13 @@ export async function refreshAccessToken() {
             const data = extractData(response);
 
             if (!data.accessToken) {
-                throw new Error("The server did not provide an access token.");
+                throw new Error(
+                    "The server did not provide an access token."
+                );
             }
 
             setAccessToken(data.accessToken);
+
             return data.accessToken;
         } catch (error) {
             setAccessToken(null);
@@ -111,77 +135,96 @@ export async function refreshAccessToken() {
     return refreshPromise;
 }
 
+/* ADMIN LOGIN */
+
 export async function login(email, password) {
-    const response = await authRequest(`${AUTH_ENDPOINT}/login`, {
-        method: "POST",
-        body: { email, password }
-    });
+    const response = await authRequest(
+        ADMIN_LOGIN_ENDPOINT,
+        {
+            method: "POST",
+            body: { email, password }
+        }
+    );
 
     const data = extractData(response);
     const user = data.user;
 
     if (!data.accessToken || !user) {
-        throw new Error("The login response is incomplete.");
+        throw new Error(
+            "The administrator login response is incomplete."
+        );
     }
 
-    if (!isAuthorizedRole(user.role)) {
-        setAccessToken(data.accessToken);
+    const role = getUserRole(user);
 
-        try {
-            await authRequest(`${AUTH_ENDPOINT}/logout`, {
-                method: "POST",
-                headers: {
-                    Authorization: `Bearer ${data.accessToken}`
-                }
-            });
-        } catch {
-            // Access is still denied locally.
-        }
-
+    if (!isAuthorizedRole(role)) {
         setAccessToken(null);
-        throw new Error("This account does not have administrator access.");
+        currentUser = null;
+
+        throw new Error(
+            "This account does not have administrator access."
+        );
     }
 
     setAccessToken(data.accessToken);
-    currentUser = user;
+    currentUser = {
+        ...user,
+        role
+    };
 
-    return user;
+    return currentUser;
 }
+
+/* RESTORE ADMIN SESSION */
 
 export async function restoreSession() {
     try {
         await refreshAccessToken();
 
-        const response = await fetch(getApiUrl(`${AUTH_ENDPOINT}/me`), {
-            method: "GET",
-            credentials: "include",
-            headers: {
-                Authorization: `Bearer ${accessToken}`
+        const response = await fetch(
+            getApiUrl(`${AUTH_ENDPOINT}/me`),
+            {
+                method: "GET",
+                credentials: "include",
+                headers: {
+                    Authorization: `Bearer ${accessToken}`
+                }
             }
-        });
+        );
 
         const result = await response.json();
 
         if (!response.ok || result.success === false) {
             throw new Error(
-                result.error?.message || "Your session is no longer valid."
+                result.error?.message ||
+                "Your session is no longer valid."
             );
         }
 
         const user = result.data?.user;
+        const role = getUserRole(user);
 
-        if (!user || !isAuthorizedRole(user.role)) {
-            throw new Error("Administrator access is not permitted.");
+        if (!user || !isAuthorizedRole(role)) {
+            throw new Error(
+                "Administrator access is not permitted."
+            );
         }
 
-        currentUser = user;
-        return user;
+        currentUser = {
+            ...user,
+            role
+        };
+
+        return currentUser;
+
     } catch (error) {
         setAccessToken(null);
         currentUser = null;
         throw error;
     }
 }
+
+/* ENSURE ACCESS TOKEN */
 
 export async function ensureAccessToken() {
     if (accessToken) {
@@ -191,26 +234,31 @@ export async function ensureAccessToken() {
     return refreshAccessToken();
 }
 
+/* LOGOUT */
+
 export async function logout() {
     const token = accessToken;
 
     try {
         if (token) {
-            await fetch(getApiUrl(`${AUTH_ENDPOINT}/logout`), {
-                method: "POST",
-                credentials: "include",
-                headers: {
-                    Authorization: `Bearer ${token}`
+            await fetch(
+                getApiUrl(`${AUTH_ENDPOINT}/logout`),
+                {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
                 }
-            });
+            );
         }
     } finally {
-        setAccessToken(null);
-        currentUser = null;
+        clearSession();
+        window.location.replace("login.html");
     }
-
-    window.location.replace("login.html");
 }
+
+/* CLEAR LOCAL SESSION */
 
 export function clearSession() {
     setAccessToken(null);
