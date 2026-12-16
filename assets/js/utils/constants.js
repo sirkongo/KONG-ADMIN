@@ -15,7 +15,7 @@ export const API_PREFIX = "/api/v1";
 function resolveApiBaseUrl() {
     // SIR KONG RIDES PRODUCTION BACKEND URL
     const configured =
-        "https://sir-kongo-backend-production.up.railway.app";
+        "https://sir-kong-backend-production.up.railway.app/api/v1";
 
     const base = configured || window.location.origin;
 
