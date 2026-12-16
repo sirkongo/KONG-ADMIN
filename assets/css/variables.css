@@ -1,0 +1,167 @@
+
+/* =========================================================
+   SIR KONG RIDES — DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    /* Brand colours */
+    --color-primary: #0867f5;
+    --color-primary-dark: #064bb8;
+    --color-primary-hover: #0759d5;
+    --color-primary-light: #eaf2ff;
+    --color-primary-soft: #f2f7ff;
+
+    /* Premium navy */
+    --color-navy: #071b3b;
+    --color-navy-deep: #03152f;
+    --color-navy-medium: #102b55;
+
+    /* Text */
+    --color-text: #102044;
+    --color-text-secondary: #52627e;
+    --color-text-muted: #8190a8;
+    --color-text-inverse: #ffffff;
+
+    /* Surfaces */
+    --color-white: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-soft: #f4f7fc;
+    --color-surface-blue: #edf4ff;
+    --color-page: #f5f8ff;
+
+    /* Borders */
+    --color-border: #e3eaf5;
+    --color-border-strong: #cbd8eb;
+
+    /* Status colours */
+    --color-success: #16a76c;
+    --color-success-soft: #dcf8eb;
+
+    --color-warning: #ed9b16;
+    --color-warning-soft: #fff4dc;
+
+    --color-danger: #e5484d;
+    --color-danger-soft: #fff0f0;
+
+    --color-info: #1683e8;
+    --color-info-soft: #e8f3ff;
+
+    /* Typography */
+    --font-primary: "Inter", "Poppins", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --font-heading: "Poppins", "Inter", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* Font sizes */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.0625rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 1.875rem;
+    --font-size-3xl: 2.25rem;
+
+    /* Font weights */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+    --font-extrabold: 800;
+
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Radius */
+    --radius-xs: 0.375rem;
+    --radius-sm: 0.625rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.125rem;
+    --radius-xl: 1.5rem;
+    --radius-2xl: 1.75rem;
+    --radius-pill: 999px;
+    --radius-circle: 50%;
+
+    /* Shadows */
+    --shadow-xs: 0 1px 3px rgba(16, 32, 68, 0.05);
+    --shadow-sm: 0 3px 10px rgba(16, 32, 68, 0.07);
+    --shadow-md: 0 8px 24px rgba(16, 32, 68, 0.09);
+    --shadow-lg: 0 14px 36px rgba(16, 32, 68, 0.12);
+    --shadow-blue: 0 6px 18px rgba(8, 103, 245, 0.20);
+
+    /* Layout */
+    --container-width: 1200px;
+    --content-width: 1000px;
+    --page-padding: 1.25rem;
+    --mobile-header-height: 58px;
+    --bottom-nav-height: 68px;
+    --desktop-header-height: 76px;
+
+    /* Layering */
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-header: 300;
+    --z-bottom-nav: 400;
+    --z-overlay: 900;
+    --z-modal: 1000;
+    --z-toast: 1100;
+
+    /* Motion */
+    --transition-fast: 150ms ease;
+    --transition-normal: 220ms ease;
+    --transition-slow: 350ms ease;
+
+    /* Background image variables */
+    --background-home-hero:
+        url("../images/backgrounds/home-hero-bg.jpg");
+
+    --background-home-section:
+        url("../images/backgrounds/home-section-bg.jpg");
+
+    --background-auth:
+        url("../images/backgrounds/auth-background.jpg");
+
+    --background-profile:
+        url("../images/backgrounds/profile-background.jpg");
+
+    --background-fleet-banner:
+        url("../images/backgrounds/fleet-banner-bg.jpg");
+
+    --background-booking-header:
+        url("../images/backgrounds/booking-header-bg.jpg");
+
+    --background-support:
+        url("../images/backgrounds/support-background.jpg");
+
+    --background-default-page:
+        url("../images/backgrounds/default-page-bg.jpg");
+
+    /* Safe areas */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    :root {
+        --page-padding: 2rem;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    :root {
+        --page-padding: 2.5rem;
+    }
+}

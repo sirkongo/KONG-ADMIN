@@ -1,0 +1,195 @@
+
+/* =========================================================
+   SIR KONG RIDES — TYPOGRAPHY
+   ========================================================= */
+
+html {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: var(--font-regular);
+    color: var(--color-text);
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-regular);
+    line-height: 1.55;
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--color-navy);
+    font-weight: var(--font-bold);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: var(--font-extrabold);
+}
+
+h2 {
+    font-size: clamp(1.45rem, 4vw, 2rem);
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+h4 {
+    font-size: 1.05rem;
+}
+
+h5 {
+    font-size: 0.95rem;
+}
+
+h6 {
+    font-size: 0.875rem;
+}
+
+p {
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+}
+
+small {
+    font-size: var(--font-size-xs);
+}
+
+strong,
+b {
+    font-weight: var(--font-bold);
+}
+
+label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-text);
+}
+
+a {
+    color: var(--color-primary);
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-secondary {
+    color: var(--color-text-secondary);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.text-success {
+    color: var(--color-success);
+}
+
+.text-danger {
+    color: var(--color-danger);
+}
+
+.text-warning {
+    color: var(--color-warning);
+}
+
+.text-white {
+    color: var(--color-white);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-small {
+    font-size: var(--font-size-sm);
+}
+
+.text-xs {
+    font-size: var(--font-size-xs);
+}
+
+.text-large {
+    font-size: var(--font-size-lg);
+}
+
+.font-medium {
+    font-weight: var(--font-medium);
+}
+
+.font-semibold {
+    font-weight: var(--font-semibold);
+}
+
+.font-bold {
+    font-weight: var(--font-bold);
+}
+
+.price,
+[data-price] {
+    font-weight: var(--font-bold);
+    color: var(--color-navy);
+    font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.page-title {
+    font-size: clamp(1.35rem, 4vw, 1.75rem);
+    font-weight: var(--font-bold);
+    color: var(--color-navy);
+}
+
+.section-title {
+    font-size: 1.125rem;
+    font-weight: var(--font-bold);
+    color: var(--color-navy);
+}
+
+.section-description {
+    margin-top: 0.35rem;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 0.9375rem;
+    }
+
+    p {
+        line-height: 1.6;
+    }
+}

@@ -1,0 +1,138 @@
+
+/* =========================================================
+   SIR KONG RIDES — RESPONSIVE FOUNDATION
+   ========================================================= */
+
+/* Prevent layout overflow */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.container,
+.page-container {
+    width: min(
+        calc(100% - (var(--page-padding) * 2)),
+        var(--container-width)
+    );
+    margin-inline: auto;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Narrow phones */
+@media (max-width: 360px) {
+    :root {
+        --page-padding: 0.875rem;
+    }
+
+    h1 {
+        font-size: 1.65rem;
+    }
+
+    .container,
+    .page-container {
+        width: calc(100% - 1.75rem);
+    }
+}
+
+/* Standard mobile */
+@media (max-width: 767px) {
+    .desktop-only {
+        display: none !important;
+    }
+
+    .container,
+    .page-container {
+        max-width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+
+    button,
+    .btn {
+        touch-action: manipulation;
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .mobile-only {
+        display: none !important;
+    }
+
+    .container,
+    .page-container {
+        width: min(
+            calc(100% - 4rem),
+            var(--container-width)
+        );
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .container,
+    .page-container {
+        width: min(
+            calc(100% - 5rem),
+            var(--container-width)
+        );
+    }
+}
+
+/* Large screens */
+@media (min-width: 1440px) {
+    .container,
+    .page-container {
+        max-width: 1280px;
+    }
+}
+
+/* Landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+    .mobile-bottom-nav {
+        position: relative;
+    }
+}
+
+/* Avoid unwanted horizontal scrolling in grids */
+.grid,
+.vehicle-grid,
+.card-grid {
+    min-width: 0;
+}
+
+.grid > *,
+.vehicle-grid > *,
+.card-grid > * {
+    min-width: 0;
+}
+
+/* =========================================================
+   ADMIN RESPONSIVE OVERRIDES
+   ========================================================= */
+@media (max-width: 767px) {
+    .admin-content .table-wrapper { max-width:100%; }
+    .admin-content .table { min-width:680px; }
+    .admin-content .form-actions,
+    .admin-content .admin-actions { flex-wrap:wrap; }
+    .admin-content .form-actions > *,
+    .admin-content .admin-actions > * { max-width:100%; }
+}
+@media (max-width: 420px) {
+    .admin-content { overflow-wrap:anywhere; }
+    .admin-content .admin-panel { padding:14px; }
+    .admin-content .admin-actions > .button,
+    .admin-content .admin-actions > button { flex:1 1 auto; }
+}
+

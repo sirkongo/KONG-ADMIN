@@ -1,0 +1,226 @@
+
+/* =========================================================
+   SIR KONG RIDES — SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-overlay);
+    display: flex;
+    flex-direction: column;
+    width: min(290px, 85vw);
+    padding: 1.25rem;
+    overflow-y: auto;
+    background: var(--color-white);
+    border-right: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-105%);
+    transition: transform var(--transition-normal);
+    overscroll-behavior: contain;
+}
+
+.sidebar.open,
+.sidebar.is-open,
+.sidebar[aria-hidden="false"] {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-brand {
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-weight: var(--font-extrabold);
+}
+
+.sidebar-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-soft);
+    border-radius: var(--radius-circle);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 1.25rem;
+}
+
+.sidebar-menu a,
+.sidebar-menu button {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem;
+    color: var(--color-text-secondary);
+    text-align: left;
+    background: transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-medium);
+    transition:
+        color var(--transition-fast),
+        background var(--transition-fast);
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu button:hover,
+.sidebar-menu a.active,
+.sidebar-menu a[aria-current="page"] {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-overlay) - 1);
+    background: rgba(3, 21, 47, 0.48);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity var(--transition-normal),
+        visibility var(--transition-normal);
+}
+
+.sidebar-overlay.open,
+.sidebar-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (min-width: 1024px) {
+    .sidebar.sidebar-desktop,
+    .sidebar[data-layout="desktop"] {
+        position: sticky;
+        top: 0;
+        width: 250px;
+        height: 100vh;
+        height: 100dvh;
+        flex-shrink: 0;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .sidebar-overlay {
+        display: none;
+    }
+}
+
+/* =========================================================
+   CUSTOMER SIDEBAR — HTML CLASS MATCHES
+   ========================================================= */
+.customer-sidebar {
+    position: fixed;
+    inset: 68px auto 0 0;
+    z-index: calc(var(--z-header, 300) - 1);
+    width: 252px;
+    padding: 20px 14px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid var(--color-border, #e3eaf5);
+}
+.customer-sidebar__nav { display: flex; flex-direction: column; gap: 6px; }
+.customer-sidebar .customer-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 10px 13px;
+    color: var(--color-text-secondary, #52627e);
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.customer-sidebar .customer-nav-link > span:first-child { display: inline-grid; place-items: center; width: 22px; flex: 0 0 22px; font-size: 17px; }
+.customer-sidebar .customer-nav-link:hover,
+.customer-sidebar .customer-nav-link.is-active,
+.customer-sidebar .customer-nav-link[aria-current="page"] {
+    color: var(--color-primary, #0867f5);
+    background: var(--color-primary-light, #eaf2ff);
+    border-color: #dce9ff;
+}
+@media (max-width: 767px) {
+    .customer-sidebar { display: none; }
+}
+@media (min-width: 768px) {
+    .customer-sidebar { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .customer-sidebar * { transition: none !important; } }
+
+/* =========================================================
+   ADMIN SIDEBAR — isolated from customer/public sidebars
+   ========================================================= */
+.admin-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    width: 264px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    color: #eaf1ff;
+    background: var(--color-navy, #071b3b);
+    box-shadow: 4px 0 22px rgba(7,27,59,.08);
+}
+.admin-sidebar #adminSidebarContainer { display:flex; flex:1 1 auto; flex-direction:column; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+.admin-sidebar .admin-sidebar-brand,
+.admin-sidebar .sidebar-brand { display:flex; align-items:center; gap:11px; min-height:72px; padding:14px 19px; border-bottom:1px solid rgba(255,255,255,.1); color:#fff; }
+.admin-sidebar .admin-sidebar-brand img,
+.admin-sidebar .sidebar-brand img { width:38px; height:38px; object-fit:contain; }
+.admin-sidebar .admin-sidebar-brand span,
+.admin-sidebar .sidebar-brand span { color:#fff; font-weight:800; }
+.admin-sidebar nav { display:flex; flex-direction:column; gap:4px; padding:16px 11px 24px; }
+.admin-sidebar nav a,
+.admin-sidebar .admin-nav-link,
+.admin-sidebar .sidebar-link {
+    display:flex; align-items:center; gap:12px; min-height:43px; padding:10px 12px;
+    border-radius:9px; color:rgba(234,241,255,.78); font-size:.875rem; font-weight:600;
+    text-decoration:none; transition:background-color .16s ease,color .16s ease;
+}
+.admin-sidebar nav a:hover,
+.admin-sidebar .admin-nav-link:hover,
+.admin-sidebar .sidebar-link:hover { color:#fff; background:rgba(255,255,255,.09); }
+.admin-sidebar nav a[aria-current="page"],
+.admin-sidebar nav a.active,
+.admin-sidebar .admin-nav-link.active,
+.admin-sidebar .sidebar-link.active { color:#fff; background:rgba(8,103,245,.28); box-shadow:inset 3px 0 0 #62a0ff; }
+.admin-sidebar nav a :is(svg,i),
+.admin-sidebar .admin-nav-link :is(svg,i),
+.admin-sidebar .sidebar-link :is(svg,i) { width:19px; height:19px; flex:0 0 19px; }
+.admin-sidebar .nav-section-title,
+.admin-sidebar .admin-nav-section-title { padding:17px 12px 7px; color:rgba(234,241,255,.48); font-size:.68rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.admin-sidebar .admin-sidebar-footer { margin-top:auto; padding:14px; border-top:1px solid rgba(255,255,255,.1); }
+@media (max-width:767px) {
+    .admin-sidebar { position:fixed; left:0; top:0; width:min(290px,86vw); height:100dvh; transform:translateX(-105%); transition:transform .22s ease; }
+    .admin-sidebar.is-open,
+    .admin-sidebar[aria-expanded="true"] { transform:translateX(0); }
+    body.admin-menu-open::after { position:fixed; z-index:450; inset:0; content:""; background:rgba(3,15,34,.48); }
+}
+@media (prefers-reduced-motion:reduce) { .admin-sidebar { transition:none; } }
+
