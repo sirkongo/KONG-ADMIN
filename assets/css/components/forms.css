@@ -1,0 +1,461 @@
+
+/* =========================================================
+   SIR KONG RIDES — FORM LAYOUTS
+   Clean, modern and responsive form system
+   ========================================================= */
+
+
+/* BASE FORM CONTAINERS */
+
+.form,
+.forms,
+.form-container {
+    width: 100%;
+    min-width: 0;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* FORM SECTIONS */
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+    padding: 24px;
+
+    background: #ffffff;
+
+    border: 1px solid #e7edf5;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 16px rgba(11, 24, 48, 0.035);
+}
+
+.form-section + .form-section {
+    margin-top: 20px;
+}
+
+
+/* SECTION HEADER */
+
+.form-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 14px;
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid #edf1f6;
+}
+
+.form-section-title {
+    margin: 0;
+
+    color: #0b1830;
+
+    font-size: 1rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.form-section-description {
+    margin: 6px 0 0;
+
+    color: #64748b;
+
+    font-size: 0.84rem;
+    line-height: 1.6;
+}
+
+
+/* FORM GRIDS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+    min-width: 0;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+    min-width: 0;
+}
+
+
+/* FORM GROUPS */
+
+.form-group,
+.form-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group-full,
+.form-field-full {
+    grid-column: 1 / -1;
+}
+
+
+/* FORM LABELS */
+
+.form-label,
+.form-group label,
+.form-field label {
+    display: block;
+
+    color: #334155;
+
+    font-size: 0.85rem;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+.form-required {
+    margin-left: 3px;
+    color: #dc2626;
+}
+
+
+/* INPUTS AND SELECTS */
+
+.form-group input:not([type="checkbox"]):not([type="radio"]),
+.form-group select,
+.form-group textarea,
+.form-field input:not([type="checkbox"]):not([type="radio"]),
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 11px 13px;
+
+    color: #0b1830;
+    background: #ffffff;
+
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+
+    font: inherit;
+    font-size: 0.9rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.form-group textarea,
+.form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled,
+.form-field input:disabled,
+.form-field select:disabled,
+.form-field textarea:disabled {
+    color: #94a3b8;
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+
+/* VALIDATION STATES */
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"],
+.form-field input[aria-invalid="true"],
+.form-field select[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.form-group input[aria-invalid="true"]:focus,
+.form-group select[aria-invalid="true"]:focus,
+.form-group textarea[aria-invalid="true"]:focus,
+.form-field input[aria-invalid="true"]:focus,
+.form-field select[aria-invalid="true"]:focus,
+.form-field textarea[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+
+/* HELP AND VALIDATION MESSAGES */
+
+.form-help,
+.form-hint {
+    color: #64748b;
+
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.form-error {
+    color: #b91c1c;
+
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.form-success {
+    color: #15803d;
+
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+
+/* FORM ACTIONS */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding-top: 10px;
+}
+
+.form-actions > * {
+    min-width: 0;
+}
+
+
+/* DIVIDER */
+
+.form-divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 4px 0;
+
+    background: #edf1f6;
+    border: 0;
+}
+
+
+/* CHECKBOX ROW */
+
+.form-check-row {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: #475569;
+
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.form-check-row input {
+    flex: 0 0 auto;
+
+    width: 17px;
+    height: 17px;
+
+    margin-top: 3px;
+
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+
+/* INLINE FORMS */
+
+.form-inline {
+    display: flex;
+    align-items: flex-end;
+
+    gap: 14px;
+    min-width: 0;
+}
+
+.form-inline .form-group,
+.form-inline .form-field {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* INFORMATION NOTE */
+
+.form-note {
+    padding: 13px 15px;
+
+    background: #f1f6ff;
+
+    border: 1px solid #dbeafe;
+    border-radius: 11px;
+
+    color: #1e40af;
+
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .form-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .form {
+        gap: 16px;
+    }
+
+    .form-grid,
+    .form-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .form-section {
+        gap: 17px;
+        padding: 18px;
+
+        border-radius: 14px;
+    }
+
+    .form-section + .form-section {
+        margin-top: 16px;
+    }
+
+    .form-section-header {
+        gap: 10px;
+        padding-bottom: 14px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .form-actions > * {
+        width: 100%;
+    }
+
+    .form-inline {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .form-inline .form-group,
+    .form-inline .form-field {
+        width: 100%;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .form-section {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .form-section-title {
+        font-size: 0.95rem;
+    }
+
+    .form-group input:not([type="checkbox"]):not([type="radio"]),
+    .form-group select,
+    .form-field input:not([type="checkbox"]):not([type="radio"]),
+    .form-field select {
+        min-height: 44px;
+        font-size: 0.86rem;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .form-group input,
+    .form-group select,
+    .form-group textarea,
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+        transition: none;
+    }
+}
+
+/* ADMIN FORM LAYOUT — uses the shared form controls above */
+.admin-content .form-section { min-width:0; margin-bottom:20px; }
+.admin-content .form-section:last-child { margin-bottom:0; }
+.admin-content .form-section-title { margin:0 0 14px; color:var(--color-navy); font-size:1rem; font-weight:750; }
+.admin-content .form-group,
+.admin-content .form-field { min-width:0; }
+.admin-content .form-group label,
+.admin-content .form-field label { display:block; margin-bottom:7px; }
+.admin-content .form-group input,
+.admin-content .form-group select,
+.admin-content .form-group textarea,
+.admin-content .form-field input,
+.admin-content .form-field select,
+.admin-content .form-field textarea { width:100%; max-width:100%; }
+.admin-content .form-hint,
+.admin-content .field-hint,
+.admin-content .form-help { display:block; margin-top:6px; color:var(--color-text-muted); font-size:.78rem; line-height:1.5; }
+.admin-content .form-error,
+.admin-content .field-error { display:block; margin-top:6px; color:var(--color-danger); font-size:.78rem; }
+.admin-content .form-actions { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.admin-content .image-upload-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.admin-content .image-upload-item { min-width:0; padding:12px; border:1px dashed var(--color-border-strong); border-radius:12px; background:var(--color-surface-soft); }
+.admin-content .image-upload-item img { width:100%; max-height:180px; object-fit:cover; border-radius:8px; }
+@media (max-width:480px) { .admin-content .image-upload-grid { grid-template-columns:minmax(0,1fr); } }
+

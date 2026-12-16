@@ -1,0 +1,215 @@
+/* =========================================================
+   SIR KONG RIDES — STATUS BADGES
+   File: assets/css/components/badges.css
+   ========================================================= */
+
+/* =========================================================
+   1. BADGE FOUNDATION
+   ========================================================= */
+
+.badge,
+.status-badge {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 5px;
+ 
+ width: fit-content;
+ max-width: 100%;
+ min-height: 24px;
+ 
+ padding: 5px 10px;
+ 
+ border: 1px solid transparent;
+ border-radius: 999px;
+ 
+ font-family: var(--font-body, inherit);
+ font-size: .72rem;
+ font-weight: 700;
+ line-height: 1.35;
+ 
+ text-align: center;
+ white-space: nowrap;
+ vertical-align: middle;
+ 
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+
+/* =========================================================
+   2. PRIMARY BADGE
+   ========================================================= */
+
+.badge-primary {
+ color: #1d4ed8;
+ background: #eff6ff;
+ border-color: #bfdbfe;
+}
+
+/* =========================================================
+   3. SUCCESS STATUSES
+   ========================================================= */
+
+.badge-success,
+.status-success,
+.status-confirmed,
+.status-completed {
+ color: #15803d;
+ background: #ecfdf3;
+ border-color: #bbf7d0;
+}
+
+/* =========================================================
+   4. WARNING / PENDING STATUSES
+   ========================================================= */
+
+.badge-warning,
+.status-warning,
+.status-pending {
+ color: #a16207;
+ background: #fffbeb;
+ border-color: #fde68a;
+}
+
+/* =========================================================
+   5. DANGER STATUSES
+   ========================================================= */
+
+.badge-danger,
+.status-danger,
+.status-cancelled,
+.status-failed,
+.status-rejected {
+ color: #b91c1c;
+ background: #fef2f2;
+ border-color: #fecaca;
+}
+
+/* =========================================================
+   6. INFORMATION / PROCESSING STATUSES
+   ========================================================= */
+
+.badge-info,
+.status-info,
+.status-processing {
+ color: #1d4ed8;
+ background: #eff6ff;
+ border-color: #bfdbfe;
+}
+
+/* =========================================================
+   7. NEUTRAL STATUS
+   ========================================================= */
+
+.badge-neutral,
+.status-neutral {
+ color: #475569;
+ background: #f1f5f9;
+ border-color: #e2e8f0;
+}
+
+/* =========================================================
+   8. DARK BADGE
+   ========================================================= */
+
+.badge-dark {
+ color: #ffffff;
+ background: #1e293b;
+ border-color: #334155;
+}
+
+/* =========================================================
+   9. STATUS DOT
+   ========================================================= */
+
+.badge-dot::before {
+ display: inline-block;
+ width: 6px;
+ height: 6px;
+ flex: 0 0 6px;
+ 
+ content: "";
+ 
+ background: currentColor;
+ border-radius: 50%;
+}
+
+/* =========================================================
+   10. BADGE SIZES
+   ========================================================= */
+
+.badge-lg {
+ min-height: 29px;
+ padding: 6px 12px;
+ font-size: .78rem;
+}
+
+.badge-sm {
+ min-height: 20px;
+ padding: 3px 7px;
+ font-size: .64rem;
+}
+
+/* =========================================================
+   11. STATUS BADGE IMPROVEMENTS
+   ========================================================= */
+
+.status-badge {
+ flex-shrink: 0;
+}
+
+.badge:empty,
+.status-badge:empty {
+ display: none;
+}
+
+/* =========================================================
+   12. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+ .badge,
+ .status-badge {
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: .67rem;
+ }
+ 
+ .badge-lg {
+  padding: 5px 10px;
+  font-size: .73rem;
+ }
+ 
+ .badge-sm {
+  padding: 3px 6px;
+  font-size: .61rem;
+ }
+}
+
+/* =========================================================
+   13. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-contrast: more) {
+
+ .badge,
+ .status-badge {
+  border-width: 1.5px;
+ }
+}
+
+/* ADMIN STATUS BADGES — accessible text remains visible without colour */
+.admin-content .badge,
+.admin-content .status-badge { display:inline-flex; align-items:center; justify-content:center; max-width:100%; padding:4px 9px; border:1px solid transparent; border-radius:999px; font-size:.72rem; font-weight:750; line-height:1.35; white-space:normal; }
+.admin-content .badge-success,
+.admin-content .status-success { color:#087443; background:#dcf8eb; border-color:#b7efd3; }
+.admin-content .badge-warning,
+.admin-content .status-warning { color:#8a5600; background:#fff4dc; border-color:#f6dfad; }
+.admin-content .badge-danger,
+.admin-content .status-danger { color:#a9232a; background:#fff0f0; border-color:#f7caca; }
+.admin-content .badge-info,
+.admin-content .status-info { color:#075aa7; background:#e8f3ff; border-color:#c9e4ff; }
+.admin-content .badge-neutral,
+.admin-content .status-neutral { color:#52627e; background:#f1f4f8; border-color:#e1e7ef; }
+

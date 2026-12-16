@@ -1,0 +1,327 @@
+
+/* =========================================================
+   SIR KONG RIDES — REUSABLE CARDS
+   Floating, clean and responsive card system
+   ========================================================= */
+
+
+/* BASE CARD STRUCTURE */
+
+.card,
+.cards,
+.content-card {
+    min-width: 0;
+}
+
+.card,
+.content-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+
+    border: 1px solid #e8edf4;
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 2px 8px rgba(11, 24, 48, 0.035),
+        0 8px 20px rgba(11, 24, 48, 0.025);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* HOVER EFFECTS */
+
+.card-hover:hover,
+.content-card-hover:hover {
+    border-color: #cbdcf5;
+
+    box-shadow:
+        0 12px 30px rgba(11, 24, 48, 0.075),
+        0 4px 10px rgba(11, 24, 48, 0.035);
+
+    transform: translateY(-3px);
+}
+
+
+/* CARD HEADER */
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+    padding: 18px 20px;
+
+    border-bottom: 1px solid #edf1f6;
+    background: #ffffff;
+}
+
+.card-title {
+    margin: 0;
+
+    color: #0b1830;
+
+    font-size: 0.98rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.card-description {
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-size: 0.83rem;
+    line-height: 1.6;
+}
+
+
+/* CARD BODY */
+
+.card-body {
+    min-width: 0;
+    padding: 20px;
+}
+
+
+/* CARD FOOTER */
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 15px 20px;
+
+    border-top: 1px solid #edf1f6;
+    background: #f9fbfe;
+}
+
+
+/* CARD IMAGES */
+
+.card-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #f1f5f9;
+}
+
+.card-image-contain {
+    object-fit: contain;
+}
+
+
+/* CARD GRID */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* HORIZONTAL CARD */
+
+.card-horizontal {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+
+    align-items: stretch;
+}
+
+.card-horizontal .card-image {
+    width: 100%;
+    height: 100%;
+    min-height: 130px;
+
+    aspect-ratio: auto;
+    object-fit: cover;
+}
+
+
+/* STATISTIC CARD */
+
+.card-stat {
+    min-width: 0;
+    padding: 20px;
+
+    background: #ffffff;
+}
+
+.card-stat-label {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.card-stat-value {
+    display: block;
+
+    margin-top: 9px;
+
+    color: #0b1830;
+
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+
+    overflow-wrap: anywhere;
+}
+
+.card-stat-meta {
+    margin-top: 8px;
+
+    color: #64748b;
+
+    font-size: 0.77rem;
+    line-height: 1.5;
+}
+
+
+/* INTERACTIVE CARD */
+
+.card-interactive {
+    display: block;
+
+    color: inherit;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.card-interactive:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-interactive:focus-visible {
+    outline: 3px solid rgba(23, 105, 237, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .card,
+    .content-card {
+        border-radius: 14px;
+    }
+
+    .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .card-header {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .card-footer {
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    .card-horizontal {
+        grid-template-columns: 105px minmax(0, 1fr);
+    }
+
+    .card-horizontal .card-image {
+        min-height: 115px;
+    }
+
+    .card-stat {
+        padding: 17px;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .card,
+    .content-card {
+        border-radius: 12px;
+    }
+
+    .card-horizontal {
+        grid-template-columns: 90px minmax(0, 1fr);
+    }
+
+    .card-horizontal .card-image {
+        min-height: 105px;
+    }
+
+    .card-header,
+    .card-body {
+        padding: 14px;
+    }
+
+    .card-footer {
+        padding: 12px 14px;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .content-card {
+        transition: none;
+    }
+
+    .card-hover:hover,
+    .content-card-hover:hover {
+        transform: none;
+    }
+}
+
+/* ADMIN DASHBOARD AND DETAIL CARDS */
+.admin-content .card,
+.admin-content .content-card,
+.admin-content .admin-panel { min-width:0; }
+.admin-content .card-stat { height:100%; }
+.admin-content .admin-stat-card { display:flex; flex-direction:column; justify-content:space-between; min-height:132px; padding:18px; border:1px solid var(--color-border); border-radius:14px; background:#fff; box-shadow:var(--shadow-xs); }
+.admin-content .admin-stat-label { color:var(--color-text-secondary); font-size:.8rem; font-weight:650; }
+.admin-content .admin-stat-value { margin-top:9px; color:var(--color-navy); font-size:clamp(1.35rem,2.5vw,1.9rem); font-weight:800; line-height:1.2; overflow-wrap:anywhere; }
+.admin-content .admin-stat-meta { margin-top:7px; color:var(--color-text-muted); font-size:.75rem; }
+

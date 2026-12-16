@@ -1,0 +1,440 @@
+
+/* =========================================================
+   SIR KONG RIDES — GLOBAL BUTTON SYSTEM
+   File: assets/css/components/buttons.css
+
+   Supports:
+   .button, .btn
+   .button--primary, .button-primary, .btn-primary
+   .button--secondary, .button-secondary, .btn-secondary
+   ========================================================= */
+
+/* =========================================================
+   1. BUTTON VARIABLES
+   ========================================================= */
+
+:root {
+    --btn-primary: var(--color-primary, #0866f5);
+    --btn-primary-hover: var(--color-primary-dark, #0758d8);
+
+    --btn-dark: var(--color-navy-deep, #0b1830);
+    --btn-text: #ffffff;
+
+    --btn-border: #dce4ef;
+    --btn-radius: var(--radius-md, 12px);
+
+    --btn-transition: 180ms ease;
+}
+
+/* =========================================================
+   2. BUTTON RESET
+   ========================================================= */
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.button,
+.btn {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* =========================================================
+   3. BASE BUTTON
+   ========================================================= */
+
+.button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 20px;
+
+    color: #17243b;
+    background: #ffffff;
+
+    border: 1px solid var(--btn-border);
+    border-radius: var(--btn-radius);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--btn-transition),
+        border-color var(--btn-transition),
+        color var(--btn-transition),
+        box-shadow var(--btn-transition),
+        transform var(--btn-transition);
+}
+
+/* =========================================================
+   4. PRIMARY BUTTON
+   ========================================================= */
+
+.button-primary,
+.button--primary,
+.btn-primary {
+    color: #ffffff;
+    background: var(--btn-primary);
+    border-color: var(--btn-primary);
+}
+
+.button-primary:hover,
+.button--primary:hover,
+.btn-primary:hover {
+    color: #ffffff;
+    background: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover);
+    box-shadow: 0 5px 14px rgba(8, 102, 245, .18);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   5. SECONDARY BUTTON
+   ========================================================= */
+
+.button-secondary,
+.button--secondary,
+.btn-secondary {
+    color: #26364e;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+.button-secondary:hover,
+.button--secondary:hover,
+.btn-secondary:hover {
+    color: #17243b;
+    background: #e7edf5;
+    border-color: #d5dfeb;
+}
+
+/* =========================================================
+   6. OUTLINE BUTTON
+   ========================================================= */
+
+.button-outline,
+.button--outline,
+.btn-outline {
+    color: var(--btn-primary);
+    background: #ffffff;
+    border-color: #cbdaf0;
+}
+
+.button-outline:hover,
+.button--outline:hover,
+.btn-outline:hover {
+    color: var(--btn-primary-hover);
+    background: #f2f7ff;
+    border-color: var(--btn-primary);
+}
+
+/* =========================================================
+   7. DARK BUTTON
+   ========================================================= */
+
+.button-dark,
+.button--dark,
+.btn-dark {
+    color: #ffffff;
+    background: #0f172a;
+    border-color: #0f172a;
+}
+
+.button-dark:hover,
+.button--dark:hover,
+.btn-dark:hover {
+    color: #ffffff;
+    background: #1e293b;
+    border-color: #1e293b;
+}
+
+/* =========================================================
+   8. LIGHT BUTTON
+   ========================================================= */
+
+.button-light,
+.button--light {
+    color: #10213e;
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+.button-light:hover,
+.button--light:hover {
+    color: #10213e;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+/* =========================================================
+   9. TEXT / GHOST BUTTON
+   ========================================================= */
+
+.button-text,
+.button--text,
+.button-ghost,
+.button--ghost,
+.btn-ghost {
+    color: var(--btn-primary);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.button-text,
+.button--text {
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.button-text:hover,
+.button--text:hover,
+.button-ghost:hover,
+.button--ghost:hover,
+.btn-ghost:hover {
+    color: var(--btn-primary-hover);
+    background: #f2f7ff;
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+/* =========================================================
+   10. DANGER BUTTON
+   ========================================================= */
+
+.button-danger,
+.button--danger,
+.btn-danger {
+    color: #ffffff;
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.button-danger:hover,
+.button--danger:hover,
+.btn-danger:hover {
+    color: #ffffff;
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+/* =========================================================
+   11. SUCCESS BUTTON
+   ========================================================= */
+
+.button-success,
+.button--success,
+.btn-success {
+    color: #ffffff;
+    background: #159b69;
+    border-color: #159b69;
+}
+
+.button-success:hover,
+.button--success:hover,
+.btn-success:hover {
+    color: #ffffff;
+    background: #117a53;
+    border-color: #117a53;
+}
+
+/* =========================================================
+   12. BUTTON SIZES
+   ========================================================= */
+
+.button-sm,
+.button--sm,
+.btn-sm {
+    min-height: 36px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.button-lg,
+.button--lg,
+.btn-lg {
+    min-height: 54px;
+    padding: 15px 24px;
+    font-size: 15px;
+}
+
+.button-xl,
+.button--xl {
+    min-height: 60px;
+    padding: 17px 28px;
+    font-size: 16px;
+}
+
+/* =========================================================
+   13. FULL-WIDTH BUTTONS
+   ========================================================= */
+
+.button-block,
+.button--block,
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* =========================================================
+   14. ICON BUTTONS
+   ========================================================= */
+
+.button-icon,
+.button--icon,
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+
+    padding: 0;
+}
+
+.button-icon.button-sm,
+.button--icon.button--sm,
+.btn-icon.btn-sm {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+}
+
+.button-icon.button-lg,
+.button--icon.button--lg,
+.btn-icon.btn-lg {
+    width: 54px;
+    min-width: 54px;
+    height: 54px;
+    min-height: 54px;
+}
+
+/* =========================================================
+   15. BUTTON GROUPS
+   ========================================================= */
+
+.button-group,
+.button--group,
+.btn-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.button-group > .button,
+.button-group > .btn,
+.button--group > .button,
+.btn-group > .button,
+.btn-group > .btn {
+    flex: 0 0 auto;
+}
+
+/* =========================================================
+   16. DISABLED BUTTONS
+   ========================================================= */
+
+.button:disabled,
+.btn:disabled,
+button:disabled,
+.button[aria-disabled="true"],
+.btn[aria-disabled="true"] {
+    opacity: .55;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+}
+
+/* =========================================================
+   17. FOCUS AND ACTIVE STATES
+   ========================================================= */
+
+.button:focus-visible,
+.btn:focus-visible,
+button:focus-visible {
+    outline: 3px solid rgba(8, 102, 245, .25);
+    outline-offset: 3px;
+}
+
+.button:active,
+.btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* =========================================================
+   18. MOBILE BUTTONS
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .button,
+    .btn {
+        min-height: 46px;
+        padding: 12px 16px;
+    }
+
+    .button-lg,
+    .button--lg,
+    .btn-lg {
+        min-height: 52px;
+    }
+
+    .button-mobile-block {
+        display: flex;
+        width: 100%;
+    }
+
+    .button-group-mobile-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .button-group-mobile-stack > *,
+    .button-group-mobile-stack > .button,
+    .button-group-mobile-stack > .btn {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   19. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .btn {
+        transition: none;
+    }
+}
+
+/* ADMIN BUTTON SAFETY — keep controls within narrow content areas */
+.admin-content .button,
+.admin-content button.button,
+.admin-topbar .button { max-width:100%; }
+.admin-content .button-group { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.admin-content .button-icon { display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+.admin-content button:disabled,
+.admin-content .button:disabled { opacity:.58; cursor:not-allowed; }
+
