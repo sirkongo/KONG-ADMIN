@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Roles &amp; Permissions | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/roles-permissions.css">
+</head>
+
+<body data-page="roles-permissions">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>Administration</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <a href="dashboard.html" class="admin-nav-link">
+                        Dashboard
+                    </a>
+
+                    <div class="admin-nav-section">
+                        <span class="admin-nav-heading">Platform Management</span>
+
+                        <a href="vehicles.html" class="admin-nav-link">Vehicles</a>
+                        <a href="bookings.html" class="admin-nav-link">Bookings</a>
+                        <a href="rentals.html" class="admin-nav-link">Rentals</a>
+                        <a href="customers.html" class="admin-nav-link">Customers</a>
+                        <a href="verification.html" class="admin-nav-link">Verification</a>
+                        <a href="payments.html" class="admin-nav-link">Payments</a>
+                        <a href="transactions.html" class="admin-nav-link">Transactions</a>
+                        <a href="pricing.html" class="admin-nav-link">Pricing</a>
+                        <a href="promotions.html" class="admin-nav-link">Promotions</a>
+                        <a href="destinations.html" class="admin-nav-link">Destinations</a>
+                        <a href="notifications.html" class="admin-nav-link">Notifications</a>
+                        <a href="messages.html" class="admin-nav-link">Messages</a>
+                        <a href="support.html" class="admin-nav-link">Support</a>
+                        <a href="reviews.html" class="admin-nav-link">Reviews</a>
+                    </div>
+
+                    <div class="admin-nav-section">
+                        <span class="admin-nav-heading">Administration</span>
+
+                        <a href="website-content.html" class="admin-nav-link">Website Content</a>
+                        <a href="staff.html" class="admin-nav-link">Staff</a>
+
+                        <a href="roles-permissions.html"
+                           class="admin-nav-link active"
+                           aria-current="page">
+                            Roles &amp; Permissions
+                        </a>
+
+                        <a href="reports.html" class="admin-nav-link">Reports</a>
+                        <a href="settings.html" class="admin-nav-link">Settings</a>
+                        <a href="audit-logs.html" class="admin-nav-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button type="button"
+                            id="adminMenuToggle"
+                            class="admin-menu-toggle"
+                            aria-label="Toggle navigation"
+                            aria-controls="adminSidebar"
+                            aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="admin-topbar-title">
+                        <span>Administration</span>
+                        <strong>Roles &amp; Permissions</strong>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="rolesPermissionsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="rolesPermissionsTitle">Roles &amp; Permissions</h1>
+                        <p>Manage staff roles and their permitted operations.</p>
+                    </div>
+
+                    <button type="button"
+                            id="createRoleButton"
+                            class="btn btn-primary">
+                        Create Role
+                    </button>
+                </div>
+
+                <div id="rolesPermissionsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="data-section">
+                    <h2>Existing Roles</h2>
+
+                    <div class="table-responsive">
+                        <table id="rolesTable">
+                            <thead>
+                                <tr>
+                                    <th>Role</th>
+                                    <th>Description</th>
+                                    <th>Assigned Staff</th>
+                                    <th>Permissions</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="rolesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="rolesLoading" role="status" hidden>
+                        Loading roles...
+                    </p>
+
+                    <p id="rolesEmpty" hidden>
+                        No configurable roles available.
+                    </p>
+                </section>
+
+                <section class="data-section">
+                    <h2>Staff Role Assignments</h2>
+
+                    <div class="filter-section">
+
+                        <div class="form-group">
+                            <label for="roleStaffSearch">Search staff</label>
+                            <input type="search"
+                                   id="roleStaffSearch"
+                                   placeholder="Search staff">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roleAssignmentFilter">Assigned role</label>
+                            <select id="roleAssignmentFilter">
+                                <option value="">All roles</option>
+                            </select>
+                        </div>
+
+                        <button type="button"
+                                id="applyRoleAssignmentFilters"
+                                class="btn btn-primary">
+                            Apply
+                        </button>
+
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="roleAssignmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Staff Member</th>
+                                    <th>Email</th>
+                                    <th>Current Role</th>
+                                    <th>Account Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="roleAssignmentsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="roleAssignmentsEmpty" hidden>
+                        No staff assignments found.
+                    </p>
+                </section>
+
+                <dialog id="roleFormDialog"
+                        aria-labelledby="roleFormTitle">
+
+                    <div class="admin-dialog-header">
+                        <h2 id="roleFormTitle">Create or Edit Role</h2>
+                    </div>
+
+                    <form id="roleForm">
+
+                        <input type="hidden" id="roleId">
+
+                        <div class="form-group">
+                            <label for="roleName">Role name</label>
+                            <input type="text"
+                                   id="roleName"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roleDescription">Description</label>
+                            <textarea id="roleDescription"
+                                      rows="3"></textarea>
+                        </div>
+
+                        <fieldset class="permissions-fieldset">
+                            <legend>Permissions</legend>
+
+                            <label class="permission-option">
+                                <input type="checkbox"
+                                       name="rolePermissions"
+                                       value="vehicles.read">
+                                <span>View vehicles</span>
+                            </label>
+
+                            <label class="permission-option">
+                                <input type="checkbox"
+                                       name="rolePermissions"
+                                       value="vehicles.manage">
+                                <span>Manage vehicles</span>
+                            </label>
+
+                            <label class="permission-option">
+                                <input type="checkbox"
+                                       name="rolePermissions"
+                                       value="bookings.read">
+                                <span>View bookings</span>
+                            </label>
+
+                            <label class="permission-option">
+                                <input type="checkbox"
+                                       name="rolePermissions"
+                                       value="bookings.manage">
+                                <span>Manage bookings</span>
+                            </label>
+
+                            <label class="permission-option">
+                                <input type="checkbox"
+                                       name="rolePermissions"
+                                       value="customers.read">
+                                <span>View customers</span>
+                            </label>
+
+                            <label class="permission-option">
+                                <input type="checkbox"
+                                       name="rolePermissions"
+                                       value="verification.manage">
+                                <span>Review verification</span>
+                            </label>
+
+                            <label class="permission-option">
+                                <input type="checkbox"
+                                       name="rolePermissions"
+                                       value="payments.read">
+                                <span>View payments</span>
+                            </label>
+
+                            <label class="permission-option">
+                                <input type="checkbox"
+                                       name="rolePermissions"
+                                       value="support.manage">
+                                <span>Manage support</span>
+                            </label>
+
+                            <label class="permission-option">
+                                <input type="checkbox"
+                                       name="rolePermissions"
+                                       value="reviews.manage">
+                                <span>Moderate reviews</span>
+                            </label>
+
+                        </fieldset>
+
+                        <p class="permission-security-notice">
+                            Available permissions must be loaded from the
+                            backend. The backend remains authoritative.
+                            This interface must never grant super-admin
+                            privileges or allow users to elevate themselves.
+                        </p>
+
+                        <div class="dialog-actions">
+                            <button type="submit"
+                                    id="saveRoleButton"
+                                    class="btn btn-primary">
+                                Save Role
+                            </button>
+
+                            <button type="button"
+                                    id="cancelRoleFormButton"
+                                    class="btn btn-secondary">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </form>
+                </dialog>
+
+                <dialog id="roleAssignmentDialog">
+
+                    <div class="admin-dialog-header">
+                        <h2>Change Staff Role</h2>
+                    </div>
+
+                    <form id="roleAssignmentForm">
+
+                        <input type="hidden" id="assignmentStaffId">
+
+                        <div class="form-group">
+                            <label for="assignmentStaffRole">New role</label>
+                            <select id="assignmentStaffRole" required>
+                                <option value="">Select permitted role</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roleAssignmentReason">
+                                Reason for change
+                            </label>
+
+                            <textarea id="roleAssignmentReason"
+                                      rows="3"
+                                      required></textarea>
+                        </div>
+
+                        <div class="dialog-actions">
+                            <button type="submit"
+                                    id="saveRoleAssignmentButton"
+                                    class="btn btn-primary">
+                                Confirm Role Change
+                            </button>
+
+                            <button type="button"
+                                    id="cancelRoleAssignmentButton"
+                                    class="btn btn-secondary">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </form>
+                </dialog>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

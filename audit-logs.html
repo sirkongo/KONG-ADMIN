@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Audit Logs | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/audit-logs.css">
+</head>
+
+<body data-page="audit-logs">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <!-- SIDEBAR -->
+        <aside id="adminSidebar" class="admin-sidebar">
+
+            <div class="admin-sidebar-brand">
+                <a href="dashboard.html">
+                    <span class="admin-brand-name">SIR KONG RIDES</span>
+                    <small>Administration</small>
+                </a>
+            </div>
+
+            <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                <a href="dashboard.html">Dashboard</a>
+
+                <span class="admin-nav-heading">Fleet Management</span>
+                <a href="vehicles.html">Vehicles</a>
+                <a href="vehicle-form.html">Add Vehicle</a>
+                <a href="bookings.html">Bookings</a>
+                <a href="booking-details.html">Booking Details</a>
+                <a href="rentals.html">Rentals</a>
+
+                <span class="admin-nav-heading">Customers</span>
+                <a href="customers.html">Customers</a>
+                <a href="customer-details.html">Customer Details</a>
+                <a href="verification.html">Verification</a>
+
+                <span class="admin-nav-heading">Finance</span>
+                <a href="payments.html">Payments</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="promotions.html">Promotions</a>
+
+                <span class="admin-nav-heading">Platform Management</span>
+                <a href="destinations.html">Destinations</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="messages.html">Messages</a>
+                <a href="support.html">Support</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="website-content.html">Website Content</a>
+
+                <span class="admin-nav-heading">Administration</span>
+                <a href="staff.html">Staff</a>
+                <a href="roles-permissions.html">Roles &amp; Permissions</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+                <a href="audit-logs.html"
+                   class="active"
+                   aria-current="page">Audit Logs</a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <a href="unauthorized.html">Unauthorized</a>
+                <a href="offline.html">Offline</a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main">
+
+            <!-- ADMIN HEADER -->
+            <header id="adminTopbar" class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button
+                        type="button"
+                        class="admin-menu-toggle"
+                        id="adminSidebarToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="adminSidebar"
+                        aria-expanded="true">
+                        ☰
+                    </button>
+
+                    <span class="admin-topbar-title">
+                        Audit Logs
+                    </span>
+
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button
+                        type="button"
+                        class="admin-header-button"
+                        id="adminNotificationsButton"
+                        aria-label="Notifications">
+                        Notifications
+                    </button>
+
+                    <a href="settings.html"
+                       class="admin-header-button">
+                        Settings
+                    </a>
+
+                    <button
+                        type="button"
+                        class="admin-header-button"
+                        id="adminLogoutButton">
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+            <main class="admin-content" id="auditLogsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="auditLogsTitle">Audit Logs</h1>
+                        <p>
+                            Review administrative activity and security-sensitive
+                            operations.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="auditLogsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="auditSearch">Search audit records</label>
+                        <input type="search"
+                               id="auditSearch"
+                               placeholder="Actor, action or target ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="auditActorFilter">Actor</label>
+                        <select id="auditActorFilter">
+                            <option value="">All actors</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="auditActionFilter">Action</label>
+                        <select id="auditActionFilter">
+                            <option value="">All actions</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="auditOutcomeFilter">Outcome</label>
+                        <select id="auditOutcomeFilter">
+                            <option value="">All outcomes</option>
+                            <option value="success">Success</option>
+                            <option value="failure">Failure</option>
+                            <option value="denied">Denied</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="auditStartDate">From</label>
+                        <input type="date" id="auditStartDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="auditEndDate">To</label>
+                        <input type="date" id="auditEndDate">
+                    </div>
+
+                    <button type="button"
+                            id="applyAuditFilters"
+                            class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                    <button type="button"
+                            id="resetAuditFilters"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section">
+                    <div class="section-header">
+                        <h2>Administrative Activity</h2>
+
+                        <button type="button"
+                                id="refreshAuditLogsButton"
+                                class="btn btn-secondary">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="auditLogsTable">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Actor</th>
+                                    <th>Action</th>
+                                    <th>Target</th>
+                                    <th>Outcome</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditLogsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="auditLogsLoading" role="status" hidden>
+                        Loading audit history...
+                    </p>
+
+                    <p id="auditLogsEmpty" hidden>
+                        No audit records found.
+                    </p>
+
+                    <div id="auditLogsPagination"></div>
+                </section>
+
+                <section class="details-section"
+                         id="auditLogDetailsSection"
+                         hidden>
+
+                    <h2>Audit Record Details</h2>
+
+                    <dl>
+                        <dt>Event ID</dt>
+                        <dd id="auditDetailEventId">—</dd>
+
+                        <dt>Actor UID</dt>
+                        <dd id="auditDetailActorUid">—</dd>
+
+                        <dt>Actor role</dt>
+                        <dd id="auditDetailActorRole">—</dd>
+
+                        <dt>Action</dt>
+                        <dd id="auditDetailAction">—</dd>
+
+                        <dt>Target type</dt>
+                        <dd id="auditDetailTargetType">—</dd>
+
+                        <dt>Target ID</dt>
+                        <dd id="auditDetailTargetId">—</dd>
+
+                        <dt>Timestamp</dt>
+                        <dd id="auditDetailTimestamp">—</dd>
+
+                        <dt>Outcome</dt>
+                        <dd id="auditDetailOutcome">—</dd>
+
+                        <dt>Request reference</dt>
+                        <dd id="auditDetailRequestReference">—</dd>
+                    </dl>
+
+                    <div id="auditDetailSafeMetadata"></div>
+
+                    <button type="button"
+                            id="closeAuditDetailsButton"
+                            class="btn btn-secondary">
+                        Close Details
+                    </button>
+
+                </section>
+
+                <p id="auditLogsReadOnlyNotice">
+                    Audit history is read-only. Records must remain append-only
+                    from the application perspective. This page does not provide
+                    edit or delete operations.
+                </p>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

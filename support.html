@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Support | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/support.css">
+</head>
+
+<body data-page="support">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>Administration</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <a href="dashboard.html" class="admin-nav-link">
+                        Dashboard
+                    </a>
+
+                    <div class="admin-nav-section">
+                        <p class="admin-nav-heading">Platform Management</p>
+
+                        <a href="vehicles.html" class="admin-nav-link">Vehicles</a>
+                        <a href="bookings.html" class="admin-nav-link">Bookings</a>
+                        <a href="rentals.html" class="admin-nav-link">Rentals</a>
+                        <a href="customers.html" class="admin-nav-link">Customers</a>
+                        <a href="verification.html" class="admin-nav-link">Verification</a>
+                        <a href="payments.html" class="admin-nav-link">Payments</a>
+                        <a href="transactions.html" class="admin-nav-link">Transactions</a>
+                        <a href="pricing.html" class="admin-nav-link">Pricing</a>
+                        <a href="promotions.html" class="admin-nav-link">Promotions</a>
+                        <a href="destinations.html" class="admin-nav-link">Destinations</a>
+                        <a href="notifications.html" class="admin-nav-link">Notifications</a>
+                        <a href="messages.html" class="admin-nav-link">Messages</a>
+                        <a href="support.html" class="admin-nav-link active" aria-current="page">Support</a>
+                        <a href="reviews.html" class="admin-nav-link">Reviews</a>
+                    </div>
+
+                    <div class="admin-nav-section">
+                        <p class="admin-nav-heading">Administration</p>
+
+                        <a href="website-content.html" class="admin-nav-link">Website Content</a>
+                        <a href="staff.html" class="admin-nav-link">Staff</a>
+                        <a href="roles-permissions.html" class="admin-nav-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="admin-nav-link">Reports</a>
+                        <a href="settings.html" class="admin-nav-link">Settings</a>
+                        <a href="audit-logs.html" class="admin-nav-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="admin-topbar-title">
+                        <span>Support Management</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="supportPage">
+
+                <div class="page-header support-page-header">
+                    <div>
+                        <h1 id="supportTitle">Support Tickets</h1>
+                        <p>Manage customer support requests and responses.</p>
+                    </div>
+                </div>
+
+                <div
+                    id="supportAlert"
+                    class="support-alert"
+                    role="alert"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <section class="filter-section support-filter-section">
+
+                    <div class="form-group">
+                        <label for="supportSearch">Search tickets</label>
+                        <input
+                            type="search"
+                            id="supportSearch"
+                            placeholder="Ticket ID, customer or subject">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supportStatusFilter">Status</label>
+                        <select id="supportStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="open">Open</option>
+                            <option value="pending">Pending</option>
+                            <option value="in_progress">In progress</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supportPriorityFilter">Priority</label>
+                        <select id="supportPriorityFilter">
+                            <option value="">All priorities</option>
+                            <option value="low">Low</option>
+                            <option value="normal">Normal</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+
+                    <div class="support-filter-actions">
+                        <button
+                            type="button"
+                            id="applySupportFilters"
+                            class="btn btn-primary">
+                            Apply
+                        </button>
+
+                        <button
+                            type="button"
+                            id="resetSupportFilters"
+                            class="btn btn-secondary">
+                            Reset
+                        </button>
+                    </div>
+
+                </section>
+
+                <section class="data-section support-queue-section">
+
+                    <div class="support-section-header">
+                        <div>
+                            <h2>Support Queue</h2>
+                            <p>Review and manage customer support tickets.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive support-table-wrapper">
+                        <table id="supportTicketsTable">
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Customer</th>
+                                    <th>Subject</th>
+                                    <th>Created</th>
+                                    <th>Assigned Staff</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="supportTicketsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="supportLoading" class="support-state-message" role="status" hidden>
+                        Loading support tickets...
+                    </p>
+
+                    <p id="supportEmpty" class="support-state-message" hidden>
+                        No support tickets found.
+                    </p>
+
+                    <div id="supportPagination" class="support-pagination"></div>
+
+                </section>
+
+                <section
+                    class="details-section support-ticket-details"
+                    id="supportTicketDetails"
+                    hidden>
+
+                    <div class="support-section-header">
+                        <div>
+                            <h2 id="supportTicketTitle">Ticket Details</h2>
+                            <p>Review the conversation and update the ticket.</p>
+                        </div>
+                    </div>
+
+                    <div class="support-ticket-information">
+                        <div id="supportCustomerDetails"></div>
+                        <div id="supportTicketConversation"></div>
+                    </div>
+
+                    <form id="supportTicketUpdateForm" class="support-update-form">
+
+                        <input type="hidden" id="supportTicketId">
+
+                        <div class="support-form-grid">
+
+                            <div class="form-group">
+                                <label for="supportAssignedStaff">
+                                    Assign to staff
+                                </label>
+
+                                <select id="supportAssignedStaff">
+                                    <option value="">Unassigned</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="supportTicketPriority">Priority</label>
+
+                                <select id="supportTicketPriority">
+                                    <option value="low">Low</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="supportTicketStatus">Status</label>
+
+                                <select id="supportTicketStatus">
+                                    <option value="open">Open</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="in_progress">In progress</option>
+                                    <option value="resolved">Resolved</option>
+                                    <option value="closed">Closed</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group support-reply-group">
+                            <label for="supportReply">Reply to customer</label>
+
+                            <textarea
+                                id="supportReply"
+                                rows="4"
+                                placeholder="Write your response to the customer..."></textarea>
+                        </div>
+
+                        <div class="support-form-actions">
+                            <button
+                                type="submit"
+                                id="saveSupportTicketButton"
+                                class="btn btn-primary">
+                                Save Ticket Update
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+
+</body>
+</html>

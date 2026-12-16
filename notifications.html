@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Notifications | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/notifications.css">
+</head>
+
+<body data-page="notifications">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                </div>
+
+                <nav class="sidebar-navigation" aria-label="Admin navigation">
+
+                    <div class="sidebar-section">
+                        <p class="sidebar-section-title">Main</p>
+                        <a href="dashboard.html" class="sidebar-link">
+                            Dashboard
+                        </a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <p class="sidebar-section-title">Platform Management</p>
+
+                        <a href="vehicles.html" class="sidebar-link">Vehicles</a>
+                        <a href="bookings.html" class="sidebar-link">Bookings</a>
+                        <a href="rentals.html" class="sidebar-link">Rentals</a>
+                        <a href="customers.html" class="sidebar-link">Customers</a>
+                        <a href="verification.html" class="sidebar-link">Verification</a>
+                        <a href="payments.html" class="sidebar-link">Payments</a>
+                        <a href="transactions.html" class="sidebar-link">Transactions</a>
+                        <a href="pricing.html" class="sidebar-link">Pricing</a>
+                        <a href="promotions.html" class="sidebar-link">Promotions</a>
+                        <a href="destinations.html" class="sidebar-link">Destinations</a>
+                        <a href="notifications.html" class="sidebar-link active" aria-current="page">
+                            Notifications
+                        </a>
+                        <a href="messages.html" class="sidebar-link">Messages</a>
+                        <a href="support.html" class="sidebar-link">Support</a>
+                        <a href="reviews.html" class="sidebar-link">Reviews</a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <p class="sidebar-section-title">Administration</p>
+
+                        <a href="website-content.html" class="sidebar-link">Website Content</a>
+                        <a href="staff.html" class="sidebar-link">Staff</a>
+                        <a href="roles-permissions.html" class="sidebar-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="sidebar-link">Reports</a>
+                        <a href="settings.html" class="sidebar-link">Settings</a>
+                        <a href="audit-logs.html" class="sidebar-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Open navigation menu"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="topbar-heading">
+                        <span class="topbar-section-label">Platform Management</span>
+                        <span class="topbar-page-title">Notifications</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="notificationsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="notificationsTitle">Notifications</h1>
+                        <p>Create announcements and inspect notification delivery.</p>
+                    </div>
+
+                    <button type="button"
+                            id="createNotificationButton"
+                            class="btn btn-primary">
+                        Create Notification
+                    </button>
+                </div>
+
+                <div id="notificationsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="notificationSearch">Search notifications</label>
+                        <input type="search"
+                               id="notificationSearch"
+                               placeholder="Search notification title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notificationTypeFilter">Type</label>
+                        <select id="notificationTypeFilter">
+                            <option value="">All types</option>
+                            <option value="announcement">Announcement</option>
+                            <option value="booking">Booking</option>
+                            <option value="payment">Payment</option>
+                            <option value="system">System</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notificationDeliveryFilter">Delivery status</label>
+                        <select id="notificationDeliveryFilter">
+                            <option value="">All delivery statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="sent">Sent</option>
+                            <option value="failed">Failed</option>
+                            <option value="partial">Partially delivered</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            id="applyNotificationFilters"
+                            class="btn btn-primary">
+                        Apply
+                    </button>
+
+                    <button type="button"
+                            id="resetNotificationFilters"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section">
+                    <h2>Notification History</h2>
+
+                    <div class="table-responsive">
+                        <table id="notificationsTable">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Audience</th>
+                                    <th>Created</th>
+                                    <th>Delivery Status</th>
+                                    <th>Delivered</th>
+                                    <th>Failed</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="notificationsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="notificationsLoading" role="status" hidden>
+                        Loading notifications...
+                    </p>
+
+                    <p id="notificationsEmpty" hidden>
+                        No notifications found.
+                    </p>
+
+                    <div id="notificationsPagination"></div>
+                </section>
+
+                <section class="data-section">
+                    <h2>Notification Templates</h2>
+
+                    <div class="table-responsive">
+                        <table id="notificationTemplatesTable">
+                            <thead>
+                                <tr>
+                                    <th>Template Name</th>
+                                    <th>Notification Type</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="notificationTemplatesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="notificationTemplatesEmpty" hidden>
+                        No notification templates available.
+                    </p>
+                </section>
+
+                <dialog id="notificationFormDialog"
+                        aria-labelledby="notificationFormTitle">
+
+                    <h2 id="notificationFormTitle">Create Notification</h2>
+
+                    <form id="notificationForm">
+                        <input type="hidden" id="notificationId">
+
+                        <div class="form-group">
+                            <label for="notificationTitle">Title</label>
+                            <input type="text"
+                                   id="notificationTitle"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notificationMessage">Message</label>
+                            <textarea id="notificationMessage"
+                                      rows="5"
+                                      required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notificationType">Type</label>
+                            <select id="notificationType" required>
+                                <option value="announcement">Announcement</option>
+                                <option value="system">System</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notificationAudience">Audience</label>
+                            <select id="notificationAudience" required>
+                                <option value="all_customers">All customers</option>
+                                <option value="verified_customers">
+                                    Verified customers
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notificationTemplate">Template</label>
+                            <select id="notificationTemplate">
+                                <option value="">No template</option>
+                            </select>
+                        </div>
+
+                        <label>
+                            <input type="checkbox"
+                                   id="notificationSendImmediately">
+                            Send immediately
+                        </label>
+
+                        <button type="submit"
+                                id="saveNotificationButton"
+                                class="btn btn-primary">
+                            Save Notification
+                        </button>
+
+                        <button type="button"
+                                id="cancelNotificationFormButton"
+                                class="btn btn-secondary">
+                            Cancel
+                        </button>
+                    </form>
+                </dialog>
+
+                <dialog id="notificationDeliveryDialog">
+                    <h2>Delivery Details</h2>
+                    <div id="notificationDeliveryDetails"></div>
+
+                    <button type="button"
+                            id="closeNotificationDeliveryDialog"
+                            class="btn btn-secondary">
+                        Close
+                    </button>
+                </dialog>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

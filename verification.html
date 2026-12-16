@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Verification | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/verification.css">
+</head>
+
+<body data-page="verification">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <!-- SIDEBAR -->
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-content">
+
+                    <div class="admin-sidebar-brand">
+                        <a href="dashboard.html">SIR KONG RIDES</a>
+                        <span>ADMIN PANEL</span>
+                    </div>
+
+                    <nav class="admin-sidebar-nav">
+
+                        <div class="admin-nav-group">
+                            <span class="admin-nav-heading">MAIN MENU</span>
+
+                            <a href="dashboard.html" class="admin-nav-link">
+                                Dashboard
+                            </a>
+                        </div>
+
+                        <div class="admin-nav-group">
+                            <span class="admin-nav-heading">PLATFORM MANAGEMENT</span>
+
+                            <a href="vehicles.html" class="admin-nav-link">
+                                Vehicles
+                            </a>
+
+                            <a href="bookings.html" class="admin-nav-link">
+                                Bookings
+                            </a>
+
+                            <a href="rentals.html" class="admin-nav-link">
+                                Rentals
+                            </a>
+
+                            <a href="customers.html" class="admin-nav-link">
+                                Customers
+                            </a>
+
+                            <a href="verification.html"
+                               class="admin-nav-link active"
+                               aria-current="page">
+                                Verification
+                            </a>
+
+                            <a href="payments.html" class="admin-nav-link">
+                                Payments
+                            </a>
+
+                            <a href="transactions.html" class="admin-nav-link">
+                                Transactions
+                            </a>
+
+                            <a href="pricing.html" class="admin-nav-link">
+                                Pricing
+                            </a>
+
+                            <a href="promotions.html" class="admin-nav-link">
+                                Promotions
+                            </a>
+
+                            <a href="destinations.html" class="admin-nav-link">
+                                Destinations
+                            </a>
+
+                            <a href="notifications.html" class="admin-nav-link">
+                                Notifications
+                            </a>
+
+                            <a href="messages.html" class="admin-nav-link">
+                                Messages
+                            </a>
+
+                            <a href="support.html" class="admin-nav-link">
+                                Support
+                            </a>
+
+                            <a href="reviews.html" class="admin-nav-link">
+                                Reviews
+                            </a>
+                        </div>
+
+                        <div class="admin-nav-group">
+                            <span class="admin-nav-heading">ADMINISTRATION</span>
+
+                            <a href="website-content.html" class="admin-nav-link">
+                                Website Content
+                            </a>
+
+                            <a href="staff.html" class="admin-nav-link">
+                                Staff
+                            </a>
+
+                            <a href="roles-permissions.html" class="admin-nav-link">
+                                Roles &amp; Permissions
+                            </a>
+
+                            <a href="reports.html" class="admin-nav-link">
+                                Reports
+                            </a>
+
+                            <a href="settings.html" class="admin-nav-link">
+                                Settings
+                            </a>
+
+                            <a href="audit-logs.html" class="admin-nav-link">
+                                Audit Logs
+                            </a>
+                        </div>
+
+                    </nav>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main">
+
+            <!-- HEADER / TOPBAR -->
+            <header id="adminTopbar" class="admin-topbar">
+                <div class="verification-topbar">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div id="adminTopbarContainer"></div>
+
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="admin-content" id="verificationPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="verificationTitle">
+                            Identity Verification
+                        </h1>
+
+                        <p>
+                            Review customer identity and driving licence submissions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ALERT -->
+                <div
+                    id="verificationAlert"
+                    role="alert"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- FILTERS -->
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="verificationSearch">
+                            Search submissions
+                        </label>
+
+                        <input
+                            type="search"
+                            id="verificationSearch"
+                            placeholder="Customer or submission ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="verificationStatusFilter">
+                            Status
+                        </label>
+
+                        <select id="verificationStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="resubmission_requested">
+                                Resubmission requested
+                            </option>
+                        </select>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="applyVerificationFilters"
+                        class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                </section>
+
+                <!-- SUBMISSIONS TABLE -->
+                <section class="data-section">
+
+                    <h2>Verification Submissions</h2>
+
+                    <div class="table-responsive">
+                        <table id="verificationTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Submission</th>
+                                    <th>Customer</th>
+                                    <th>Document Type</th>
+                                    <th>Submitted</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="verificationTableBody"></tbody>
+
+                        </table>
+                    </div>
+
+                    <p id="verificationLoading" role="status" hidden>
+                        Loading submissions...
+                    </p>
+
+                    <p id="verificationEmpty" hidden>
+                        No verification submissions found.
+                    </p>
+
+                    <div id="verificationPagination"></div>
+
+                </section>
+
+                <!-- VERIFICATION REVIEW -->
+                <section
+                    class="details-section"
+                    id="verificationReviewSection"
+                    hidden>
+
+                    <h2>Review Submission</h2>
+
+                    <p id="verificationCustomerName">
+                        Customer: —
+                    </p>
+
+                    <p id="verificationDocumentType">
+                        Document: —
+                    </p>
+
+                    <p id="verificationSubmissionDate">
+                        Submitted: —
+                    </p>
+
+                    <!-- PRIVATE DOCUMENT VIEWER -->
+                    <div id="verificationDocumentViewer">
+                        <p>
+                            Document preview will only be loaded through
+                            an authorized private backend endpoint.
+                        </p>
+                    </div>
+
+                    <!-- REVIEW NOTES -->
+                    <div class="form-group">
+                        <label for="verificationReviewReason">
+                            Review notes / rejection reason
+                        </label>
+
+                        <textarea
+                            id="verificationReviewReason"
+                            rows="4"></textarea>
+                    </div>
+
+                    <!-- REVIEW ACTIONS -->
+                    <div class="verification-review-actions">
+
+                        <button
+                            type="button"
+                            id="approveVerificationButton"
+                            class="btn btn-primary">
+                            Approve
+                        </button>
+
+                        <button
+                            type="button"
+                            id="rejectVerificationButton"
+                            class="btn btn-danger">
+                            Reject
+                        </button>
+
+                        <button
+                            type="button"
+                            id="requestResubmissionButton"
+                            class="btn btn-secondary">
+                            Request Resubmission
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+
+</body>
+</html>

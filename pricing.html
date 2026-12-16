@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Pricing | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/priceing.css">
+</head>
+
+<body data-page="pricing">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                </div>
+
+                <nav class="sidebar-navigation" aria-label="Admin navigation">
+
+                    <div class="sidebar-section">
+                        <p class="sidebar-section-title">Main</p>
+                        <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <p class="sidebar-section-title">Platform Management</p>
+
+                        <a href="vehicles.html" class="sidebar-link">Vehicles</a>
+                        <a href="bookings.html" class="sidebar-link">Bookings</a>
+                        <a href="rentals.html" class="sidebar-link">Rentals</a>
+                        <a href="customers.html" class="sidebar-link">Customers</a>
+                        <a href="verification.html" class="sidebar-link">Verification</a>
+                        <a href="payments.html" class="sidebar-link">Payments</a>
+                        <a href="transactions.html" class="sidebar-link">Transactions</a>
+                        <a href="pricing.html" class="sidebar-link active" aria-current="page">Pricing</a>
+                        <a href="promotions.html" class="sidebar-link">Promotions</a>
+                        <a href="destinations.html" class="sidebar-link">Destinations</a>
+                        <a href="notifications.html" class="sidebar-link">Notifications</a>
+                        <a href="messages.html" class="sidebar-link">Messages</a>
+                        <a href="support.html" class="sidebar-link">Support</a>
+                        <a href="reviews.html" class="sidebar-link">Reviews</a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <p class="sidebar-section-title">Administration</p>
+
+                        <a href="website-content.html" class="sidebar-link">Website Content</a>
+                        <a href="staff.html" class="sidebar-link">Staff</a>
+                        <a href="roles-permissions.html" class="sidebar-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="sidebar-link">Reports</a>
+                        <a href="settings.html" class="sidebar-link">Settings</a>
+                        <a href="audit-logs.html" class="sidebar-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Open navigation menu"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="topbar-heading">
+                        <span class="topbar-section-label">Platform Management</span>
+                        <span class="topbar-page-title">Pricing</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="pricingPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="pricingTitle">Pricing Management</h1>
+                        <p>Manage supported rental rates, fees and deposits.</p>
+                    </div>
+                </div>
+
+                <div id="pricingAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="data-section">
+                    <h2>Category Pricing</h2>
+
+                    <div class="table-responsive">
+                        <table id="categoryPricingTable">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Hourly Rate</th>
+                                    <th>Daily Rate</th>
+                                    <th>Weekly Rate</th>
+                                    <th>Monthly Rate</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoryPricingTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="categoryPricingEmpty" hidden>
+                        No category pricing configurations available.
+                    </p>
+                </section>
+
+                <section class="form-section">
+                    <h2 id="pricingFormTitle">Add or Edit Pricing Rule</h2>
+
+                    <form id="pricingForm">
+
+                        <input type="hidden" id="pricingRuleId">
+
+                        <div class="form-group">
+                            <label for="pricingCategory">Vehicle category</label>
+                            <select id="pricingCategory" required>
+                                <option value="">Select category</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pricingHourlyRate">Hourly rate (UGX)</label>
+                            <input type="number" id="pricingHourlyRate" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pricingDailyRate">Daily rate (UGX)</label>
+                            <input type="number" id="pricingDailyRate" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pricingWeeklyRate">Weekly rate (UGX)</label>
+                            <input type="number" id="pricingWeeklyRate" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pricingMonthlyRate">Monthly rate (UGX)</label>
+                            <input type="number" id="pricingMonthlyRate" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pricingSecurityDeposit">
+                                Default security deposit (UGX)
+                            </label>
+                            <input type="number" id="pricingSecurityDeposit" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pricingRuleStatus">Rule status</label>
+                            <select id="pricingRuleStatus">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit"
+                                    id="savePricingRuleButton"
+                                    class="btn btn-primary">
+                                Save Pricing Rule
+                            </button>
+
+                            <button type="button"
+                                    id="resetPricingFormButton"
+                                    class="btn btn-secondary">
+                                Clear Form
+                            </button>
+                        </div>
+
+                    </form>
+                </section>
+
+                <section class="data-section">
+                    <h2>Additional Fees</h2>
+
+                    <div class="table-responsive">
+                        <table id="pricingFeesTable">
+                            <thead>
+                                <tr>
+                                    <th>Fee Name</th>
+                                    <th>Amount</th>
+                                    <th>Calculation Type</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pricingFeesTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="pricingFeesEmpty" hidden>
+                        No additional fee configurations available.
+                    </p>
+                </section>
+
+                <section class="form-section">
+                    <h2>Add or Edit Additional Fee</h2>
+
+                    <form id="pricingFeeForm">
+
+                        <input type="hidden" id="pricingFeeId">
+
+                        <div class="form-group">
+                            <label for="pricingFeeName">Fee name</label>
+                            <input type="text" id="pricingFeeName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pricingFeeAmount">Amount</label>
+                            <input type="number" id="pricingFeeAmount" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pricingFeeType">Calculation type</label>
+                            <select id="pricingFeeType">
+                                <option value="fixed">Fixed amount</option>
+                                <option value="percentage">Percentage</option>
+                            </select>
+                        </div>
+
+                        <button type="submit"
+                                id="savePricingFeeButton"
+                                class="btn btn-primary">
+                            Save Fee
+                        </button>
+
+                    </form>
+                </section>
+
+                <p id="pricingLoading" role="status" hidden>
+                    Loading pricing configuration...
+                </p>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Promotions | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/promotions.css">
+</head>
+
+<body data-page="promotions">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>ADMIN PANEL</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <a href="dashboard.html" class="sidebar-link">
+                        Dashboard
+                    </a>
+
+                    <div class="sidebar-section">
+                        <span class="sidebar-section-title">Platform Management</span>
+
+                        <a href="vehicles.html" class="sidebar-link">Vehicles</a>
+                        <a href="bookings.html" class="sidebar-link">Bookings</a>
+                        <a href="rentals.html" class="sidebar-link">Rentals</a>
+                        <a href="customers.html" class="sidebar-link">Customers</a>
+                        <a href="verification.html" class="sidebar-link">Verification</a>
+                        <a href="payments.html" class="sidebar-link">Payments</a>
+                        <a href="transactions.html" class="sidebar-link">Transactions</a>
+                        <a href="pricing.html" class="sidebar-link">Pricing</a>
+                        <a href="promotions.html" class="sidebar-link active" aria-current="page">Promotions</a>
+                        <a href="destinations.html" class="sidebar-link">Destinations</a>
+                        <a href="notifications.html" class="sidebar-link">Notifications</a>
+                        <a href="messages.html" class="sidebar-link">Messages</a>
+                        <a href="support.html" class="sidebar-link">Support</a>
+                        <a href="reviews.html" class="sidebar-link">Reviews</a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <span class="sidebar-section-title">Administration</span>
+
+                        <a href="website-content.html" class="sidebar-link">Website Content</a>
+                        <a href="staff.html" class="sidebar-link">Staff</a>
+                        <a href="roles-permissions.html" class="sidebar-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="sidebar-link">Reports</a>
+                        <a href="settings.html" class="sidebar-link">Settings</a>
+                        <a href="audit-logs.html" class="sidebar-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Toggle navigation menu"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="admin-topbar-title">
+                        <span>Promotions</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="promotionsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="promotionsTitle">Promotions</h1>
+                        <p>Manage discount codes and promotional campaigns.</p>
+                    </div>
+
+                    <button type="button"
+                            id="createPromotionButton"
+                            class="btn btn-primary">
+                        Create Promotion
+                    </button>
+                </div>
+
+                <div id="promotionsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="promotionSearch">Search promotions</label>
+                        <input type="search"
+                               id="promotionSearch"
+                               placeholder="Promotion name or discount code">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="promotionStatusFilter">Status</label>
+                        <select id="promotionStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="active">Active</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="expired">Expired</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            id="applyPromotionFilters"
+                            class="btn btn-primary">
+                        Apply
+                    </button>
+
+                    <button type="button"
+                            id="resetPromotionFilters"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section">
+                    <h2>Promotional Campaigns</h2>
+
+                    <div class="table-responsive">
+                        <table id="promotionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Promotion</th>
+                                    <th>Discount Code</th>
+                                    <th>Discount</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Usage</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="promotionsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="promotionsLoading" role="status" hidden>
+                        Loading promotions...
+                    </p>
+
+                    <p id="promotionsEmpty" hidden>
+                        No promotions found.
+                    </p>
+
+                    <div id="promotionsPagination"></div>
+                </section>
+
+                <dialog id="promotionFormDialog"
+                        aria-labelledby="promotionFormTitle">
+
+                    <h2 id="promotionFormTitle">Create Promotion</h2>
+
+                    <form id="promotionForm">
+
+                        <input type="hidden" id="promotionId">
+
+                        <div class="form-group">
+                            <label for="promotionName">Promotion name</label>
+                            <input type="text" id="promotionName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionCode">Discount code</label>
+                            <input type="text" id="promotionCode" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionDescription">Description</label>
+                            <textarea id="promotionDescription" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionDiscountType">Discount type</label>
+                            <select id="promotionDiscountType" required>
+                                <option value="percentage">Percentage</option>
+                                <option value="fixed">Fixed amount</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionDiscountValue">Discount value</label>
+                            <input type="number"
+                                   id="promotionDiscountValue"
+                                   min="0"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionMinimumBooking">
+                                Minimum booking amount (UGX)
+                            </label>
+                            <input type="number"
+                                   id="promotionMinimumBooking"
+                                   min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionMaximumDiscount">
+                                Maximum discount (UGX)
+                            </label>
+                            <input type="number"
+                                   id="promotionMaximumDiscount"
+                                   min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionStartDate">Start date</label>
+                            <input type="datetime-local"
+                                   id="promotionStartDate"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionEndDate">End date</label>
+                            <input type="datetime-local"
+                                   id="promotionEndDate"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionUsageLimit">Total usage limit</label>
+                            <input type="number"
+                                   id="promotionUsageLimit"
+                                   min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionPerCustomerLimit">
+                                Usage limit per customer
+                            </label>
+                            <input type="number"
+                                   id="promotionPerCustomerLimit"
+                                   min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="promotionStatus">Status</label>
+                            <select id="promotionStatus">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                        <div class="promotion-form-actions">
+                            <button type="submit"
+                                    id="savePromotionButton"
+                                    class="btn btn-primary">
+                                Save Promotion
+                            </button>
+
+                            <button type="button"
+                                    id="cancelPromotionFormButton"
+                                    class="btn btn-secondary">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </form>
+                </dialog>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

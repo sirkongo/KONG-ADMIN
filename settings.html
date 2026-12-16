@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Settings | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/settings.css">
+</head>
+
+<body data-page="settings">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>Administration</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <a href="dashboard.html" class="admin-nav-link">
+                        Dashboard
+                    </a>
+
+                    <div class="admin-nav-section">
+                        <span class="admin-nav-heading">Platform Management</span>
+
+                        <a href="vehicles.html" class="admin-nav-link">Vehicles</a>
+                        <a href="bookings.html" class="admin-nav-link">Bookings</a>
+                        <a href="rentals.html" class="admin-nav-link">Rentals</a>
+                        <a href="customers.html" class="admin-nav-link">Customers</a>
+                        <a href="verification.html" class="admin-nav-link">Verification</a>
+                        <a href="payments.html" class="admin-nav-link">Payments</a>
+                        <a href="transactions.html" class="admin-nav-link">Transactions</a>
+                        <a href="pricing.html" class="admin-nav-link">Pricing</a>
+                        <a href="promotions.html" class="admin-nav-link">Promotions</a>
+                        <a href="destinations.html" class="admin-nav-link">Destinations</a>
+                        <a href="notifications.html" class="admin-nav-link">Notifications</a>
+                        <a href="messages.html" class="admin-nav-link">Messages</a>
+                        <a href="support.html" class="admin-nav-link">Support</a>
+                        <a href="reviews.html" class="admin-nav-link">Reviews</a>
+                    </div>
+
+                    <div class="admin-nav-section">
+                        <span class="admin-nav-heading">Administration</span>
+
+                        <a href="website-content.html" class="admin-nav-link">Website Content</a>
+                        <a href="staff.html" class="admin-nav-link">Staff</a>
+                        <a href="roles-permissions.html" class="admin-nav-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="admin-nav-link">Reports</a>
+                        <a href="settings.html"
+                           class="admin-nav-link active"
+                           aria-current="page">
+                            Settings
+                        </a>
+                        <a href="audit-logs.html" class="admin-nav-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button type="button"
+                            id="adminMenuToggle"
+                            class="admin-menu-toggle"
+                            aria-label="Toggle navigation"
+                            aria-controls="adminSidebar"
+                            aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="admin-topbar-title">
+                        <span>Administration</span>
+                        <strong>Platform Settings</strong>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="settingsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="settingsTitle">Platform Settings</h1>
+                        <p>Manage supported business and platform configuration.</p>
+                    </div>
+                </div>
+
+                <div id="settingsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <nav id="settingsSectionNavigation"
+                     aria-label="Settings sections">
+
+                    <button type="button"
+                            id="showBusinessSettings"
+                            data-settings-section="business"
+                            class="settings-tab active"
+                            aria-pressed="true">
+                        Business
+                    </button>
+
+                    <button type="button"
+                            id="showBookingSettings"
+                            data-settings-section="booking"
+                            class="settings-tab"
+                            aria-pressed="false">
+                        Booking
+                    </button>
+
+                    <button type="button"
+                            id="showPricingSettings"
+                            data-settings-section="pricing"
+                            class="settings-tab"
+                            aria-pressed="false">
+                        Pricing
+                    </button>
+
+                    <button type="button"
+                            id="showPaymentSettings"
+                            data-settings-section="payments"
+                            class="settings-tab"
+                            aria-pressed="false">
+                        Payments
+                    </button>
+
+                    <button type="button"
+                            id="showNotificationSettings"
+                            data-settings-section="notifications"
+                            class="settings-tab"
+                            aria-pressed="false">
+                        Notifications
+                    </button>
+
+                    <button type="button"
+                            id="showVerificationSettings"
+                            data-settings-section="verification"
+                            class="settings-tab"
+                            aria-pressed="false">
+                        Verification
+                    </button>
+
+                </nav>
+
+                <section class="form-section settings-panel"
+                         id="businessSettingsSection">
+
+                    <h2>Business Settings</h2>
+
+                    <form id="businessSettingsForm">
+
+                        <div class="form-group">
+                            <label for="settingBusinessName">Business name</label>
+                            <input type="text" id="settingBusinessName">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingBusinessEmail">Business email</label>
+                            <input type="email" id="settingBusinessEmail">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingBusinessPhone">Business phone</label>
+                            <input type="tel" id="settingBusinessPhone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingBusinessAddress">Business address</label>
+                            <textarea id="settingBusinessAddress" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                id="saveBusinessSettingsButton"
+                                class="btn btn-primary">
+                            Save Business Settings
+                        </button>
+
+                    </form>
+                </section>
+
+                <section class="form-section settings-panel"
+                         id="bookingSettingsSection"
+                         hidden>
+
+                    <h2>Booking Settings</h2>
+
+                    <form id="bookingSettingsForm">
+
+                        <div class="form-group">
+                            <label for="settingMinimumRentalDuration">
+                                Minimum rental duration
+                            </label>
+                            <input type="number"
+                                   id="settingMinimumRentalDuration"
+                                   min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingMaximumRentalDuration">
+                                Maximum rental duration
+                            </label>
+                            <input type="number"
+                                   id="settingMaximumRentalDuration"
+                                   min="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingBookingNotice">
+                                Minimum advance booking notice
+                            </label>
+                            <input type="number"
+                                   id="settingBookingNotice"
+                                   min="0">
+                        </div>
+
+                        <button type="submit"
+                                id="saveBookingSettingsButton"
+                                class="btn btn-primary">
+                            Save Booking Settings
+                        </button>
+
+                    </form>
+                </section>
+
+                <section class="form-section settings-panel"
+                         id="pricingSettingsSection"
+                         hidden>
+
+                    <h2>Pricing Settings</h2>
+
+                    <form id="platformPricingSettingsForm">
+
+                        <div class="form-group">
+                            <label for="settingDefaultCurrency">Default currency</label>
+                            <select id="settingDefaultCurrency">
+                                <option value="UGX">UGX</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingTaxRate">Tax rate (%)</label>
+                            <input type="number"
+                                   id="settingTaxRate"
+                                   min="0"
+                                   max="100"
+                                   step="0.01">
+                        </div>
+
+                        <button type="submit"
+                                id="savePlatformPricingSettingsButton"
+                                class="btn btn-primary">
+                            Save Pricing Settings
+                        </button>
+
+                    </form>
+                </section>
+
+                <section class="form-section settings-panel"
+                         id="paymentSettingsSection"
+                         hidden>
+
+                    <h2>Payment Settings</h2>
+
+                    <p class="settings-description">
+                        Payment provider credentials and secrets must never
+                        be displayed or stored in this page. Only safe,
+                        backend-supported configuration fields may be edited.
+                    </p>
+
+                    <form id="paymentSettingsForm">
+
+                        <div class="form-group">
+                            <label for="settingPaymentProvider">Payment provider</label>
+                            <select id="settingPaymentProvider">
+                                <option value="">Select configured provider</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingPaymentMode">Payment mode</label>
+                            <select id="settingPaymentMode">
+                                <option value="test">Test</option>
+                                <option value="live">Live</option>
+                            </select>
+                        </div>
+
+                        <button type="submit"
+                                id="savePaymentSettingsButton"
+                                class="btn btn-primary">
+                            Save Payment Settings
+                        </button>
+
+                    </form>
+                </section>
+
+                <section class="form-section settings-panel"
+                         id="notificationSettingsSection"
+                         hidden>
+
+                    <h2>Notification Settings</h2>
+
+                    <form id="notificationSettingsForm">
+
+                        <label class="settings-checkbox">
+                            <input type="checkbox" id="settingBookingNotifications">
+                            <span>Enable booking notifications</span>
+                        </label>
+
+                        <label class="settings-checkbox">
+                            <input type="checkbox" id="settingPaymentNotifications">
+                            <span>Enable payment notifications</span>
+                        </label>
+
+                        <label class="settings-checkbox">
+                            <input type="checkbox" id="settingSystemNotifications">
+                            <span>Enable system notifications</span>
+                        </label>
+
+                        <button type="submit"
+                                id="saveNotificationSettingsButton"
+                                class="btn btn-primary">
+                            Save Notification Settings
+                        </button>
+
+                    </form>
+                </section>
+
+                <section class="form-section settings-panel"
+                         id="verificationSettingsSection"
+                         hidden>
+
+                    <h2>Verification Settings</h2>
+
+                    <form id="verificationSettingsForm">
+
+                        <label class="settings-checkbox">
+                            <input type="checkbox"
+                                   id="settingIdentityVerificationRequired">
+                            <span>Require identity verification</span>
+                        </label>
+
+                        <label class="settings-checkbox">
+                            <input type="checkbox"
+                                   id="settingDrivingVerificationRequired">
+                            <span>Require driving licence verification</span>
+                        </label>
+
+                        <button type="submit"
+                                id="saveVerificationSettingsButton"
+                                class="btn btn-primary">
+                            Save Verification Settings
+                        </button>
+
+                    </form>
+                </section>
+
+                <p id="settingsLoading" role="status" hidden>
+                    Loading platform settings...
+                </p>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

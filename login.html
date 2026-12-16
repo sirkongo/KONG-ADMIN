@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Admin Login | SIR-KONG-RIDES</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/login.css">
+</head>
+
+<body data-page="login">
+
+    <main class="auth-page" id="adminLoginPage">
+
+        <section class="auth-card" aria-labelledby="loginTitle">
+
+            <a href="../index.html" class="auth-brand">
+                <img src="assets/images/logo/logo.png"
+                     alt="SIR-KONG-RIDES"
+                     class="auth-logo">
+            </a>
+
+            <header class="auth-header">
+                <h1 id="loginTitle">Administrator Sign In</h1>
+                <p>Sign in to manage SIR-KONG-RIDES.</p>
+            </header>
+
+            <div id="loginAlert"
+                 class="alert"
+                 role="alert"
+                 aria-live="polite"
+                 hidden></div>
+
+            <form id="adminLoginForm" novalidate>
+
+                <div class="form-group">
+                    <label for="adminEmail">Email address</label>
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        name="email"
+                        autocomplete="username"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required>
+
+                        <button
+                            type="button"
+                            id="toggleAdminPassword"
+                            aria-label="Show password"
+                            aria-pressed="false">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    id="adminLoginButton"
+                    class="btn btn-primary">
+                    Sign In
+                </button>
+
+                <p id="loginLoadingMessage"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                    Authenticating...
+                </p>
+
+            </form>
+
+            <p class="auth-footer">
+                Authorized administrators only.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

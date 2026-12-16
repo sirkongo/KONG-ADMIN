@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Bookings | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/bookings.css">
+</head>
+
+<body data-page="bookings">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <!-- ADMIN SIDEBAR -->
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <a href="dashboard.html" class="admin-brand">
+                    SIR KONG RIDES
+                </a>
+            </div>
+
+            <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                <a href="dashboard.html" class="admin-nav-link">
+                    Dashboard
+                </a>
+
+                <a href="vehicles.html" class="admin-nav-link">
+                    Vehicles
+                </a>
+
+                <a href="bookings.html" class="admin-nav-link active"
+                   aria-current="page">
+                    Bookings
+                </a>
+
+                <a href="rentals.html" class="admin-nav-link">
+                    Rentals
+                </a>
+
+                <a href="customers.html" class="admin-nav-link">
+                    Customers
+                </a>
+
+                <a href="verification.html" class="admin-nav-link">
+                    Verification
+                </a>
+
+                <a href="payments.html" class="admin-nav-link">
+                    Payments
+                </a>
+
+                <a href="transactions.html" class="admin-nav-link">
+                    Transactions
+                </a>
+
+                <a href="pricing.html" class="admin-nav-link">
+                    Pricing
+                </a>
+
+                <a href="promotions.html" class="admin-nav-link">
+                    Promotions
+                </a>
+
+                <a href="destinations.html" class="admin-nav-link">
+                    Destinations
+                </a>
+
+                <a href="notifications.html" class="admin-nav-link">
+                    Notifications
+                </a>
+
+                <a href="messages.html" class="admin-nav-link">
+                    Messages
+                </a>
+
+                <a href="support.html" class="admin-nav-link">
+                    Support
+                </a>
+
+                <a href="reviews.html" class="admin-nav-link">
+                    Reviews
+                </a>
+
+                <a href="website-content.html" class="admin-nav-link">
+                    Website Content
+                </a>
+
+                <a href="staff.html" class="admin-nav-link">
+                    Staff
+                </a>
+
+                <a href="roles-permissions.html" class="admin-nav-link">
+                    Roles &amp; Permissions
+                </a>
+
+                <a href="reports.html" class="admin-nav-link">
+                    Reports
+                </a>
+
+                <a href="settings.html" class="admin-nav-link">
+                    Settings
+                </a>
+
+                <a href="audit-logs.html" class="admin-nav-link">
+                    Audit Logs
+                </a>
+
+            </nav>
+        </aside>
+
+        <div class="admin-main">
+
+            <!-- ADMIN HEADER -->
+            <header id="adminTopbar" class="admin-topbar">
+                <button type="button"
+                        class="admin-menu-toggle"
+                        id="adminMenuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="adminSidebar"
+                        aria-expanded="true">
+                    ☰
+                </button>
+
+                <div class="admin-topbar-title">
+                    <span>Administration</span>
+                    <strong>Bookings</strong>
+                </div>
+
+                <div id="adminTopbarContainer"></div>
+            </header>
+
+            <main class="admin-content" id="bookingsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="bookingsTitle">Bookings</h1>
+                        <p>Manage customer vehicle reservations.</p>
+                    </div>
+                </div>
+
+                <div id="bookingsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="bookingSearch">Search bookings</label>
+                        <input type="search" id="bookingSearch"
+                               placeholder="Booking ID or customer">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingStatusFilter">Status</label>
+                        <select id="bookingStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingStartDate">From</label>
+                        <input type="date" id="bookingStartDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingEndDate">To</label>
+                        <input type="date" id="bookingEndDate">
+                    </div>
+
+                    <button type="button"
+                            id="applyBookingFilters"
+                            class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                    <button type="button"
+                            id="resetBookingFilters"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section">
+
+                    <div class="section-header">
+                        <h2>Booking Queue</h2>
+                        <span id="bookingResultsCount">— bookings</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="bookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Customer</th>
+                                    <th>Vehicle</th>
+                                    <th>Pickup Date</th>
+                                    <th>Return Date</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="bookingsLoading" role="status" hidden>
+                        Loading bookings...
+                    </p>
+
+                    <p id="bookingsEmpty" hidden>
+                        No bookings found.
+                    </p>
+
+                    <div id="bookingsPagination"></div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+
+    <script>
+        const menuToggle = document.getElementById("adminMenuToggle");
+        const adminLayout = document.getElementById("adminLayout");
+
+        menuToggle?.addEventListener("click", () => {
+            const isOpen = adminLayout.classList.toggle("sidebar-collapsed");
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        });
+    </script>
+
+</body>
+</html>

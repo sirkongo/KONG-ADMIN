@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Reports | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/reports.css">
+</head>
+
+<body data-page="reports">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>ADMIN PANEL</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <a href="dashboard.html" class="sidebar-link">
+                        Dashboard
+                    </a>
+
+                    <div class="sidebar-section">
+                        <span class="sidebar-section-title">Platform Management</span>
+
+                        <a href="vehicles.html" class="sidebar-link">Vehicles</a>
+                        <a href="bookings.html" class="sidebar-link">Bookings</a>
+                        <a href="rentals.html" class="sidebar-link">Rentals</a>
+                        <a href="customers.html" class="sidebar-link">Customers</a>
+                        <a href="verification.html" class="sidebar-link">Verification</a>
+                        <a href="payments.html" class="sidebar-link">Payments</a>
+                        <a href="transactions.html" class="sidebar-link">Transactions</a>
+                        <a href="pricing.html" class="sidebar-link">Pricing</a>
+                        <a href="promotions.html" class="sidebar-link">Promotions</a>
+                        <a href="destinations.html" class="sidebar-link">Destinations</a>
+                        <a href="notifications.html" class="sidebar-link">Notifications</a>
+                        <a href="messages.html" class="sidebar-link">Messages</a>
+                        <a href="support.html" class="sidebar-link">Support</a>
+                        <a href="reviews.html" class="sidebar-link">Reviews</a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <span class="sidebar-section-title">Administration</span>
+
+                        <a href="website-content.html" class="sidebar-link">Website Content</a>
+                        <a href="staff.html" class="sidebar-link">Staff</a>
+                        <a href="roles-permissions.html" class="sidebar-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="sidebar-link active" aria-current="page">Reports</a>
+                        <a href="settings.html" class="sidebar-link">Settings</a>
+                        <a href="audit-logs.html" class="sidebar-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Toggle navigation menu"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="admin-topbar-title">
+                        <span>Business Reports</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="reportsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="reportsTitle">Business Reports</h1>
+                        <p>View authorized business reports for a selected period.</p>
+                    </div>
+                </div>
+
+                <div id="reportsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="reportType">Report type</label>
+                        <select id="reportType" required>
+                            <option value="bookings">Bookings</option>
+                            <option value="rentals">Rentals</option>
+                            <option value="revenue">Revenue</option>
+                            <option value="payments">Payments</option>
+                            <option value="vehicles">Vehicle performance</option>
+                            <option value="customers">Customer activity</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportStartDate">Start date</label>
+                        <input type="date" id="reportStartDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reportEndDate">End date</label>
+                        <input type="date" id="reportEndDate" required>
+                    </div>
+
+                    <button type="button"
+                            id="generateReportButton"
+                            class="btn btn-primary">
+                        Generate Report
+                    </button>
+
+                    <button type="button"
+                            id="resetReportFiltersButton"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section" id="reportResultsSection">
+
+                    <div class="section-header">
+                        <h2 id="reportResultsTitle">Report Results</h2>
+
+                        <div class="report-export-actions">
+                            <button type="button"
+                                    id="exportReportCsvButton"
+                                    class="btn btn-secondary"
+                                    disabled>
+                                Export CSV
+                            </button>
+
+                            <button type="button"
+                                    id="exportReportPdfButton"
+                                    class="btn btn-secondary"
+                                    disabled>
+                                Export PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="reportSummary"></div>
+
+                    <div id="reportVisualization"></div>
+
+                    <div class="table-responsive">
+                        <table id="reportTable">
+                            <thead id="reportTableHead"></thead>
+                            <tbody id="reportTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="reportsLoading" role="status" hidden>
+                        Generating report...
+                    </p>
+
+                    <p id="reportsEmpty" hidden>
+                        No report data is available for this period.
+                    </p>
+
+                </section>
+
+                <p id="reportDataNotice">
+                    Reports are generated from authorized backend data.
+                    Export controls become available only when the backend
+                    provides a supported export.
+                </p>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

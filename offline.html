@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Connection Unavailable | SIR-KONG-RIDES</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/offline.css">
+</head>
+
+<body data-page="offline">
+
+    <main class="status-page" id="offlinePage">
+
+        <section class="status-card" aria-labelledby="offlineTitle">
+
+            <div class="status-icon" aria-hidden="true">
+                <span>!</span>
+            </div>
+
+            <div class="status-content">
+
+                <p class="status-eyebrow">SIR KONG RIDES ADMIN</p>
+
+                <h1 id="offlineTitle">Connection Unavailable</h1>
+
+                <p id="offlineMessage">
+                    The administration panel cannot currently reach the server.
+                    Check your internet connection and try again.
+                </p>
+
+                <div class="connection-status">
+                    <span class="connection-status-indicator"
+                          aria-hidden="true"></span>
+
+                    <p id="offlineConnectionStatus"
+                       role="status"
+                       aria-live="polite">
+                        Connection status is being checked.
+                    </p>
+                </div>
+
+                <div class="status-actions">
+
+                    <button type="button"
+                            id="retryConnectionButton"
+                            class="btn btn-primary">
+                        Try Again
+                    </button>
+
+                    <button type="button"
+                            id="offlineLogoutButton"
+                            class="btn btn-secondary">
+                        Sign Out
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="status-footer">
+                <span>SIR KONG RIDES</span>
+                <span>Administration Portal</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

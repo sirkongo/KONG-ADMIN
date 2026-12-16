@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Customers | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/customers.css">
+</head>
+
+<body data-page="customers">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>ADMIN PANEL</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <span class="admin-nav-heading">Main</span>
+
+                    <a href="dashboard.html" class="admin-nav-link">
+                        Dashboard
+                    </a>
+
+                    <span class="admin-nav-heading">Platform Management</span>
+
+                    <a href="vehicles.html" class="admin-nav-link">
+                        Vehicles
+                    </a>
+
+                    <a href="bookings.html" class="admin-nav-link">
+                        Bookings
+                    </a>
+
+                    <a href="rentals.html" class="admin-nav-link">
+                        Rentals
+                    </a>
+
+                    <a href="customers.html"
+                       class="admin-nav-link active"
+                       aria-current="page">
+                        Customers
+                    </a>
+
+                    <a href="verification.html" class="admin-nav-link">
+                        Verification
+                    </a>
+
+                    <a href="payments.html" class="admin-nav-link">
+                        Payments
+                    </a>
+
+                    <a href="transactions.html" class="admin-nav-link">
+                        Transactions
+                    </a>
+
+                    <a href="pricing.html" class="admin-nav-link">
+                        Pricing
+                    </a>
+
+                    <a href="promotions.html" class="admin-nav-link">
+                        Promotions
+                    </a>
+
+                    <a href="destinations.html" class="admin-nav-link">
+                        Destinations
+                    </a>
+
+                    <a href="notifications.html" class="admin-nav-link">
+                        Notifications
+                    </a>
+
+                    <a href="messages.html" class="admin-nav-link">
+                        Messages
+                    </a>
+
+                    <a href="support.html" class="admin-nav-link">
+                        Support
+                    </a>
+
+                    <a href="reviews.html" class="admin-nav-link">
+                        Reviews
+                    </a>
+
+                    <span class="admin-nav-heading">Administration</span>
+
+                    <a href="website-content.html" class="admin-nav-link">
+                        Website Content
+                    </a>
+
+                    <a href="staff.html" class="admin-nav-link">
+                        Staff
+                    </a>
+
+                    <a href="roles-permissions.html" class="admin-nav-link">
+                        Roles &amp; Permissions
+                    </a>
+
+                    <a href="reports.html" class="admin-nav-link">
+                        Reports
+                    </a>
+
+                    <a href="settings.html" class="admin-nav-link">
+                        Settings
+                    </a>
+
+                    <a href="audit-logs.html" class="admin-nav-link">
+                        Audit Logs
+                    </a>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+                    <div class="admin-topbar-content">
+                        <div>
+                            <span class="admin-topbar-label">Platform Management</span>
+                            <h2>Customers</h2>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-content" id="customersPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="customersTitle">Customers</h1>
+                        <p>Manage customer accounts and view customer records.</p>
+                    </div>
+                </div>
+
+                <div id="customersAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="customerSearch">Search customers</label>
+                        <input type="search"
+                               id="customerSearch"
+                               placeholder="Name, email, phone or UID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerStatusFilter">Account status</label>
+                        <select id="customerStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerVerificationFilter">
+                            Verification
+                        </label>
+                        <select id="customerVerificationFilter">
+                            <option value="">All verification statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="not_submitted">Not submitted</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            id="applyCustomerFilters"
+                            class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                    <button type="button"
+                            id="resetCustomerFilters"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section">
+                    <div class="section-header">
+                        <h2>Customer Directory</h2>
+                        <span id="customerResultsCount">— customers</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="customersTable">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Joined</th>
+                                    <th>Verification</th>
+                                    <th>Account Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="customersLoading" role="status" hidden>
+                        Loading customers...
+                    </p>
+
+                    <p id="customersEmpty" hidden>
+                        No customers found.
+                    </p>
+
+                    <div id="customersPagination"></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

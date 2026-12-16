@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Vehicles | SIR-KONG-RIDES Admin</title>
+
+    <!-- CORE STYLES -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+
+    <!-- ADMIN HEADER AND SIDEBAR -->
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- COMPONENT STYLES -->
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <!-- PAGE STYLES -->
+    <link rel="stylesheet" href="assets/css/pages/vehicles.css">
+</head>
+
+<body data-page="vehicles">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <!-- SIDEBAR -->
+        <aside id="adminSidebar" class="admin-sidebar">
+
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-content">
+
+                    <div class="admin-sidebar-brand">
+                        <a href="dashboard.html">SIR KONG RIDES</a>
+                        <span>ADMIN PANEL</span>
+                    </div>
+
+                    <nav class="admin-sidebar-nav">
+
+                        <!-- MAIN MENU -->
+                        <div class="admin-nav-group">
+
+                            <span class="admin-nav-heading">
+                                MAIN MENU
+                            </span>
+
+                            <a href="dashboard.html" class="admin-nav-link">
+                                Dashboard
+                            </a>
+
+                        </div>
+
+                        <!-- PLATFORM MANAGEMENT -->
+                        <div class="admin-nav-group">
+
+                            <span class="admin-nav-heading">
+                                PLATFORM MANAGEMENT
+                            </span>
+
+                            <a
+                                href="vehicles.html"
+                                class="admin-nav-link active"
+                                aria-current="page">
+                                Vehicles
+                            </a>
+
+                            <a href="bookings.html" class="admin-nav-link">
+                                Bookings
+                            </a>
+
+                            <a href="rentals.html" class="admin-nav-link">
+                                Rentals
+                            </a>
+
+                            <a href="customers.html" class="admin-nav-link">
+                                Customers
+                            </a>
+
+                            <a href="verification.html" class="admin-nav-link">
+                                Verification
+                            </a>
+
+                            <a href="payments.html" class="admin-nav-link">
+                                Payments
+                            </a>
+
+                            <a href="transactions.html" class="admin-nav-link">
+                                Transactions
+                            </a>
+
+                            <a href="pricing.html" class="admin-nav-link">
+                                Pricing
+                            </a>
+
+                            <a href="promotions.html" class="admin-nav-link">
+                                Promotions
+                            </a>
+
+                            <a href="destinations.html" class="admin-nav-link">
+                                Destinations
+                            </a>
+
+                            <a href="notifications.html" class="admin-nav-link">
+                                Notifications
+                            </a>
+
+                            <a href="messages.html" class="admin-nav-link">
+                                Messages
+                            </a>
+
+                            <a href="support.html" class="admin-nav-link">
+                                Support
+                            </a>
+
+                            <a href="reviews.html" class="admin-nav-link">
+                                Reviews
+                            </a>
+
+                        </div>
+
+                        <!-- ADMINISTRATION -->
+                        <div class="admin-nav-group">
+
+                            <span class="admin-nav-heading">
+                                ADMINISTRATION
+                            </span>
+
+                            <a href="website-content.html" class="admin-nav-link">
+                                Website Content
+                            </a>
+
+                            <a href="staff.html" class="admin-nav-link">
+                                Staff
+                            </a>
+
+                            <a href="roles-permissions.html" class="admin-nav-link">
+                                Roles &amp; Permissions
+                            </a>
+
+                            <a href="reports.html" class="admin-nav-link">
+                                Reports
+                            </a>
+
+                            <a href="settings.html" class="admin-nav-link">
+                                Settings
+                            </a>
+
+                            <a href="audit-logs.html" class="admin-nav-link">
+                                Audit Logs
+                            </a>
+
+                        </div>
+
+                    </nav>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN AREA -->
+        <div class="admin-main">
+
+            <!-- HEADER / TOPBAR -->
+            <header id="adminTopbar" class="admin-topbar">
+
+                <div class="vehicles-topbar">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </button>
+
+                    <div id="adminTopbarContainer"></div>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="admin-content vehicles-page" id="vehiclesPage">
+
+                <!-- PAGE HEADER -->
+                <div class="page-header vehicles-page-header">
+
+                    <div>
+                        <h1 id="vehiclesTitle">
+                            Vehicle Management
+                        </h1>
+
+                        <p>
+                            Manage the rental fleet and vehicle availability.
+                        </p>
+                    </div>
+
+                    <a
+                        href="vehicle-form.html"
+                        id="addVehicleButton"
+                        class="btn btn-primary">
+
+                        Add Vehicle
+
+                    </a>
+
+                </div>
+
+                <!-- ALERT -->
+                <div
+                    id="vehiclesAlert"
+                    class="vehicles-alert"
+                    role="alert"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- FILTER SECTION -->
+                <section class="filter-section vehicles-filter-section">
+
+                    <div class="form-group">
+                        <label for="vehicleSearch">
+                            Search vehicles
+                        </label>
+
+                        <input
+                            type="search"
+                            id="vehicleSearch"
+                            placeholder="Search by name or registration">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleCategoryFilter">
+                            Category
+                        </label>
+
+                        <select id="vehicleCategoryFilter">
+
+                            <option value="">
+                                All categories
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleStatusFilter">
+                            Availability
+                        </label>
+
+                        <select id="vehicleStatusFilter">
+
+                            <option value="">
+                                All statuses
+                            </option>
+
+                            <option value="available">
+                                Available
+                            </option>
+
+                            <option value="booked">
+                                Booked
+                            </option>
+
+                            <option value="rented">
+                                Rented
+                            </option>
+
+                            <option value="maintenance">
+                                Maintenance
+                            </option>
+
+                            <option value="inactive">
+                                Inactive
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="resetVehicleFilters"
+                        class="btn btn-secondary">
+
+                        Reset Filters
+
+                    </button>
+
+                </section>
+
+                <!-- VEHICLES TABLE -->
+                <section class="data-section vehicles-data-section">
+
+                    <div class="section-header vehicles-section-header">
+
+                        <div>
+                            <h2>Fleet Vehicles</h2>
+                            <p>View and manage vehicles registered on the platform.</p>
+                        </div>
+
+                        <span id="vehicleResultsCount">
+                            — vehicles
+                        </span>
+
+                    </div>
+
+                    <div class="table-responsive vehicles-table-wrapper">
+
+                        <table id="vehiclesTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Vehicle</th>
+                                    <th>Registration</th>
+                                    <th>Category</th>
+                                    <th>Transmission</th>
+                                    <th>Daily Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="vehiclesTableBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- LOADING STATE -->
+                    <p
+                        id="vehiclesLoading"
+                        class="vehicles-state-message"
+                        role="status"
+                        hidden>
+
+                        Loading vehicles...
+
+                    </p>
+
+                    <!-- EMPTY STATE -->
+                    <p
+                        id="vehiclesEmpty"
+                        class="vehicles-state-message"
+                        hidden>
+
+                        No vehicles found.
+
+                    </p>
+
+                    <!-- PAGINATION -->
+                    <div
+                        id="vehiclesPagination"
+                        class="vehicles-pagination">
+                    </div>
+
+                </section>
+
+                <!-- ARCHIVE CONFIRMATION DIALOG -->
+                <dialog
+                    id="vehicleArchiveDialog"
+                    class="vehicle-archive-dialog"
+                    aria-labelledby="vehicleArchiveTitle">
+
+                    <div class="vehicle-archive-dialog-content">
+
+                        <h2 id="vehicleArchiveTitle">
+                            Archive Vehicle
+                        </h2>
+
+                        <p id="vehicleArchiveMessage">
+                            Are you sure you want to archive this vehicle?
+                        </p>
+
+                        <div class="vehicle-archive-actions">
+
+                            <button
+                                type="button"
+                                id="cancelVehicleArchive"
+                                class="btn btn-secondary">
+
+                                Cancel
+
+                            </button>
+
+                            <button
+                                type="button"
+                                id="confirmVehicleArchive"
+                                class="btn btn-danger">
+
+                                Confirm Archive
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </dialog>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- ADMIN APPLICATION -->
+    <script type="module" src="assets/js/admin-app.js"></script>
+
+</body>
+</html>

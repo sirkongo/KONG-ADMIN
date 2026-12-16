@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Payments | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/payments.css">
+</head>
+
+<body data-page="payments">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                </div>
+
+                <nav class="sidebar-navigation" aria-label="Admin navigation">
+
+                    <div class="sidebar-section">
+                        <p class="sidebar-section-title">Main</p>
+                        <a href="dashboard.html" class="sidebar-link">
+                            Dashboard
+                        </a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <p class="sidebar-section-title">Platform Management</p>
+
+                        <a href="vehicles.html" class="sidebar-link">Vehicles</a>
+                        <a href="bookings.html" class="sidebar-link">Bookings</a>
+                        <a href="rentals.html" class="sidebar-link">Rentals</a>
+                        <a href="customers.html" class="sidebar-link">Customers</a>
+                        <a href="verification.html" class="sidebar-link">Verification</a>
+                        <a href="payments.html" class="sidebar-link active" aria-current="page">Payments</a>
+                        <a href="transactions.html" class="sidebar-link">Transactions</a>
+                        <a href="pricing.html" class="sidebar-link">Pricing</a>
+                        <a href="promotions.html" class="sidebar-link">Promotions</a>
+                        <a href="destinations.html" class="sidebar-link">Destinations</a>
+                        <a href="notifications.html" class="sidebar-link">Notifications</a>
+                        <a href="messages.html" class="sidebar-link">Messages</a>
+                        <a href="support.html" class="sidebar-link">Support</a>
+                        <a href="reviews.html" class="sidebar-link">Reviews</a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <p class="sidebar-section-title">Administration</p>
+
+                        <a href="website-content.html" class="sidebar-link">Website Content</a>
+                        <a href="staff.html" class="sidebar-link">Staff</a>
+                        <a href="roles-permissions.html" class="sidebar-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="sidebar-link">Reports</a>
+                        <a href="settings.html" class="sidebar-link">Settings</a>
+                        <a href="audit-logs.html" class="sidebar-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Open navigation menu"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="topbar-heading">
+                        <span class="topbar-section-label">Platform Management</span>
+                        <span class="topbar-page-title">Payments</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="paymentsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="paymentsTitle">Payments</h1>
+                        <p>Monitor payment records and reconciliation.</p>
+                    </div>
+                </div>
+
+                <div id="paymentsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="paymentSearch">Search payments</label>
+                        <input type="search"
+                               id="paymentSearch"
+                               placeholder="Payment reference or booking ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentStatusFilter">Payment status</label>
+                        <select id="paymentStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="successful">Successful</option>
+                            <option value="failed">Failed</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="refunded">Refunded</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentProviderFilter">Provider</label>
+                        <select id="paymentProviderFilter">
+                            <option value="">All providers</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentStartDate">From</label>
+                        <input type="date" id="paymentStartDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentEndDate">To</label>
+                        <input type="date" id="paymentEndDate">
+                    </div>
+
+                    <button type="button"
+                            id="applyPaymentFilters"
+                            class="btn btn-primary">
+                        Apply
+                    </button>
+
+                    <button type="button"
+                            id="resetPaymentFilters"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section">
+                    <h2>Payment Records</h2>
+
+                    <div class="table-responsive">
+                        <table id="paymentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Payment Reference</th>
+                                    <th>Booking</th>
+                                    <th>Customer</th>
+                                    <th>Provider</th>
+                                    <th>Amount</th>
+                                    <th>Currency</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="paymentsLoading" role="status" hidden>
+                        Loading payments...
+                    </p>
+
+                    <p id="paymentsEmpty" hidden>
+                        No payment records found.
+                    </p>
+
+                    <div id="paymentsPagination"></div>
+                </section>
+
+                <section class="details-section">
+                    <h2>Payment Reconciliation</h2>
+
+                    <p>
+                        Reconciliation must be verified against the payment
+                        provider through the backend. Browser input alone
+                        cannot mark a payment as successful.
+                    </p>
+
+                    <form id="paymentReconciliationForm">
+
+                        <div class="form-group">
+                            <label for="reconciliationReference">
+                                Provider reference
+                            </label>
+                            <input type="text"
+                                   id="reconciliationReference"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reconciliationNotes">Notes</label>
+                            <textarea id="reconciliationNotes"
+                                      rows="3"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                id="reconcilePaymentButton"
+                                class="btn btn-primary">
+                            Verify with Provider
+                        </button>
+
+                    </form>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

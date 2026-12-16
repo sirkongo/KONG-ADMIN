@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Rentals | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/rentals.css">
+</head>
+
+<body data-page="rentals">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>ADMIN PANEL</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <a href="dashboard.html" class="sidebar-link">
+                        Dashboard
+                    </a>
+
+                    <div class="sidebar-section">
+                        <span class="sidebar-section-title">Platform Management</span>
+
+                        <a href="vehicles.html" class="sidebar-link">Vehicles</a>
+                        <a href="bookings.html" class="sidebar-link">Bookings</a>
+                        <a href="rentals.html" class="sidebar-link active" aria-current="page">Rentals</a>
+                        <a href="customers.html" class="sidebar-link">Customers</a>
+                        <a href="verification.html" class="sidebar-link">Verification</a>
+                        <a href="payments.html" class="sidebar-link">Payments</a>
+                        <a href="transactions.html" class="sidebar-link">Transactions</a>
+                        <a href="pricing.html" class="sidebar-link">Pricing</a>
+                        <a href="promotions.html" class="sidebar-link">Promotions</a>
+                        <a href="destinations.html" class="sidebar-link">Destinations</a>
+                        <a href="notifications.html" class="sidebar-link">Notifications</a>
+                        <a href="messages.html" class="sidebar-link">Messages</a>
+                        <a href="support.html" class="sidebar-link">Support</a>
+                        <a href="reviews.html" class="sidebar-link">Reviews</a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <span class="sidebar-section-title">Administration</span>
+
+                        <a href="website-content.html" class="sidebar-link">Website Content</a>
+                        <a href="staff.html" class="sidebar-link">Staff</a>
+                        <a href="roles-permissions.html" class="sidebar-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="sidebar-link">Reports</a>
+                        <a href="settings.html" class="sidebar-link">Settings</a>
+                        <a href="audit-logs.html" class="sidebar-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Toggle navigation menu"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="admin-topbar-title">
+                        <span>Rental Management</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="rentalsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="rentalsTitle">Rental Management</h1>
+                        <p>Monitor active, upcoming, completed and overdue rentals.</p>
+                    </div>
+                </div>
+
+                <div id="rentalsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="rentalSearch">Search rentals</label>
+                        <input type="search"
+                               id="rentalSearch"
+                               placeholder="Rental ID, customer or vehicle">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rentalStatusFilter">Rental status</label>
+                        <select id="rentalStatusFilter">
+                            <option value="">All rentals</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                            <option value="overdue">Overdue</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            id="applyRentalFilters"
+                            class="btn btn-primary">
+                        Apply
+                    </button>
+
+                    <button type="button"
+                            id="resetRentalFilters"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section">
+                    <h2>Rental Records</h2>
+
+                    <div class="table-responsive">
+                        <table id="rentalsTable">
+                            <thead>
+                                <tr>
+                                    <th>Rental ID</th>
+                                    <th>Customer</th>
+                                    <th>Vehicle</th>
+                                    <th>Pickup</th>
+                                    <th>Expected Return</th>
+                                    <th>Actual Return</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rentalsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="rentalsLoading" role="status" hidden>
+                        Loading rentals...
+                    </p>
+
+                    <p id="rentalsEmpty" hidden>
+                        No rental records found.
+                    </p>
+
+                    <div id="rentalsPagination"></div>
+                </section>
+
+                <dialog id="rentalActionDialog">
+                    <h2 id="rentalActionDialogTitle">Rental Action</h2>
+
+                    <form id="rentalActionForm">
+                        <input type="hidden" id="rentalActionId">
+
+                        <div class="form-group">
+                            <label for="rentalActionNotes">Notes</label>
+                            <textarea id="rentalActionNotes" rows="4"></textarea>
+                        </div>
+
+                        <div class="rental-form-actions">
+                            <button type="submit"
+                                    id="confirmRentalAction"
+                                    class="btn btn-primary">
+                                Confirm
+                            </button>
+
+                            <button type="button"
+                                    id="cancelRentalAction"
+                                    class="btn btn-secondary">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </dialog>
+
+                <section class="details-section">
+                    <h2>Rental Condition Report</h2>
+
+                    <form id="rentalConditionForm">
+                        <input type="hidden" id="conditionRentalId">
+
+                        <div class="form-group">
+                            <label for="rentalConditionType">Report type</label>
+                            <select id="rentalConditionType">
+                                <option value="pickup">Pickup inspection</option>
+                                <option value="return">Return inspection</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rentalConditionNotes">Condition notes</label>
+                            <textarea id="rentalConditionNotes" rows="4"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                id="saveRentalCondition"
+                                class="btn btn-primary">
+                            Save Condition Report
+                        </button>
+                    </form>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Messages | SIR-KONG-RIDES Admin</title>
+
+    <!-- Core styles -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- Components -->
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <!-- Page styles -->
+    <link rel="stylesheet" href="assets/css/pages/messages.css">
+</head>
+
+<body data-page="messages">
+
+<div class="admin-layout" id="adminLayout">
+
+    <!-- SIDEBAR -->
+    <aside id="adminSidebar" class="admin-sidebar">
+        <div id="adminSidebarContainer">
+
+            <div class="admin-sidebar-brand">
+                <a href="dashboard.html">SIR KONG RIDES</a>
+                <span>ADMIN PANEL</span>
+            </div>
+
+            <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                <a href="dashboard.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="admin-nav-section">
+                    PLATFORM MANAGEMENT
+                </div>
+
+                <a href="vehicles.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">🚘</span>
+                    <span>Vehicles</span>
+                </a>
+
+                <a href="bookings.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">▤</span>
+                    <span>Bookings</span>
+                </a>
+
+                <a href="rentals.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">🔑</span>
+                    <span>Rentals</span>
+                </a>
+
+                <a href="customers.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">♙</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="verification.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">✓</span>
+                    <span>Verification</span>
+                </a>
+
+                <a href="payments.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">💳</span>
+                    <span>Payments</span>
+                </a>
+
+                <a href="transactions.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">⇄</span>
+                    <span>Transactions</span>
+                </a>
+
+                <a href="pricing.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">₵</span>
+                    <span>Pricing</span>
+                </a>
+
+                <a href="promotions.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">％</span>
+                    <span>Promotions</span>
+                </a>
+
+                <a href="destinations.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">⌖</span>
+                    <span>Destinations</span>
+                </a>
+
+                <a href="notifications.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">♧</span>
+                    <span>Notifications</span>
+                </a>
+
+                <a href="messages.html"
+                   class="admin-nav-link active"
+                   aria-current="page">
+                    <span class="admin-nav-icon">✉</span>
+                    <span>Messages</span>
+                </a>
+
+                <a href="support.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">?</span>
+                    <span>Support</span>
+                </a>
+
+                <a href="reviews.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">★</span>
+                    <span>Reviews</span>
+                </a>
+
+                <div class="admin-nav-section">
+                    ADMINISTRATION
+                </div>
+
+                <a href="website-content.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">▣</span>
+                    <span>Website Content</span>
+                </a>
+
+                <a href="staff.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">♟</span>
+                    <span>Staff</span>
+                </a>
+
+                <a href="roles-permissions.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Roles & Permissions</span>
+                </a>
+
+                <a href="reports.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">▥</span>
+                    <span>Reports</span>
+                </a>
+
+                <a href="settings.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="audit-logs.html" class="admin-nav-link">
+                    <span class="admin-nav-icon">☷</span>
+                    <span>Audit Logs</span>
+                </a>
+
+            </nav>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+
+        <!-- HEADER -->
+        <header id="adminTopbar" class="admin-topbar">
+            <div id="adminTopbarContainer">
+
+                <div class="admin-topbar-content">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Open navigation menu"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </button>
+
+                    <div class="admin-topbar-title">
+                        <span class="admin-topbar-label">
+                            Platform Management
+                        </span>
+
+                        <h2>Customer Messages</h2>
+                    </div>
+
+                </div>
+
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="admin-content" id="messagesPage">
+
+            <div class="page-header">
+                <div>
+                    <h1 id="messagesTitle">
+                        Customer Messages
+                    </h1>
+
+                    <p>
+                        View authorized customer conversations and send replies.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ALERT -->
+            <div
+                id="messagesAlert"
+                role="alert"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <!-- CONVERSATION FILTERS -->
+            <section class="filter-section">
+
+                <div class="form-group">
+                    <label for="conversationSearch">
+                        Search conversations
+                    </label>
+
+                    <input
+                        type="search"
+                        id="conversationSearch"
+                        placeholder="Customer name or conversation reference">
+                </div>
+
+                <div class="form-group">
+                    <label for="conversationStatusFilter">
+                        Status
+                    </label>
+
+                    <select id="conversationStatusFilter">
+                        <option value="">All conversations</option>
+                        <option value="open">Open</option>
+                        <option value="closed">Closed</option>
+                        <option value="unread">Unread</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    id="applyConversationFilters"
+                    class="btn btn-primary">
+                    Apply
+                </button>
+
+                <button
+                    type="button"
+                    id="resetConversationFilters"
+                    class="btn btn-secondary">
+                    Reset
+                </button>
+
+            </section>
+
+            <!-- CONVERSATIONS TABLE -->
+            <section class="data-section">
+
+                <h2>Conversations</h2>
+
+                <div class="table-responsive">
+
+                    <table id="conversationsTable">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Conversation</th>
+                                <th>Last Message</th>
+                                <th>Last Updated</th>
+                                <th>Unread</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="conversationsTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="messagesLoading" role="status" hidden>
+                    Loading conversations...
+                </p>
+
+                <p id="messagesEmpty" hidden>
+                    No conversations found.
+                </p>
+
+                <div id="conversationsPagination"></div>
+
+            </section>
+
+            <!-- CONVERSATION DETAILS -->
+            <section
+                class="details-section"
+                id="conversationPanel"
+                hidden>
+
+                <h2 id="conversationTitle">
+                    Conversation
+                </h2>
+
+                <div id="conversationCustomerDetails"></div>
+
+                <!-- MESSAGE HISTORY -->
+                <div
+                    id="conversationMessages"
+                    role="log"
+                    aria-live="polite"
+                    aria-relevant="additions text">
+                </div>
+
+                <p
+                    id="conversationMessagesLoading"
+                    role="status"
+                    hidden>
+                    Loading messages...
+                </p>
+
+                <!-- REPLY FORM -->
+                <form id="conversationReplyForm">
+
+                    <div class="form-group">
+
+                        <label for="conversationReply">
+                            Your reply
+                        </label>
+
+                        <textarea
+                            id="conversationReply"
+                            rows="4"
+                            required>
+                        </textarea>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="sendConversationReplyButton"
+                        class="btn btn-primary">
+                        Send Reply
+                    </button>
+
+                </form>
+
+                <button
+                    type="button"
+                    id="closeConversationButton"
+                    class="btn btn-secondary">
+                    Close Conversation
+                </button>
+
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script type="module" src="assets/js/admin-app.js"></script>
+
+</body>
+</html>

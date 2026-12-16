@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Transactions | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/transactions.css">
+</head>
+
+<body data-page="transactions">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>Administration</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <a href="dashboard.html" class="admin-nav-link">
+                        Dashboard
+                    </a>
+
+                    <div class="admin-nav-section">
+                        <p class="admin-nav-heading">Platform Management</p>
+
+                        <a href="vehicles.html" class="admin-nav-link">Vehicles</a>
+                        <a href="bookings.html" class="admin-nav-link">Bookings</a>
+                        <a href="rentals.html" class="admin-nav-link">Rentals</a>
+                        <a href="customers.html" class="admin-nav-link">Customers</a>
+                        <a href="verification.html" class="admin-nav-link">Verification</a>
+                        <a href="payments.html" class="admin-nav-link">Payments</a>
+                        <a href="transactions.html" class="admin-nav-link active" aria-current="page">Transactions</a>
+                        <a href="pricing.html" class="admin-nav-link">Pricing</a>
+                        <a href="promotions.html" class="admin-nav-link">Promotions</a>
+                        <a href="destinations.html" class="admin-nav-link">Destinations</a>
+                        <a href="notifications.html" class="admin-nav-link">Notifications</a>
+                        <a href="messages.html" class="admin-nav-link">Messages</a>
+                        <a href="support.html" class="admin-nav-link">Support</a>
+                        <a href="reviews.html" class="admin-nav-link">Reviews</a>
+                    </div>
+
+                    <div class="admin-nav-section">
+                        <p class="admin-nav-heading">Administration</p>
+
+                        <a href="website-content.html" class="admin-nav-link">Website Content</a>
+                        <a href="staff.html" class="admin-nav-link">Staff</a>
+                        <a href="roles-permissions.html" class="admin-nav-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="admin-nav-link">Reports</a>
+                        <a href="settings.html" class="admin-nav-link">Settings</a>
+                        <a href="audit-logs.html" class="admin-nav-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="admin-topbar-title">
+                        <span>Transaction Management</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="transactionsPage">
+
+                <div class="page-header transactions-page-header">
+                    <div>
+                        <h1 id="transactionsTitle">Transactions</h1>
+                        <p>View and export the financial transaction ledger.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="exportTransactionsButton"
+                        class="btn btn-secondary">
+                        Export Transactions
+                    </button>
+                </div>
+
+                <div
+                    id="transactionsAlert"
+                    class="transactions-alert"
+                    role="alert"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <section class="filter-section transactions-filter-section">
+
+                    <div class="form-group">
+                        <label for="transactionSearch">Search transactions</label>
+                        <input
+                            type="search"
+                            id="transactionSearch"
+                            placeholder="Transaction or provider reference">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionTypeFilter">Transaction type</label>
+                        <select id="transactionTypeFilter">
+                            <option value="">All types</option>
+                            <option value="payment">Payment</option>
+                            <option value="refund">Refund</option>
+                            <option value="deposit">Deposit</option>
+                            <option value="adjustment">Adjustment</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionStatusFilter">Status</label>
+                        <select id="transactionStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="successful">Successful</option>
+                            <option value="failed">Failed</option>
+                            <option value="reversed">Reversed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionStartDate">From</label>
+                        <input type="date" id="transactionStartDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionEndDate">To</label>
+                        <input type="date" id="transactionEndDate">
+                    </div>
+
+                    <div class="transactions-filter-actions">
+
+                        <button
+                            type="button"
+                            id="applyTransactionFilters"
+                            class="btn btn-primary">
+                            Apply Filters
+                        </button>
+
+                        <button
+                            type="button"
+                            id="resetTransactionFilters"
+                            class="btn btn-secondary">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <section class="data-section transactions-ledger-section">
+
+                    <div class="transactions-section-header">
+                        <div>
+                            <h2>Transaction Ledger</h2>
+                            <p>Review recorded financial transactions.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive transactions-table-wrapper">
+                        <table id="transactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Reference</th>
+                                    <th>Customer</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Currency</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="transactionsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p
+                        id="transactionsLoading"
+                        class="transactions-state-message"
+                        role="status"
+                        hidden>
+                        Loading transactions...
+                    </p>
+
+                    <p
+                        id="transactionsEmpty"
+                        class="transactions-state-message"
+                        hidden>
+                        No transactions found.
+                    </p>
+
+                    <div id="transactionsPagination" class="transactions-pagination"></div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+
+</body>
+</html>

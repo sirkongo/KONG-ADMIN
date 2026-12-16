@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Website Content | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/website-content.css">
+</head>
+
+<body data-page="website-content">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <!-- SIDEBAR -->
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-content">
+
+                    <div class="admin-sidebar-brand">
+                        <a href="dashboard.html">SIR KONG RIDES</a>
+                        <span>ADMIN PANEL</span>
+                    </div>
+
+                    <nav class="admin-sidebar-nav">
+
+                        <div class="admin-nav-group">
+                            <span class="admin-nav-heading">MAIN MENU</span>
+
+                            <a href="dashboard.html" class="admin-nav-link">
+                                Dashboard
+                            </a>
+                        </div>
+
+                        <div class="admin-nav-group">
+                            <span class="admin-nav-heading">PLATFORM MANAGEMENT</span>
+
+                            <a href="vehicles.html" class="admin-nav-link">
+                                Vehicles
+                            </a>
+
+                            <a href="bookings.html" class="admin-nav-link">
+                                Bookings
+                            </a>
+
+                            <a href="rentals.html" class="admin-nav-link">
+                                Rentals
+                            </a>
+
+                            <a href="customers.html" class="admin-nav-link">
+                                Customers
+                            </a>
+
+                            <a href="verification.html" class="admin-nav-link">
+                                Verification
+                            </a>
+
+                            <a href="payments.html" class="admin-nav-link">
+                                Payments
+                            </a>
+
+                            <a href="transactions.html" class="admin-nav-link">
+                                Transactions
+                            </a>
+
+                            <a href="pricing.html" class="admin-nav-link">
+                                Pricing
+                            </a>
+
+                            <a href="promotions.html" class="admin-nav-link">
+                                Promotions
+                            </a>
+
+                            <a href="destinations.html" class="admin-nav-link">
+                                Destinations
+                            </a>
+
+                            <a href="notifications.html" class="admin-nav-link">
+                                Notifications
+                            </a>
+
+                            <a href="messages.html" class="admin-nav-link">
+                                Messages
+                            </a>
+
+                            <a href="support.html" class="admin-nav-link">
+                                Support
+                            </a>
+
+                            <a href="reviews.html" class="admin-nav-link">
+                                Reviews
+                            </a>
+                        </div>
+
+                        <div class="admin-nav-group">
+                            <span class="admin-nav-heading">ADMINISTRATION</span>
+
+                            <a href="website-content.html"
+                               class="admin-nav-link active"
+                               aria-current="page">
+                                Website Content
+                            </a>
+
+                            <a href="staff.html" class="admin-nav-link">
+                                Staff
+                            </a>
+
+                            <a href="roles-permissions.html" class="admin-nav-link">
+                                Roles &amp; Permissions
+                            </a>
+
+                            <a href="reports.html" class="admin-nav-link">
+                                Reports
+                            </a>
+
+                            <a href="settings.html" class="admin-nav-link">
+                                Settings
+                            </a>
+
+                            <a href="audit-logs.html" class="admin-nav-link">
+                                Audit Logs
+                            </a>
+                        </div>
+
+                    </nav>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main">
+
+            <!-- HEADER / TOPBAR -->
+            <header id="adminTopbar" class="admin-topbar">
+                <div class="website-content-topbar">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div id="adminTopbarContainer"></div>
+
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="admin-content" id="websiteContentPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="websiteContentTitle">
+                            Website Content
+                        </h1>
+
+                        <p>
+                            Manage approved editable content displayed on the website.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ALERT -->
+                <div
+                    id="websiteContentAlert"
+                    role="alert"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- CONTENT SECTION NAVIGATION -->
+                <nav
+                    id="contentSectionNavigation"
+                    aria-label="Website content sections">
+
+                    <button
+                        type="button"
+                        id="showHomepageContent"
+                        data-content-section="homepage">
+                        Homepage
+                    </button>
+
+                    <button
+                        type="button"
+                        id="showBannerContent"
+                        data-content-section="banners">
+                        Banners
+                    </button>
+
+                    <button
+                        type="button"
+                        id="showFaqContent"
+                        data-content-section="faq">
+                        FAQs
+                    </button>
+
+                    <button
+                        type="button"
+                        id="showServiceContent"
+                        data-content-section="services">
+                        Services
+                    </button>
+
+                    <button
+                        type="button"
+                        id="showDestinationContent"
+                        data-content-section="destinations">
+                        Destinations
+                    </button>
+
+                    <button
+                        type="button"
+                        id="showFooterContent"
+                        data-content-section="footer">
+                        Footer
+                    </button>
+
+                </nav>
+
+                <!-- HOMEPAGE CONTENT -->
+                <section
+                    class="form-section"
+                    id="homepageContentSection">
+
+                    <h2>Homepage Content</h2>
+
+                    <form id="homepageContentForm">
+
+                        <div class="form-group">
+                            <label for="homepageHeroTitle">
+                                Hero title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="homepageHeroTitle">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="homepageHeroDescription">
+                                Hero description
+                            </label>
+
+                            <textarea
+                                id="homepageHeroDescription"
+                                rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="homepageHeroImage">
+                                Hero image URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="homepageHeroImage">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="homepageHeroButtonText">
+                                Hero button text
+                            </label>
+
+                            <input
+                                type="text"
+                                id="homepageHeroButtonText">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="homepageHeroButtonUrl">
+                                Hero button URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="homepageHeroButtonUrl">
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="saveHomepageContentButton"
+                            class="btn btn-primary">
+                            Save Homepage Content
+                        </button>
+
+                    </form>
+                </section>
+
+                <!-- BANNERS -->
+                <section
+                    class="data-section"
+                    id="bannerContentSection"
+                    hidden>
+
+                    <h2>Website Banners</h2>
+
+                    <button
+                        type="button"
+                        id="addBannerButton"
+                        class="btn btn-primary">
+                        Add Banner
+                    </button>
+
+                    <div class="table-responsive">
+                        <table id="bannersTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Banner</th>
+                                    <th>Title</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bannersTableBody"></tbody>
+
+                        </table>
+                    </div>
+
+                    <p id="bannersEmpty" hidden>
+                        No banners available.
+                    </p>
+
+                </section>
+
+                <!-- FAQ CONTENT -->
+                <section
+                    class="data-section"
+                    id="faqContentSection"
+                    hidden>
+
+                    <h2>Frequently Asked Questions</h2>
+
+                    <button
+                        type="button"
+                        id="addFaqButton"
+                        class="btn btn-primary">
+                        Add FAQ
+                    </button>
+
+                    <div class="table-responsive">
+                        <table id="faqTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Category</th>
+                                    <th>Display Order</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="faqTableBody"></tbody>
+
+                        </table>
+                    </div>
+
+                    <p id="faqEmpty" hidden>
+                        No FAQ entries available.
+                    </p>
+
+                </section>
+
+                <!-- SERVICE CONTENT -->
+                <section
+                    class="data-section"
+                    id="serviceContentSection"
+                    hidden>
+
+                    <h2>Service Content</h2>
+
+                    <div class="table-responsive">
+                        <table id="websiteServicesTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="websiteServicesTableBody"></tbody>
+
+                        </table>
+                    </div>
+
+                    <p id="websiteServicesEmpty" hidden>
+                        No editable service content available.
+                    </p>
+
+                </section>
+
+                <!-- DESTINATION CONTENT -->
+                <section
+                    class="data-section"
+                    id="destinationContentSection"
+                    hidden>
+
+                    <h2>Destination Content</h2>
+
+                    <div class="table-responsive">
+                        <table id="websiteDestinationsTable">
+
+                            <thead>
+                                <tr>
+                                    <th>Destination</th>
+                                    <th>Description</th>
+                                    <th>Image</th>
+                                    <th>Published</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="websiteDestinationsTableBody"></tbody>
+
+                        </table>
+                    </div>
+
+                    <p id="websiteDestinationsEmpty" hidden>
+                        No editable destination content available.
+                    </p>
+
+                </section>
+
+                <!-- FOOTER CONTENT -->
+                <section
+                    class="form-section"
+                    id="footerContentSection"
+                    hidden>
+
+                    <h2>Footer Content</h2>
+
+                    <form id="footerContentForm">
+
+                        <div class="form-group">
+                            <label for="footerDescription">
+                                Footer description
+                            </label>
+
+                            <textarea
+                                id="footerDescription"
+                                rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="footerContactEmail">
+                                Contact email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="footerContactEmail">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="footerContactPhone">
+                                Contact phone
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="footerContactPhone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="footerAddress">
+                                Business address
+                            </label>
+
+                            <input
+                                type="text"
+                                id="footerAddress">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="footerFacebookUrl">
+                                Facebook URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="footerFacebookUrl">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="footerInstagramUrl">
+                                Instagram URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="footerInstagramUrl">
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="saveFooterContentButton"
+                            class="btn btn-primary">
+                            Save Footer Content
+                        </button>
+
+                    </form>
+                </section>
+
+                <!-- CONTENT ITEM DIALOG -->
+                <dialog id="contentItemDialog">
+
+                    <h2 id="contentItemDialogTitle">
+                        Edit Content
+                    </h2>
+
+                    <form id="contentItemForm">
+
+                        <input
+                            type="hidden"
+                            id="contentItemId">
+
+                        <input
+                            type="hidden"
+                            id="contentItemType">
+
+                        <div class="form-group">
+                            <label for="contentItemTitle">
+                                Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="contentItemTitle">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contentItemDescription">
+                                Description / Answer
+                            </label>
+
+                            <textarea
+                                id="contentItemDescription"
+                                rows="5"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contentItemImageUrl">
+                                Image URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="contentItemImageUrl">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contentItemLinkUrl">
+                                Link URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="contentItemLinkUrl">
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="saveContentItemButton"
+                            class="btn btn-primary">
+                            Save Content
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelContentItemButton"
+                            class="btn btn-secondary">
+                            Cancel
+                        </button>
+
+                    </form>
+                </dialog>
+
+                <!-- LOADING -->
+                <p id="websiteContentLoading" role="status" hidden>
+                    Loading website content...
+                </p>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+
+</body>
+</html>

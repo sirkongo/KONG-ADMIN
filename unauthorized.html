@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="Access denied. You are not authorized to access the SIR KONG RIDES administration panel.">
+    <title>Unauthorized | SIR-KONG-RIDES</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+
+    <link rel="stylesheet" href="assets/css/pages/unauthorized.css">
+</head>
+
+<body data-page="unauthorized">
+
+    <main class="status-page unauthorized-page" id="unauthorizedPage">
+
+        <section class="status-card unauthorized-card">
+
+            <div class="status-brand">
+                <a href="../index.html">SIR KONG RIDES</a>
+                <span>Administration</span>
+            </div>
+
+            <div class="status-icon unauthorized-icon" aria-hidden="true">
+                <span>403</span>
+            </div>
+
+            <div class="status-content">
+                <span class="status-label">ACCESS RESTRICTED</span>
+
+                <h1 id="unauthorizedTitle">Access Denied</h1>
+
+                <p id="unauthorizedMessage">
+                    You are not authorized to access the administration panel.
+                </p>
+
+                <p
+                    id="unauthorizedReason"
+                    class="unauthorized-reason"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </p>
+            </div>
+
+            <div class="status-actions">
+
+                <a
+                    href="login.html"
+                    id="returnToAdminLogin"
+                    class="btn btn-primary">
+                    Return to Login
+                </a>
+
+                <a
+                    href="../index.html"
+                    id="returnToWebsite"
+                    class="btn btn-secondary">
+                    Return to Website
+                </a>
+
+                <button
+                    type="button"
+                    id="unauthorizedLogoutButton"
+                    class="btn btn-outline"
+                    hidden>
+                    Sign Out
+                </button>
+
+            </div>
+
+            <div class="status-footer">
+                <p>Protected Administration Area</p>
+                <span>SIR KONG RIDES</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+
+</body>
+</html>

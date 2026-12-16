@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Dashboard | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+    <link rel="stylesheet" href="assets/css/pages/dashboard.css">
+</head>
+
+<body data-page="dashboard">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <!-- SIDEBAR -->
+        <aside id="adminSidebar" class="admin-sidebar">
+
+            <div class="admin-sidebar-brand">
+                <a href="dashboard.html">
+                    <span class="admin-brand-name">SIR KONG RIDES</span>
+                    <small>Administration</small>
+                </a>
+            </div>
+
+            <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                <a href="dashboard.html" class="active"
+                   aria-current="page">
+                    Dashboard
+                </a>
+
+                <span class="admin-nav-heading">Fleet Management</span>
+                <a href="vehicles.html">Vehicles</a>
+                <a href="vehicle-form.html">Add Vehicle</a>
+                <a href="bookings.html">Bookings</a>
+                <a href="booking-details.html">Booking Details</a>
+                <a href="rentals.html">Rentals</a>
+
+                <span class="admin-nav-heading">Customers</span>
+                <a href="customers.html">Customers</a>
+                <a href="customer-details.html">Customer Details</a>
+                <a href="verification.html">Verification</a>
+
+                <span class="admin-nav-heading">Finance</span>
+                <a href="payments.html">Payments</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="promotions.html">Promotions</a>
+
+                <span class="admin-nav-heading">Platform Management</span>
+                <a href="destinations.html">Destinations</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="messages.html">Messages</a>
+                <a href="support.html">Support</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="website-content.html">Website Content</a>
+
+                <span class="admin-nav-heading">Administration</span>
+                <a href="staff.html">Staff</a>
+                <a href="roles-permissions.html">Roles &amp; Permissions</a>
+                <a href="reports.html">Reports</a>
+                <a href="settings.html">Settings</a>
+                <a href="audit-logs.html">Audit Logs</a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <a href="unauthorized.html">Unauthorized</a>
+                <a href="offline.html">Offline</a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main">
+
+            <!-- HEADER -->
+            <header id="adminTopbar" class="admin-topbar">
+
+                <div class="admin-topbar-left">
+                    <button
+                        type="button"
+                        class="admin-menu-toggle"
+                        id="adminSidebarToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="adminSidebar"
+                        aria-expanded="true">
+                        ☰
+                    </button>
+
+                    <span class="admin-topbar-title">
+                        Admin Dashboard
+                    </span>
+                </div>
+
+                <div class="admin-topbar-actions">
+
+                    <button
+                        type="button"
+                        class="admin-header-button"
+                        id="adminNotificationsButton"
+                        aria-label="Notifications">
+                        Notifications
+                    </button>
+
+                    <a href="settings.html"
+                       class="admin-header-button">
+                        Settings
+                    </a>
+
+                    <button
+                        type="button"
+                        class="admin-header-button"
+                        id="adminLogoutButton">
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+            <main class="admin-content" id="dashboardPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="dashboardTitle">Dashboard</h1>
+                        <p>Overview of SIR-KONG-RIDES operations.</p>
+                    </div>
+
+                    <div class="page-actions">
+                        <label for="dashboardDateRange">Date range</label>
+                        <select id="dashboardDateRange">
+                            <option value="today">Today</option>
+                            <option value="7days">Last 7 days</option>
+                            <option value="30days">Last 30 days</option>
+                            <option value="90days">Last 90 days</option>
+                            <option value="custom">Custom range</option>
+                        </select>
+
+                        <input type="date" id="dashboardStartDate"
+                               aria-label="Start date" hidden>
+
+                        <input type="date" id="dashboardEndDate"
+                               aria-label="End date" hidden>
+
+                        <button type="button"
+                                id="refreshDashboardButton"
+                                class="btn btn-secondary">
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dashboardAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="dashboard-section"
+                         aria-labelledby="vehicleOverviewTitle">
+
+                    <h2 id="vehicleOverviewTitle">Fleet Overview</h2>
+
+                    <div class="dashboard-grid">
+
+                        <article class="dashboard-card">
+                            <h3>Total Vehicles</h3>
+                            <p id="totalVehicles">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Available</h3>
+                            <p id="availableVehicles">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Booked</h3>
+                            <p id="bookedVehicles">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Maintenance</h3>
+                            <p id="maintenanceVehicles">—</p>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="dashboard-section"
+                         aria-labelledby="bookingOverviewTitle">
+
+                    <h2 id="bookingOverviewTitle">Booking Overview</h2>
+
+                    <div class="dashboard-grid">
+
+                        <article class="dashboard-card">
+                            <h3>Total Bookings</h3>
+                            <p id="totalBookings">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Pending</h3>
+                            <p id="pendingBookings">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Confirmed</h3>
+                            <p id="confirmedBookings">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Cancelled</h3>
+                            <p id="cancelledBookings">—</p>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="dashboard-section"
+                         aria-labelledby="rentalOverviewTitle">
+
+                    <h2 id="rentalOverviewTitle">Rental Overview</h2>
+
+                    <div class="dashboard-grid">
+
+                        <article class="dashboard-card">
+                            <h3>Active Rentals</h3>
+                            <p id="activeRentals">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Upcoming Rentals</h3>
+                            <p id="upcomingRentals">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Overdue Rentals</h3>
+                            <p id="overdueRentals">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Total Customers</h3>
+                            <p id="totalCustomers">—</p>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="dashboard-section"
+                         aria-labelledby="revenueOverviewTitle">
+
+                    <h2 id="revenueOverviewTitle">Financial Overview</h2>
+
+                    <div class="dashboard-grid">
+
+                        <article class="dashboard-card">
+                            <h3>Gross Revenue</h3>
+                            <p id="grossRevenue">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Net Revenue</h3>
+                            <p id="netRevenue">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Paid Amount</h3>
+                            <p id="paidRevenue">—</p>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h3>Outstanding Balance</h3>
+                            <p id="outstandingBalance">—</p>
+                        </article>
+
+                    </div>
+                </section>
+
+                <section class="dashboard-section">
+                    <h2>Revenue Trends</h2>
+                    <div id="revenueChart"
+                         role="img"
+                         aria-label="Revenue chart">
+                        Chart data will be loaded from the backend.
+                    </div>
+                </section>
+
+                <section class="dashboard-section">
+                    <h2>Recent Bookings</h2>
+
+                    <div class="table-responsive">
+                        <table id="recentBookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>Booking</th>
+                                    <th>Customer</th>
+                                    <th>Vehicle</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentBookingsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="recentBookingsEmpty" hidden>
+                        No recent bookings available.
+                    </p>
+                </section>
+
+                <section class="dashboard-section">
+                    <h2>Recent Payments</h2>
+
+                    <div class="table-responsive">
+                        <table id="recentPaymentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentPaymentsBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="recentPaymentsEmpty" hidden>
+                        No recent payments available.
+                    </p>
+                </section>
+
+                <section class="dashboard-section">
+                    <h2>Operational Alerts</h2>
+                    <div id="dashboardAlertsList" aria-live="polite"></div>
+                    <p id="dashboardAlertsEmpty" hidden>
+                        No operational alerts.
+                    </p>
+                </section>
+
+                <p id="dashboardLoading" role="status" hidden>
+                    Loading dashboard information...
+                </p>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

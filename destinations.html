@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Destinations | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/destinations.css">
+</head>
+
+<body data-page="destinations">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>ADMIN PANEL</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <span class="admin-nav-heading">Main</span>
+
+                    <a href="dashboard.html" class="admin-nav-link">
+                        Dashboard
+                    </a>
+
+                    <span class="admin-nav-heading">Platform Management</span>
+
+                    <a href="vehicles.html" class="admin-nav-link">
+                        Vehicles
+                    </a>
+
+                    <a href="bookings.html" class="admin-nav-link">
+                        Bookings
+                    </a>
+
+                    <a href="rentals.html" class="admin-nav-link">
+                        Rentals
+                    </a>
+
+                    <a href="customers.html" class="admin-nav-link">
+                        Customers
+                    </a>
+
+                    <a href="verification.html" class="admin-nav-link">
+                        Verification
+                    </a>
+
+                    <a href="payments.html" class="admin-nav-link">
+                        Payments
+                    </a>
+
+                    <a href="transactions.html" class="admin-nav-link">
+                        Transactions
+                    </a>
+
+                    <a href="pricing.html" class="admin-nav-link">
+                        Pricing
+                    </a>
+
+                    <a href="promotions.html" class="admin-nav-link">
+                        Promotions
+                    </a>
+
+                    <a href="destinations.html"
+                       class="admin-nav-link active"
+                       aria-current="page">
+                        Destinations
+                    </a>
+
+                    <a href="notifications.html" class="admin-nav-link">
+                        Notifications
+                    </a>
+
+                    <a href="messages.html" class="admin-nav-link">
+                        Messages
+                    </a>
+
+                    <a href="support.html" class="admin-nav-link">
+                        Support
+                    </a>
+
+                    <a href="reviews.html" class="admin-nav-link">
+                        Reviews
+                    </a>
+
+                    <span class="admin-nav-heading">Administration</span>
+
+                    <a href="website-content.html" class="admin-nav-link">
+                        Website Content
+                    </a>
+
+                    <a href="staff.html" class="admin-nav-link">
+                        Staff
+                    </a>
+
+                    <a href="roles-permissions.html" class="admin-nav-link">
+                        Roles &amp; Permissions
+                    </a>
+
+                    <a href="reports.html" class="admin-nav-link">
+                        Reports
+                    </a>
+
+                    <a href="settings.html" class="admin-nav-link">
+                        Settings
+                    </a>
+
+                    <a href="audit-logs.html" class="admin-nav-link">
+                        Audit Logs
+                    </a>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <div class="admin-topbar-content">
+
+                        <button type="button"
+                                id="adminMenuToggle"
+                                class="admin-menu-toggle"
+                                aria-label="Open navigation menu"
+                                aria-controls="adminSidebar"
+                                aria-expanded="false">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+
+                        <div class="admin-topbar-title">
+                            <span class="admin-topbar-label">Platform Management</span>
+                            <h2>Destinations</h2>
+                        </div>
+
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="destinationsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="destinationsTitle">Destinations</h1>
+                        <p>Manage supported locations and service coverage.</p>
+                    </div>
+
+                    <button type="button"
+                            id="addDestinationButton"
+                            class="btn btn-primary">
+                        Add Destination
+                    </button>
+                </div>
+
+                <div id="destinationsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="destinationSearch">Search destinations</label>
+                        <input type="search"
+                               id="destinationSearch"
+                               placeholder="Search by destination name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destinationStatusFilter">Status</label>
+                        <select id="destinationStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            id="applyDestinationFilters"
+                            class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                    <button type="button"
+                            id="resetDestinationFilters"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section">
+                    <div class="section-header">
+                        <h2>Supported Destinations</h2>
+                        <span id="destinationResultsCount"></span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="destinationsTable">
+                            <thead>
+                                <tr>
+                                    <th>Destination</th>
+                                    <th>Region</th>
+                                    <th>Country</th>
+                                    <th>Pickup Supported</th>
+                                    <th>Drop-off Supported</th>
+                                    <th>Published</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="destinationsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="destinationsLoading" role="status" hidden>
+                        Loading destinations...
+                    </p>
+
+                    <p id="destinationsEmpty" hidden>
+                        No destinations found.
+                    </p>
+
+                    <div id="destinationsPagination"></div>
+                </section>
+
+                <dialog id="destinationFormDialog"
+                        aria-labelledby="destinationFormTitle">
+
+                    <h2 id="destinationFormTitle">Add Destination</h2>
+
+                    <form id="destinationForm">
+                        <input type="hidden" id="destinationId">
+
+                        <div class="form-group">
+                            <label for="destinationName">Destination name</label>
+                            <input type="text"
+                                   id="destinationName"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destinationRegion">Region / District</label>
+                            <input type="text"
+                                   id="destinationRegion"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destinationCountry">Country</label>
+                            <input type="text"
+                                   id="destinationCountry"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destinationDescription">Description</label>
+                            <textarea id="destinationDescription"
+                                      rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destinationAddress">Location / Address</label>
+                            <input type="text"
+                                   id="destinationAddress">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destinationLatitude">Latitude</label>
+                            <input type="number"
+                                   id="destinationLatitude"
+                                   step="any">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destinationLongitude">Longitude</label>
+                            <input type="number"
+                                   id="destinationLongitude"
+                                   step="any">
+                        </div>
+
+                        <label>
+                            <input type="checkbox"
+                                   id="destinationPickupSupported">
+                            Pickup supported
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   id="destinationDropoffSupported">
+                            Drop-off supported
+                        </label>
+
+                        <div class="form-group">
+                            <label for="destinationImageUrl">Image URL</label>
+                            <input type="url"
+                                   id="destinationImageUrl">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destinationStatus">Status</label>
+                            <select id="destinationStatus">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                        <label>
+                            <input type="checkbox"
+                                   id="destinationPublished">
+                            Publish destination
+                        </label>
+
+                        <button type="submit"
+                                id="saveDestinationButton"
+                                class="btn btn-primary">
+                            Save Destination
+                        </button>
+
+                        <button type="button"
+                                id="cancelDestinationFormButton"
+                                class="btn btn-secondary">
+                            Cancel
+                        </button>
+                    </form>
+                </dialog>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const layout = document.getElementById('adminLayout');
+            const toggle = document.getElementById('adminMenuToggle');
+            const sidebar = document.getElementById('adminSidebar');
+
+            if (!layout || !toggle || !sidebar) return;
+
+            const closeSidebar = () => {
+                layout.classList.remove('admin-sidebar-open');
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.setAttribute('aria-label', 'Open navigation menu');
+            };
+
+            toggle.addEventListener('click', () => {
+                const isOpen = layout.classList.toggle('admin-sidebar-open');
+
+                toggle.setAttribute('aria-expanded', String(isOpen));
+                toggle.setAttribute(
+                    'aria-label',
+                    isOpen ? 'Close navigation menu' : 'Open navigation menu'
+                );
+            });
+
+            sidebar.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', closeSidebar);
+            });
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') closeSidebar();
+            });
+        })();
+    </script>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Reviews | SIR-KONG-RIDES Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/reviews.css">
+</head>
+
+<body data-page="reviews">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>ADMIN PANEL</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Admin navigation">
+
+                    <a href="dashboard.html" class="sidebar-link">
+                        Dashboard
+                    </a>
+
+                    <div class="sidebar-section">
+                        <span class="sidebar-section-title">Platform Management</span>
+
+                        <a href="vehicles.html" class="sidebar-link">Vehicles</a>
+                        <a href="bookings.html" class="sidebar-link">Bookings</a>
+                        <a href="rentals.html" class="sidebar-link">Rentals</a>
+                        <a href="customers.html" class="sidebar-link">Customers</a>
+                        <a href="verification.html" class="sidebar-link">Verification</a>
+                        <a href="payments.html" class="sidebar-link">Payments</a>
+                        <a href="transactions.html" class="sidebar-link">Transactions</a>
+                        <a href="pricing.html" class="sidebar-link">Pricing</a>
+                        <a href="promotions.html" class="sidebar-link">Promotions</a>
+                        <a href="destinations.html" class="sidebar-link">Destinations</a>
+                        <a href="notifications.html" class="sidebar-link">Notifications</a>
+                        <a href="messages.html" class="sidebar-link">Messages</a>
+                        <a href="support.html" class="sidebar-link">Support</a>
+                        <a href="reviews.html" class="sidebar-link active" aria-current="page">Reviews</a>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <span class="sidebar-section-title">Administration</span>
+
+                        <a href="website-content.html" class="sidebar-link">Website Content</a>
+                        <a href="staff.html" class="sidebar-link">Staff</a>
+                        <a href="roles-permissions.html" class="sidebar-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="sidebar-link">Reports</a>
+                        <a href="settings.html" class="sidebar-link">Settings</a>
+                        <a href="audit-logs.html" class="sidebar-link">Audit Logs</a>
+                    </div>
+
+                </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer">
+
+                    <button
+                        type="button"
+                        id="adminMenuToggle"
+                        class="admin-menu-toggle"
+                        aria-label="Toggle navigation menu"
+                        aria-controls="adminSidebar"
+                        aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="admin-topbar-title">
+                        <span>Customer Reviews</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <main class="admin-content" id="reviewsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="reviewsTitle">Customer Reviews</h1>
+                        <p>Review and moderate customer feedback.</p>
+                    </div>
+                </div>
+
+                <div id="reviewsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="filter-section">
+
+                    <div class="form-group">
+                        <label for="reviewSearch">Search reviews</label>
+                        <input type="search"
+                               id="reviewSearch"
+                               placeholder="Customer, vehicle or review">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewRatingFilter">Rating</label>
+                        <select id="reviewRatingFilter">
+                            <option value="">All ratings</option>
+                            <option value="5">5 stars</option>
+                            <option value="4">4 stars</option>
+                            <option value="3">3 stars</option>
+                            <option value="2">2 stars</option>
+                            <option value="1">1 star</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewStatusFilter">Moderation status</label>
+                        <select id="reviewStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="flagged">Flagged</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            id="applyReviewFilters"
+                            class="btn btn-primary">
+                        Apply
+                    </button>
+
+                    <button type="button"
+                            id="resetReviewFilters"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                </section>
+
+                <section class="data-section">
+                    <h2>Review Moderation Queue</h2>
+
+                    <div class="table-responsive">
+                        <table id="reviewsTable">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Vehicle</th>
+                                    <th>Rating</th>
+                                    <th>Review</th>
+                                    <th>Submitted</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reviewsTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="reviewsLoading" role="status" hidden>
+                        Loading reviews...
+                    </p>
+
+                    <p id="reviewsEmpty" hidden>
+                        No reviews found.
+                    </p>
+
+                    <div id="reviewsPagination"></div>
+                </section>
+
+                <section class="details-section"
+                         id="reviewDetailsSection"
+                         hidden>
+
+                    <h2>Review Details</h2>
+
+                    <div class="review-detail-information">
+                        <p id="reviewCustomerName">Customer: —</p>
+                        <p id="reviewVehicleName">Vehicle: —</p>
+                        <p id="reviewRating">Rating: —</p>
+                        <p id="reviewSubmittedAt">Submitted: —</p>
+                    </div>
+
+                    <div id="reviewFullContent"></div>
+
+                    <div class="form-group">
+                        <label for="reviewModerationReason">
+                            Moderation reason
+                        </label>
+                        <textarea id="reviewModerationReason"
+                                  rows="3"></textarea>
+                    </div>
+
+                    <div class="review-moderation-actions">
+                        <button type="button"
+                                id="approveReviewButton"
+                                class="btn btn-primary">
+                            Approve Review
+                        </button>
+
+                        <button type="button"
+                                id="rejectReviewButton"
+                                class="btn btn-danger">
+                            Reject Review
+                        </button>
+
+                        <button type="button"
+                                id="flagReviewButton"
+                                class="btn btn-secondary">
+                            Flag Review
+                        </button>
+                    </div>
+
+                    <div class="review-response-section">
+                        <h3>Official Response</h3>
+
+                        <form id="reviewResponseForm">
+                            <div class="form-group">
+                                <label for="reviewResponse">
+                                    Official response
+                                </label>
+                                <textarea id="reviewResponse"
+                                          rows="4"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    id="publishReviewResponseButton"
+                                    class="btn btn-primary">
+                                Publish Response
+                            </button>
+                        </form>
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/admin-app.js"></script>
+</body>
+</html>
