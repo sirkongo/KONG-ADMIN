@@ -8,24 +8,33 @@ let accessToken = null;
 let currentUser = null;
 let refreshPromise = null;
 
-// API_BASE_URL already contains /api/v1.
-// Never append /api/v1 a second time.
+// API_BASE_URL already includes /api/v1.
+// The backend login route is /auth/login.
 const AUTH_ENDPOINT = "/auth";
-const ADMIN_LOGIN_ENDPOINT = "/admin/login";
 
 function getApiUrl(path) {
-    return `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+    const baseUrl = String(API_BASE_URL || "").replace(/\/+$/, "");
+    const endpoint = path.startsWith("/") ? path : `/${path}`;
+
+    return `${baseUrl}${endpoint}`;
 }
 
+/* AUTHENTICATION REQUEST */
+
 async function authRequest(path, options = {}) {
+    const headers = {
+        ...(options.headers || {})
+    };
+
+    if (options.body !== undefined) {
+        headers["Content-Type"] = "application/json";
+    }
+
     const response = await fetch(getApiUrl(path), {
         method: options.method || "POST",
         credentials: "include",
-        headers: {
-            "Content-Type": "application/json",
-            ...(options.headers || {})
-        },
-        body: options.body
+        headers,
+        body: options.body !== undefined
             ? JSON.stringify(options.body)
             : undefined
     });
@@ -46,13 +55,17 @@ async function authRequest(path, options = {}) {
         );
 
         error.status = response.status;
-        error.code = result.error?.code || "AUTHENTICATION_FAILED";
+        error.code =
+            result.error?.code ||
+            "AUTHENTICATION_FAILED";
 
         throw error;
     }
 
     return result;
 }
+
+/* RESPONSE HELPERS */
 
 function extractData(response) {
     return response?.data || {};
@@ -67,10 +80,13 @@ function getUserRole(user) {
 }
 
 function isAuthorizedRole(role) {
-    return ADMIN_ROLES.includes(
-        String(role || "").toLowerCase()
-    );
+    return Array.isArray(ADMIN_ROLES) &&
+        ADMIN_ROLES.includes(
+            String(role || "").toLowerCase()
+        );
 }
+
+/* ACCESS TOKEN */
 
 export function setAccessToken(token) {
     accessToken =
@@ -109,7 +125,9 @@ export async function refreshAccessToken() {
         try {
             const response = await authRequest(
                 `${AUTH_ENDPOINT}/refresh`,
-                { method: "POST" }
+                {
+                    method: "POST"
+                }
             );
 
             const data = extractData(response);
@@ -123,10 +141,13 @@ export async function refreshAccessToken() {
             setAccessToken(data.accessToken);
 
             return data.accessToken;
+
         } catch (error) {
             setAccessToken(null);
             currentUser = null;
+
             throw error;
+
         } finally {
             refreshPromise = null;
         }
@@ -138,11 +159,27 @@ export async function refreshAccessToken() {
 /* ADMIN LOGIN */
 
 export async function login(email, password) {
+    if (
+        typeof email !== "string" ||
+        !email.trim() ||
+        typeof password !== "string" ||
+        !password
+    ) {
+        throw new Error(
+            "Please enter your email address and password."
+        );
+    }
+
+    // Actual backend route:
+    // POST /api/v1/auth/login
     const response = await authRequest(
-        ADMIN_LOGIN_ENDPOINT,
+        `${AUTH_ENDPOINT}/login`,
         {
             method: "POST",
-            body: { email, password }
+            body: {
+                email: email.trim().toLowerCase(),
+                password
+            }
         }
     );
 
@@ -167,6 +204,7 @@ export async function login(email, password) {
     }
 
     setAccessToken(data.accessToken);
+
     currentUser = {
         ...user,
         role
@@ -179,32 +217,31 @@ export async function login(email, password) {
 
 export async function restoreSession() {
     try {
+        // The refresh token is supplied through the
+        // secure HTTP-only cookie issued by the backend.
         await refreshAccessToken();
 
-        const response = await fetch(
-            getApiUrl(`${AUTH_ENDPOINT}/me`),
+        const response = await authRequest(
+            `${AUTH_ENDPOINT}/me`,
             {
                 method: "GET",
-                credentials: "include",
                 headers: {
                     Authorization: `Bearer ${accessToken}`
                 }
             }
         );
 
-        const result = await response.json();
+        const data = extractData(response);
+        const user = data.user;
+        const role = getUserRole(user);
 
-        if (!response.ok || result.success === false) {
+        if (!user) {
             throw new Error(
-                result.error?.message ||
-                "Your session is no longer valid."
+                "The server did not return the authenticated user."
             );
         }
 
-        const user = result.data?.user;
-        const role = getUserRole(user);
-
-        if (!user || !isAuthorizedRole(role)) {
+        if (!isAuthorizedRole(role)) {
             throw new Error(
                 "Administrator access is not permitted."
             );
@@ -220,6 +257,7 @@ export async function restoreSession() {
     } catch (error) {
         setAccessToken(null);
         currentUser = null;
+
         throw error;
     }
 }
@@ -264,6 +302,8 @@ export function clearSession() {
     setAccessToken(null);
     currentUser = null;
 }
+
+/* DEFAULT EXPORT */
 
 export default {
     login,
