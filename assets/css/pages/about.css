@@ -1,0 +1,387 @@
+
+/* =========================================================
+   SIR KONG RIDES — ABOUT PAGE
+   Matched to the existing about.html
+   ========================================================= */
+
+/* PAGE FOUNDATION */
+body[data-page="about"] {
+    background: var(--color-page, #f4f7fd);
+}
+
+.about-hero {
+    padding: 2.5rem 0 2rem;
+    background: #f1f5fd;
+}
+
+.about-hero .page-heading {
+    max-width: 850px;
+    margin-top: 1.5rem;
+}
+
+.about-hero .page-heading h1 {
+    margin: .55rem 0 .8rem;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.12;
+}
+
+.about-hero .page-heading > p:last-child {
+    max-width: 760px;
+    color: var(--color-text-secondary, #526078);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* SHARED SECTION SPACING */
+body[data-page="about"] .section-spacing {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+}
+
+body[data-page="about"] .section-heading {
+    max-width: 720px;
+    margin-bottom: 1.75rem;
+}
+
+body[data-page="about"] .section-heading-centered {
+    margin-inline: auto;
+    text-align: center;
+}
+
+body[data-page="about"] .section-eyebrow {
+    margin-bottom: .55rem;
+    color: var(--color-primary, #0866f5);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+body[data-page="about"] .section-heading h2,
+body[data-page="about"] .about-introduction-content h2,
+body[data-page="about"] .vehicle-quality-content h2 {
+    margin-bottom: .75rem;
+    color: var(--color-navy, #0b1830);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.2;
+}
+
+body[data-page="about"] .section-heading > p:last-child {
+    color: var(--color-text-secondary, #526078);
+    line-height: 1.7;
+}
+
+/* COMPANY INTRODUCTION */
+.about-introduction-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+}
+
+.about-introduction-image {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-surface-soft, #e8edf5);
+    border-radius: var(--radius-xl, 20px);
+}
+
+.about-introduction-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-introduction-content {
+    min-width: 0;
+}
+
+.about-introduction-content > p:not(.section-eyebrow) {
+    margin-bottom: 1.2rem;
+    color: var(--color-text-secondary, #526078);
+    line-height: 1.8;
+}
+
+.company-introduction {
+    margin: .9rem 0 1.25rem;
+    color: var(--color-text-secondary, #526078);
+    line-height: 1.8;
+}
+
+.company-introduction p + p {
+    margin-top: .8rem;
+}
+
+/* MISSION AND VISION */
+.mission-vision-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+}
+
+.mission-card,
+.vision-card {
+    min-width: 0;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-sm, 0 4px 14px rgba(15, 35, 70, .05));
+}
+
+.mission-card h2,
+.vision-card h2 {
+    margin: .8rem 0 .65rem;
+    color: var(--color-navy, #0b1830);
+    font-size: 1.2rem;
+}
+
+.mission-card > div:last-child,
+.vision-card > div:last-child {
+    color: var(--color-text-secondary, #526078);
+    line-height: 1.75;
+}
+
+.section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    color: var(--color-primary, #0866f5);
+    background: #edf4ff;
+    border-radius: 13px;
+}
+
+/* COMPANY VALUES */
+.company-values-section {
+    background: #f1f5fd;
+}
+
+.company-values-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.company-values-grid > article {
+    min-width: 0;
+    padding: 1.35rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-sm, 0 4px 14px rgba(15, 35, 70, .04));
+}
+
+.company-values-grid h3 {
+    margin-bottom: .5rem;
+    color: var(--color-navy, #0b1830);
+    font-size: 1.05rem;
+}
+
+.company-values-grid p {
+    color: var(--color-text-secondary, #526078);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+/* COMPANY BENEFITS */
+.about-benefits-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.about-benefits-grid > article {
+    min-width: 0;
+    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-sm, 0 4px 14px rgba(15, 35, 70, .04));
+}
+
+.about-benefits-grid h3 {
+    margin-bottom: .5rem;
+    font-size: 1.05rem;
+}
+
+.about-benefits-grid p {
+    color: var(--color-text-secondary, #526078);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+/* SERVICE COMMITMENT */
+.service-commitment-section [data-content="service-commitment"] {
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 16px);
+    line-height: 1.8;
+}
+
+/* VEHICLE QUALITY */
+.vehicle-quality-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.vehicle-quality-content {
+    min-width: 0;
+}
+
+.vehicle-quality-content [data-content="vehicle-quality-standards"] {
+    color: var(--color-text-secondary, #526078);
+    line-height: 1.8;
+}
+
+.vehicle-quality-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-surface-soft, #e8edf5);
+    border-radius: var(--radius-xl, 20px);
+}
+
+.vehicle-quality-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* COMPANY TEAM */
+.company-team-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.company-team-grid > article {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 16px);
+}
+
+.company-team-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.company-team-grid h3,
+.company-team-grid p {
+    margin: .65rem 1rem;
+}
+
+/* ABOUT CTA */
+.about-cta-section {
+    background: #0b1830;
+}
+
+.about-cta-section .cta-content {
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.about-cta-section h2 {
+    margin-bottom: .8rem;
+    color: #ffffff;
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    line-height: 1.2;
+}
+
+.about-cta-section p {
+    margin-bottom: 1.5rem;
+    color: #d5deed;
+    line-height: 1.7;
+}
+
+.about-cta-section .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+}
+
+/* HIDDEN SECTIONS MUST REMAIN HIDDEN */
+body[data-page="about"] [hidden] {
+    display: none !important;
+}
+
+/* TABLET */
+@media (min-width: 600px) {
+    .mission-vision-grid,
+    .company-values-grid,
+    .about-benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .company-team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* DESKTOP */
+@media (min-width: 900px) {
+    .about-introduction-layout,
+    .vehicle-quality-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem;
+    }
+
+    .mission-vision-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .company-values-grid,
+    .about-benefits-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .company-team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 599px) {
+    body[data-page="about"] .section-spacing {
+        padding-top: 2.25rem;
+        padding-bottom: 2.25rem;
+    }
+
+    .about-hero {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .about-hero .page-heading {
+        margin-top: 1rem;
+    }
+
+    .about-hero .page-heading > p:last-child {
+        font-size: .95rem;
+    }
+
+    .about-introduction-layout {
+        gap: 1.25rem;
+    }
+
+    .about-cta-section .cta-actions {
+        flex-direction: column;
+    }
+
+    .about-cta-section .cta-actions .button {
+        width: 100%;
+    }
+}

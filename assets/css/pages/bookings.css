@@ -1,0 +1,286 @@
+
+/* ==========================================================
+   SIR KONG RIDES — ADMIN BOOKINGS PAGE
+   File: assets/css/pages/bookings.css
+   ========================================================== */
+
+body[data-page="bookings"] {
+    background: #f4f7fc;
+    color: #14213d;
+}
+
+body[data-page="bookings"] *,
+body[data-page="bookings"] *::before,
+body[data-page="bookings"] *::after {
+    box-sizing: border-box;
+}
+
+body[data-page="bookings"] .admin-content {
+    width: 100%;
+    min-width: 0;
+    padding: 28px;
+}
+
+body[data-page="bookings"] .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+body[data-page="bookings"] .page-header h1 {
+    margin: 0;
+    color: #0f172a;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+}
+
+body[data-page="bookings"] .page-header p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Filters */
+
+body[data-page="bookings"] .filter-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 16px;
+    padding: 22px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+body[data-page="bookings"] .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 7px;
+}
+
+body[data-page="bookings"] .form-group label {
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+body[data-page="bookings"] .form-group input,
+body[data-page="bookings"] .form-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+body[data-page="bookings"] .form-group input:focus,
+body[data-page="bookings"] .form-group select:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.18);
+    border-color: #2563eb;
+}
+
+/* Buttons */
+
+body[data-page="bookings"] .btn {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+body[data-page="bookings"] .btn-primary {
+    color: #ffffff;
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+body[data-page="bookings"] .btn-primary:hover {
+    background: #1d4ed8;
+}
+
+body[data-page="bookings"] .btn-secondary {
+    color: #334155;
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body[data-page="bookings"] .btn-secondary:hover {
+    color: #1d4ed8;
+    border-color: #2563eb;
+}
+
+/* Booking data section */
+
+body[data-page="bookings"] .data-section {
+    min-width: 0;
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+body[data-page="bookings"] .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+body[data-page="bookings"] .section-header h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 1.12rem;
+    font-weight: 800;
+}
+
+body[data-page="bookings"] #bookingResultsCount {
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Table */
+
+body[data-page="bookings"] .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+body[data-page="bookings"] #bookingsTable {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+body[data-page="bookings"] #bookingsTable th {
+    padding: 14px 13px;
+    color: #475569;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+body[data-page="bookings"] #bookingsTable td {
+    padding: 14px 13px;
+    color: #334155;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 0.84rem;
+    vertical-align: middle;
+}
+
+body[data-page="bookings"] #bookingsTable tbody tr:hover {
+    background: #f8fafc;
+}
+
+body[data-page="bookings"] #bookingsTable tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Loading, empty and alert states */
+
+body[data-page="bookings"] #bookingsLoading,
+body[data-page="bookings"] #bookingsEmpty {
+    padding: 22px 12px;
+    color: #64748b;
+    text-align: center;
+    font-size: 0.88rem;
+}
+
+body[data-page="bookings"] #bookingsAlert:not([hidden]) {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    font-size: 0.87rem;
+}
+
+body[data-page="bookings"] [hidden] {
+    display: none !important;
+}
+
+/* Pagination container */
+
+body[data-page="bookings"] #bookingsPagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+    body[data-page="bookings"] .admin-content {
+        padding: 22px;
+    }
+
+    body[data-page="bookings"] .filter-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    body[data-page="bookings"] .admin-content {
+        padding: 17px 13px 30px;
+    }
+
+    body[data-page="bookings"] .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body[data-page="bookings"] .filter-section {
+        grid-template-columns: 1fr;
+        padding: 17px;
+        gap: 13px;
+    }
+
+    body[data-page="bookings"] .filter-section > .btn {
+        width: 100%;
+    }
+
+    body[data-page="bookings"] .data-section {
+        padding: 16px 12px;
+    }
+
+    body[data-page="bookings"] .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

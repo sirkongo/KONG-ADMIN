@@ -1,0 +1,303 @@
+
+/* =========================================================
+   SIR KONG RIDES — ADMIN CUSTOMER DETAILS
+   File: assets/css/pages/customer-details.css
+   Page: customer-details.html
+   ========================================================= */
+
+.admin-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar-brand a {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.4px;
+}
+
+.admin-sidebar-brand span {
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px 12px 24px;
+}
+
+.admin-nav-heading {
+    display: block;
+    margin: 17px 10px 7px;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.admin-nav-link.active {
+    background: #f5a623;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.admin-topbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 64px;
+    padding: 12px 24px;
+}
+
+.admin-topbar-label {
+    display: block;
+    margin-bottom: 3px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admin-topbar-content h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#customerDetailsPage {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+#customerDetailsPage .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#customerDetailsPage .page-header h1 {
+    margin: 0 0 6px;
+    color: #0f172a;
+    font-size: 24px;
+    font-weight: 750;
+}
+
+#customerReference {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+#customerDetailsAlert:not([hidden]) {
+    padding: 13px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+#customerDetailsPage .details-section {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+#customerDetailsPage .details-section h2 {
+    margin: 0 0 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#customerProfileImage:not([hidden]) {
+    display: block;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#customerDetailsPage .details-section dl {
+    display: grid;
+    grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+}
+
+#customerDetailsPage .details-section dt,
+#customerDetailsPage .details-section dd {
+    margin: 0;
+    padding: 12px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#customerDetailsPage .details-section dt {
+    color: #64748b;
+    font-weight: 600;
+}
+
+#customerDetailsPage .details-section dd {
+    color: #0f172a;
+    font-weight: 500;
+}
+
+#customerDetailsPage .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#customerDetailsPage table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#customerDetailsPage th,
+#customerDetailsPage td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+#customerDetailsPage th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+}
+
+#customerDetailsPage td {
+    color: #334155;
+}
+
+#customerDetailsPage .details-section > p:not([hidden]) {
+    margin: 14px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+#customerDetailsPage #customerAccountActionReason {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    min-height: 90px;
+    margin: 9px 0 16px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #0f172a;
+    font: inherit;
+    resize: vertical;
+}
+
+#customerDetailsPage #customerAccountActionReason:focus {
+    outline: none;
+    border-color: #f5a623;
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.15);
+}
+
+#customerDetailsPage #suspendCustomerButton,
+#customerDetailsPage #reactivateCustomerButton {
+    margin: 0 8px 8px 0;
+}
+
+#customerDetailsLoading:not([hidden]) {
+    padding: 14px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    #customerDetailsPage {
+        gap: 16px;
+    }
+
+    #customerDetailsPage .page-header {
+        align-items: flex-start;
+    }
+
+    #customerDetailsPage .page-header h1 {
+        font-size: 21px;
+    }
+
+    #customerDetailsPage .details-section {
+        padding: 16px;
+    }
+
+    #customerDetailsPage .details-section dl {
+        grid-template-columns: 1fr;
+    }
+
+    #customerDetailsPage .details-section dt {
+        padding-bottom: 3px;
+        border-bottom: 0;
+    }
+
+    #customerDetailsPage .details-section dd {
+        padding-top: 3px;
+    }
+
+    .admin-topbar-content {
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    #customerDetailsPage .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #customerDetailsPage .page-header .btn {
+        align-self: flex-start;
+    }
+
+    #customerDetailsPage .details-section {
+        padding: 13px;
+    }
+}

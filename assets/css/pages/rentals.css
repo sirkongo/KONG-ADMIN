@@ -1,0 +1,445 @@
+
+/* =========================================================
+   SIR KONG RIDES — RENTALS PAGE
+   File: assets/css/pages/rentals.css
+   ========================================================= */
+
+#rentalsPage {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Page heading */
+
+#rentalsPage .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+#rentalsPage .page-header h1 {
+    margin: 0 0 6px;
+    color: #0f172a;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+#rentalsPage .page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Alert */
+
+#rentalsAlert:not([hidden]) {
+    display: block;
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+/* Filters */
+
+#rentalsPage .filter-section {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+#rentalsPage .filter-section .form-group {
+    flex: 1 1 220px;
+    min-width: 0;
+    margin: 0;
+}
+
+#rentalsPage .filter-section label,
+#rentalActionDialog label,
+#rentalsPage .details-section label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#rentalsPage .filter-section input,
+#rentalsPage .filter-section select,
+#rentalActionDialog textarea,
+#rentalsPage .details-section textarea,
+#rentalsPage .details-section select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+    font: inherit;
+    font-size: 14px;
+}
+
+#rentalsPage .filter-section input:focus,
+#rentalsPage .filter-section select:focus,
+#rentalActionDialog textarea:focus,
+#rentalsPage .details-section textarea:focus,
+#rentalsPage .details-section select:focus {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+#rentalsPage .filter-section > button {
+    min-height: 42px;
+}
+
+/* Rental records */
+
+#rentalsPage .data-section,
+#rentalsPage .details-section {
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+#rentalsPage .data-section h2,
+#rentalsPage .details-section h2 {
+    margin: 0 0 18px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#rentalsPage .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#rentalsTable {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#rentalsTable th,
+#rentalsTable td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+#rentalsTable th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+}
+
+#rentalsTable td {
+    color: #334155;
+}
+
+#rentalsTable tbody tr:hover {
+    background: #f8fafc;
+}
+
+#rentalsTable tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Loading, empty and pagination */
+
+#rentalsLoading,
+#rentalsEmpty {
+    padding: 22px 10px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+#rentalsPagination {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+/* Rental condition report */
+
+#rentalsPage .details-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 700px;
+}
+
+#rentalsPage .details-section .form-group {
+    margin: 0;
+}
+
+#rentalsPage .details-section textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#rentalsPage #saveRentalCondition {
+    align-self: flex-start;
+    min-height: 42px;
+}
+
+/* Rental action dialog */
+
+#rentalActionDialog {
+    width: min(500px, calc(100% - 28px));
+    max-width: 500px;
+    max-height: 90vh;
+    padding: 24px;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+#rentalActionDialog::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(2px);
+}
+
+#rentalActionDialog h2 {
+    margin: 0 0 20px;
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#rentalActionForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#rentalActionForm .form-group {
+    margin: 0;
+}
+
+#rentalActionDialog textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#rentalActionForm .rental-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#rentalActionForm button {
+    min-height: 42px;
+}
+
+/* Shared sidebar */
+
+#adminSidebarContainer {
+    min-height: 100%;
+}
+
+.admin-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar-brand a {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.admin-sidebar-brand span {
+    color: #94a3b8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px 12px;
+}
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 15px;
+}
+
+.sidebar-section-title {
+    padding: 8px 12px;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 11px 12px;
+    border-radius: 6px;
+    color: #cbd5e1;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* Shared topbar */
+
+.admin-topbar {
+    min-height: 65px;
+}
+
+#adminTopbarContainer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 65px;
+    padding: 0 22px;
+}
+
+.admin-topbar-title {
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.admin-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.admin-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: #0f172a;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    #rentalsPage {
+        padding: 16px;
+    }
+
+    #rentalsPage .filter-section {
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    #rentalsPage .filter-section .form-group {
+        flex-basis: 100%;
+    }
+
+    #rentalsPage .filter-section > button {
+        flex: 1 1 100px;
+    }
+
+    #rentalsPage .data-section,
+    #rentalsPage .details-section {
+        padding: 14px;
+    }
+
+    #adminLayout.admin-sidebar-open #adminSidebar {
+        transform: translateX(0);
+    }
+
+    #adminSidebar {
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(280px, 85vw);
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    #adminLayout.admin-sidebar-open::after {
+        position: fixed;
+        z-index: 999;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        content: "";
+    }
+
+    .admin-main {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    #rentalsPage .page-header h1 {
+        font-size: 22px;
+    }
+
+    #rentalActionDialog {
+        padding: 19px;
+    }
+
+    #rentalActionForm .rental-form-actions {
+        flex-direction: column;
+    }
+
+    #rentalActionForm .rental-form-actions button {
+        width: 100%;
+    }
+
+    #rentalsPage #saveRentalCondition {
+        width: 100%;
+    }
+}

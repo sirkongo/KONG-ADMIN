@@ -1,0 +1,393 @@
+
+/* =========================================================
+   SIR KONG RIDES — ADMIN NOTIFICATIONS PAGE
+   File: assets/css/pages/notifications.css
+   ========================================================= */
+
+/* PAGE HEADER */
+
+#notificationsPage .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+#notificationsPage .page-header h1 {
+    margin: 0 0 7px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+#notificationsPage .page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* FILTER SECTION */
+
+#notificationsPage .filter-section {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.5fr) repeat(2, minmax(150px, 1fr)) auto auto;
+    align-items: end;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+#notificationsPage .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+#notificationsPage .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+#notificationsPage input:not([type="checkbox"]),
+#notificationsPage select,
+#notificationsPage textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #0f172a;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#notificationsPage textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#notificationsPage input:focus,
+#notificationsPage select:focus,
+#notificationsPage textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* DATA SECTIONS */
+
+#notificationsPage .data-section {
+    padding: 22px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+#notificationsPage .data-section h2 {
+    margin: 0 0 18px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* TABLES */
+
+#notificationsPage .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#notificationsPage table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#notificationsPage th,
+#notificationsPage td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#notificationsPage th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+}
+
+#notificationsPage td {
+    color: #334155;
+}
+
+#notificationsPage tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* LOADING AND EMPTY STATES */
+
+#notificationsPage #notificationsLoading,
+#notificationsPage #notificationsEmpty,
+#notificationsPage #notificationTemplatesEmpty {
+    padding: 20px;
+    color: #64748b;
+    text-align: center;
+    font-size: 14px;
+}
+
+#notificationsPage [hidden] {
+    display: none !important;
+}
+
+/* ALERT */
+
+#notificationsPage #notificationsAlert {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* DIALOGS */
+
+#notificationsPage dialog {
+    width: min(560px, calc(100% - 30px));
+    max-width: 560px;
+    max-height: 90vh;
+    padding: 25px;
+    margin: auto;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+#notificationsPage dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+#notificationsPage dialog h2 {
+    margin: 0 0 22px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#notificationsPage dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+#notificationsPage dialog form > label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #334155;
+    font-size: 14px;
+}
+
+#notificationsPage dialog input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+}
+
+#notificationsPage dialog button {
+    min-height: 42px;
+}
+
+#notificationsPage #notificationDeliveryDetails {
+    margin-bottom: 20px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* PAGINATION */
+
+#notificationsPage #notificationsPagination {
+    margin-top: 20px;
+}
+
+/* SIDEBAR */
+
+#adminSidebarContainer .sidebar-brand {
+    padding: 22px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#adminSidebarContainer .sidebar-brand a {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+}
+
+#adminSidebarContainer .sidebar-navigation {
+    padding: 15px 12px 25px;
+}
+
+#adminSidebarContainer .sidebar-section {
+    margin-bottom: 22px;
+}
+
+#adminSidebarContainer .sidebar-section-title {
+    padding: 8px 12px;
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#adminSidebarContainer .sidebar-link {
+    display: block;
+    padding: 11px 13px;
+    margin: 3px 0;
+    border-radius: 7px;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#adminSidebarContainer .sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+#adminSidebarContainer .sidebar-link.active {
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* TOPBAR */
+
+#adminTopbarContainer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 65px;
+    padding: 0 22px;
+}
+
+#adminTopbarContainer .topbar-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+#adminTopbarContainer .topbar-section-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+#adminTopbarContainer .topbar-page-title {
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* HAMBURGER */
+
+#adminTopbarContainer .admin-menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+#adminTopbarContainer .admin-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: #0f172a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    #notificationsPage .filter-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    #adminTopbarContainer .admin-menu-toggle {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    #notificationsPage {
+        padding: 18px 14px;
+    }
+
+    #notificationsPage .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #notificationsPage .page-header .btn {
+        width: 100%;
+    }
+
+    #notificationsPage .filter-section {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    #notificationsPage .filter-section button {
+        width: 100%;
+    }
+
+    #notificationsPage .data-section {
+        padding: 15px;
+    }
+
+    #adminTopbarContainer {
+        padding: 0 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    #notificationsPage .page-header h1 {
+        font-size: 22px;
+    }
+
+    #notificationsPage .data-section h2 {
+        font-size: 16px;
+    }
+
+    #notificationsPage dialog {
+        padding: 18px;
+    }
+}

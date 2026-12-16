@@ -1,0 +1,543 @@
+
+/* =========================================================
+   SIR KONG RIDES — WEBSITE CONTENT PAGE
+   File: assets/css/pages/website-content.css
+   Page: website-content.html
+========================================================= */
+
+/* PAGE BASE
+========================================================= */
+
+body[data-page="website-content"] {
+    min-height: 100vh;
+    background: #f1f5f9;
+}
+
+body[data-page="website-content"] .admin-content {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px;
+    box-sizing: border-box;
+}
+
+/* TOPBAR
+========================================================= */
+
+body[data-page="website-content"] .website-content-topbar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    min-height: 64px;
+}
+
+/* PAGE HEADER
+========================================================= */
+
+body[data-page="website-content"] .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+body[data-page="website-content"] .page-header h1 {
+    margin: 0 0 8px;
+    color: #0f172a;
+    font-size: 27px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+body[data-page="website-content"] .page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ALERT
+========================================================= */
+
+body[data-page="website-content"] #websiteContentAlert {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+body[data-page="website-content"] #websiteContentAlert[hidden] {
+    display: none !important;
+}
+
+/* SECTION NAVIGATION
+========================================================= */
+
+body[data-page="website-content"] #contentSectionNavigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+}
+
+body[data-page="website-content"] #contentSectionNavigation button {
+    min-height: 40px;
+    padding: 10px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+body[data-page="website-content"] #contentSectionNavigation button:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+body[data-page="website-content"] #contentSectionNavigation button.active,
+body[data-page="website-content"] #contentSectionNavigation button[aria-selected="true"] {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+/* CONTENT SECTIONS
+========================================================= */
+
+body[data-page="website-content"] .form-section,
+body[data-page="website-content"] .data-section {
+    width: 100%;
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+    box-sizing: border-box;
+}
+
+body[data-page="website-content"] .form-section[hidden],
+body[data-page="website-content"] .data-section[hidden] {
+    display: none !important;
+}
+
+body[data-page="website-content"] .form-section h2,
+body[data-page="website-content"] .data-section h2 {
+    margin: 0 0 22px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* FORMS
+========================================================= */
+
+body[data-page="website-content"] .form-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 850px;
+}
+
+body[data-page="website-content"] .form-section .form-group {
+    width: 100%;
+    margin: 0;
+}
+
+body[data-page="website-content"] .form-section label,
+body[data-page="website-content"] #contentItemDialog label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+body[data-page="website-content"] .form-section input,
+body[data-page="website-content"] .form-section textarea,
+body[data-page="website-content"] #contentItemDialog input:not([type="hidden"]),
+body[data-page="website-content"] #contentItemDialog textarea {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+body[data-page="website-content"] .form-section textarea,
+body[data-page="website-content"] #contentItemDialog textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+body[data-page="website-content"] .form-section input:focus,
+body[data-page="website-content"] .form-section textarea:focus,
+body[data-page="website-content"] #contentItemDialog input:focus,
+body[data-page="website-content"] #contentItemDialog textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+body[data-page="website-content"] .form-section form > button {
+    align-self: flex-start;
+    min-height: 43px;
+    padding: 11px 18px;
+}
+
+/* DATA SECTION BUTTONS
+========================================================= */
+
+body[data-page="website-content"] .data-section > .btn {
+    min-height: 40px;
+    padding: 10px 17px;
+    margin-bottom: 20px;
+}
+
+/* TABLE CONTAINER
+========================================================= */
+
+body[data-page="website-content"] .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* TABLES
+========================================================= */
+
+body[data-page="website-content"] .data-section table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+body[data-page="website-content"] .data-section thead {
+    background: #f8fafc;
+}
+
+body[data-page="website-content"] .data-section th {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+body[data-page="website-content"] .data-section td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+body[data-page="website-content"] .data-section tbody tr {
+    transition: background 0.15s ease;
+}
+
+body[data-page="website-content"] .data-section tbody tr:hover {
+    background: #f8fafc;
+}
+
+body[data-page="website-content"] .data-section tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* TABLE ACTION BUTTONS
+========================================================= */
+
+body[data-page="website-content"] .data-section table .btn {
+    min-height: 33px;
+    padding: 7px 11px;
+    margin: 2px;
+    border-radius: 7px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* EMPTY STATES
+========================================================= */
+
+body[data-page="website-content"] #bannersEmpty,
+body[data-page="website-content"] #faqEmpty,
+body[data-page="website-content"] #websiteServicesEmpty,
+body[data-page="website-content"] #websiteDestinationsEmpty {
+    padding: 25px 15px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+body[data-page="website-content"] #bannersEmpty[hidden],
+body[data-page="website-content"] #faqEmpty[hidden],
+body[data-page="website-content"] #websiteServicesEmpty[hidden],
+body[data-page="website-content"] #websiteDestinationsEmpty[hidden] {
+    display: none !important;
+}
+
+/* TABLE STATUS BADGES
+========================================================= */
+
+body[data-page="website-content"] .status,
+body[data-page="website-content"] .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 30px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body[data-page="website-content"] .status-active,
+body[data-page="website-content"] .status-published,
+body[data-page="website-content"] .status-badge.active,
+body[data-page="website-content"] .status-badge.published {
+    background: #dcfce7;
+    color: #166534;
+}
+
+body[data-page="website-content"] .status-inactive,
+body[data-page="website-content"] .status-unpublished,
+body[data-page="website-content"] .status-badge.inactive,
+body[data-page="website-content"] .status-badge.unpublished {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* CONTENT ITEM DIALOG
+========================================================= */
+
+body[data-page="website-content"] #contentItemDialog {
+    width: min(560px, calc(100% - 32px));
+    max-width: 560px;
+    max-height: 90vh;
+    padding: 26px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+}
+
+body[data-page="website-content"] #contentItemDialog::backdrop {
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+body[data-page="website-content"] #contentItemDialog[open] {
+    animation: contentDialogOpen 0.18s ease-out;
+}
+
+@keyframes contentDialogOpen {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body[data-page="website-content"] #contentItemDialog h2 {
+    margin: 0 0 23px;
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+body[data-page="website-content"] #contentItemForm {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+body[data-page="website-content"] #contentItemForm .form-group {
+    margin: 0;
+}
+
+body[data-page="website-content"] #contentItemForm button {
+    min-height: 42px;
+    padding: 10px 17px;
+}
+
+body[data-page="website-content"] #contentItemForm #cancelContentItemButton {
+    margin-top: -8px;
+}
+
+/* LOADING STATE
+========================================================= */
+
+body[data-page="website-content"] #websiteContentLoading {
+    padding: 25px 15px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+body[data-page="website-content"] #websiteContentLoading[hidden] {
+    display: none !important;
+}
+
+/* BUTTON STATES
+========================================================= */
+
+body[data-page="website-content"] button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ACCESSIBILITY
+========================================================= */
+
+body[data-page="website-content"] button:focus-visible,
+body[data-page="website-content"] a:focus-visible,
+body[data-page="website-content"] input:focus-visible,
+body[data-page="website-content"] textarea:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+}
+
+/* TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    body[data-page="website-content"] .admin-content {
+        padding: 22px;
+    }
+
+    body[data-page="website-content"] .form-section,
+    body[data-page="website-content"] .data-section {
+        padding: 20px;
+    }
+
+    body[data-page="website-content"] #contentSectionNavigation {
+        gap: 6px;
+    }
+
+    body[data-page="website-content"] #contentSectionNavigation button {
+        padding: 9px 13px;
+    }
+}
+
+/* MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+
+    body[data-page="website-content"] .admin-content {
+        padding: 16px;
+    }
+
+    body[data-page="website-content"] .page-header {
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    body[data-page="website-content"] .page-header h1 {
+        font-size: 22px;
+    }
+
+    body[data-page="website-content"] .page-header p {
+        font-size: 13px;
+    }
+
+    body[data-page="website-content"] #contentSectionNavigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        padding: 9px;
+    }
+
+    body[data-page="website-content"] #contentSectionNavigation button {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 7px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    body[data-page="website-content"] .form-section,
+    body[data-page="website-content"] .data-section {
+        padding: 17px;
+        margin-bottom: 18px;
+    }
+
+    body[data-page="website-content"] .form-section h2,
+    body[data-page="website-content"] .data-section h2 {
+        font-size: 17px;
+    }
+
+    body[data-page="website-content"] .form-section form {
+        gap: 15px;
+    }
+
+    body[data-page="website-content"] .form-section form > button {
+        width: 100%;
+    }
+
+    body[data-page="website-content"] .data-section > .btn {
+        width: 100%;
+    }
+
+    body[data-page="website-content"] #contentItemDialog {
+        padding: 20px;
+    }
+
+    body[data-page="website-content"] #contentItemForm button {
+        width: 100%;
+    }
+}
+
+/* REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="website-content"] *,
+    body[data-page="website-content"] *::before,
+    body[data-page="website-content"] *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

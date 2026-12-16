@@ -1,0 +1,1572 @@
+
+/* =========================================================
+   SIR KONG RIDES — VEHICLE DETAILS PAGE
+   File: assets/css/pages/vehicle.css
+   Premium vehicle details and booking interface
+   ========================================================= */
+
+/* =========================================================
+   1. PAGE FOUNDATION
+   ========================================================= */
+
+body[data-page="vehicle"] {
+    min-width: 320px;
+    background: #f7f9fc;
+    color: #334155;
+}
+
+body[data-page="vehicle"] #main-content {
+    width: 100%;
+    min-width: 0;
+}
+
+body[data-page="vehicle"] .vehicle-details-page {
+    width: 100%;
+    min-width: 0;
+    color: #334155;
+}
+
+body[data-page="vehicle"] .vehicle-details-page section {
+    min-width: 0;
+}
+
+body[data-page="vehicle"] .vehicle-details-page h1,
+body[data-page="vehicle"] .vehicle-details-page h2,
+body[data-page="vehicle"] .vehicle-details-page h3 {
+    color: #0b1830;
+    font-weight: 800;
+}
+
+body[data-page="vehicle"] .vehicle-details-page h2 {
+    margin: 0 0 18px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+body[data-page="vehicle"] .vehicle-details-page p {
+    line-height: 1.7;
+}
+
+body[data-page="vehicle"] .vehicle-details-page [hidden] {
+    display: none !important;
+}
+
+body[data-page="vehicle"] .vehicle-details-page img {
+    max-width: 100%;
+}
+
+/* =========================================================
+   2. BREADCRUMB
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-breadcrumb-section {
+    padding: 17px 0;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f5;
+}
+
+body[data-page="vehicle"] .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+body[data-page="vehicle"] .breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+body[data-page="vehicle"] .breadcrumbs li:not(:last-child)::after {
+    content: "/";
+    color: #cbd5e1;
+}
+
+body[data-page="vehicle"] .breadcrumbs a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+body[data-page="vehicle"] .breadcrumbs a:hover {
+    color: #1d4ed8;
+}
+
+body[data-page="vehicle"] .breadcrumbs li[aria-current="page"] {
+    color: #475569;
+    font-weight: 600;
+}
+
+/* =========================================================
+   3. LOADING STATE
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-loading-state {
+    padding: 65px 0;
+    text-align: center;
+}
+
+body[data-page="vehicle"] .vehicle-loading-state p {
+    margin: 0 0 20px;
+    color: #64748b;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+body[data-page="vehicle"] .vehicle-detail-skeleton {
+    width: 100%;
+    height: 360px;
+    margin-top: 20px;
+    overflow: hidden;
+    background: linear-gradient(
+        100deg,
+        #edf1f6 25%,
+        #f8fafc 45%,
+        #edf1f6 65%
+    );
+    background-size: 200% 100%;
+    border-radius: 16px;
+    animation: vehicle-skeleton-loading 1.5s linear infinite;
+}
+
+@keyframes vehicle-skeleton-loading {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+/* =========================================================
+   4. VEHICLE ERROR AND EMPTY STATES
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-state {
+    padding: 85px 0;
+    text-align: center;
+    background: #ffffff;
+}
+
+body[data-page="vehicle"] .vehicle-state .container {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+body[data-page="vehicle"] .vehicle-state h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    line-height: 1.3;
+}
+
+body[data-page="vehicle"] .vehicle-state p {
+    max-width: 530px;
+    margin: 0 auto 25px;
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+body[data-page="vehicle"] .vehicle-state .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    margin: 5px;
+    padding: 0 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* =========================================================
+   5. VEHICLE GALLERY SECTION
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-gallery-section {
+    padding: 25px 0 20px;
+    background: #f7f9fc;
+}
+
+body[data-page="vehicle"] .vehicle-gallery-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+body[data-page="vehicle"] .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #2563eb;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body[data-page="vehicle"] .back-link:hover {
+    color: #1d4ed8;
+}
+
+body[data-page="vehicle"] .back-link span {
+    font-size: 1.2rem;
+}
+
+body[data-page="vehicle"] .vehicle-gallery-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+body[data-page="vehicle"] .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    color: #0b1830;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+body[data-page="vehicle"] .icon-button:hover {
+    color: #2563eb;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+/* =========================================================
+   6. GALLERY GRID
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-width: 0;
+}
+
+body[data-page="vehicle"] .vehicle-gallery-main {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 260px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border-radius: 16px;
+}
+
+body[data-page="vehicle"] .gallery-image-button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+    cursor: zoom-in;
+}
+
+body[data-page="vehicle"] .gallery-image-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+body[data-page="vehicle"] .gallery-image-button:hover img {
+    transform: scale(1.025);
+}
+
+body[data-page="vehicle"] .gallery-image-count {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    z-index: 2;
+    padding: 8px 13px;
+    color: #ffffff;
+    background: rgba(11, 24, 48, 0.82);
+    border-radius: 30px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+body[data-page="vehicle"] .vehicle-gallery-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+}
+
+body[data-page="vehicle"] .vehicle-gallery-thumbnails button {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: 0;
+    overflow: hidden;
+    background: #e2e8f0;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+body[data-page="vehicle"] .vehicle-gallery-thumbnails button:hover,
+body[data-page="vehicle"] .vehicle-gallery-thumbnails button.active {
+    border-color: #2563eb;
+}
+
+body[data-page="vehicle"] .vehicle-gallery-thumbnails img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================================================
+   7. MAIN INFORMATION LAYOUT
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-information-section {
+    padding: 35px 0 65px;
+    background: #f7f9fc;
+}
+
+body[data-page="vehicle"] .vehicle-details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+}
+
+body[data-page="vehicle"] .vehicle-primary-information {
+    min-width: 0;
+}
+
+/* =========================================================
+   8. VEHICLE HEADING
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+body[data-page="vehicle"] .vehicle-heading-main {
+    min-width: 0;
+}
+
+body[data-page="vehicle"] .vehicle-category {
+    margin: 0 0 9px;
+    color: #2563eb;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+body[data-page="vehicle"] .vehicle-heading h1 {
+    margin: 0;
+    color: #0b1830;
+    font-size: clamp(1.8rem, 4vw, 2.65rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+}
+
+body[data-page="vehicle"] .vehicle-subtitle {
+    margin: 9px 0 0;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+body[data-page="vehicle"] .vehicle-availability {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 32px;
+    padding: 6px 13px;
+    color: #087443;
+    background: #eaf8f0;
+    border: 1px solid #c7eed7;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* =========================================================
+   9. VEHICLE RATING
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    color: #b7791f;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+body[data-page="vehicle"] .vehicle-rating [data-field="rating-value"] {
+    color: #0b1830;
+}
+
+body[data-page="vehicle"] .vehicle-rating [data-field="review-count"] {
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* =========================================================
+   10. VEHICLE PRICE SUMMARY
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-price-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 20px 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(15, 35, 65, 0.04);
+}
+
+body[data-page="vehicle"] .mobile-booking-price {
+    min-width: 0;
+}
+
+body[data-page="vehicle"] .price-label {
+    margin: 0 0 5px;
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+body[data-page="vehicle"] .vehicle-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px;
+    margin: 0;
+    color: #0b1830;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+body[data-page="vehicle"] .vehicle-price [data-field="price-unit"] {
+    color: #64748b;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+body[data-page="vehicle"] .additional-rates {
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+/* =========================================================
+   11. SPECIFICATIONS
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-specifications-section,
+body[data-page="vehicle"] .vehicle-description-section,
+body[data-page="vehicle"] .vehicle-features-section,
+body[data-page="vehicle"] .vehicle-conditions-section {
+    margin-top: 28px;
+}
+
+body[data-page="vehicle"] .vehicle-specifications-section > h2,
+body[data-page="vehicle"] .vehicle-description-section > h2,
+body[data-page="vehicle"] .vehicle-features-section > h2,
+body[data-page="vehicle"] .vehicle-conditions-section > h2 {
+    margin-bottom: 17px;
+    font-size: 1.2rem;
+}
+
+body[data-page="vehicle"] .vehicle-specifications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+body[data-page="vehicle"] .specification-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+    min-height: 91px;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(15, 35, 65, 0.025);
+}
+
+body[data-page="vehicle"] .specification-item dt {
+    color: #94a3b8;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+body[data-page="vehicle"] .specification-item dd {
+    margin: 0;
+    color: #0b1830;
+    font-size: 0.91rem;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   12. VEHICLE DESCRIPTION
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-description-section {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 13px;
+}
+
+body[data-page="vehicle"] .vehicle-description-section [data-content="vehicle-description"] {
+    color: #526176;
+    font-size: 0.91rem;
+    line-height: 1.85;
+}
+
+body[data-page="vehicle"] .vehicle-description-section [data-content="vehicle-description"] p {
+    margin: 0 0 14px;
+}
+
+body[data-page="vehicle"] .vehicle-description-section [data-content="vehicle-description"] p:last-child {
+    margin-bottom: 0;
+}
+
+body[data-page="vehicle"] .vehicle-description-section [data-content="vehicle-description"] ul,
+body[data-page="vehicle"] .vehicle-description-section [data-content="vehicle-description"] ol {
+    padding-left: 22px;
+    margin: 12px 0;
+}
+
+/* =========================================================
+   13. VEHICLE FEATURES
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-features-section {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 13px;
+}
+
+body[data-page="vehicle"] .vehicle-features-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+body[data-page="vehicle"] .vehicle-features-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+    padding: 11px;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+body[data-page="vehicle"] .vehicle-features-list li::before {
+    content: "✓";
+    flex: 0 0 auto;
+    color: #2563eb;
+    font-weight: 800;
+}
+
+/* =========================================================
+   14. RENTAL CONDITIONS
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-conditions-section {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 13px;
+}
+
+body[data-page="vehicle"] .vehicle-conditions-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    margin: 0;
+}
+
+body[data-page="vehicle"] .vehicle-conditions-list > div {
+    min-width: 0;
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 9px;
+}
+
+body[data-page="vehicle"] .vehicle-conditions-list dt {
+    margin-bottom: 7px;
+    color: #94a3b8;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+body[data-page="vehicle"] .vehicle-conditions-list dd {
+    margin: 0;
+    color: #263449;
+    font-size: 0.84rem;
+    font-weight: 650;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   15. BOOKING PANEL
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-booking-panel {
+    min-width: 0;
+}
+
+body[data-page="vehicle"] .booking-panel-card {
+    padding: 27px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 15px;
+    box-shadow: 0 8px 28px rgba(15, 35, 65, 0.07);
+}
+
+body[data-page="vehicle"] .booking-panel-card > h2 {
+    margin: 0 0 9px;
+    color: #0b1830;
+    font-size: 1.35rem;
+}
+
+body[data-page="vehicle"] .booking-panel-description {
+    margin: 0 0 23px;
+    color: #64748b;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   16. BOOKING FORM
+   ========================================================= */
+
+body[data-page="vehicle"] #vehicle-booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form label,
+body[data-page="vehicle"] #vehicle-booking-form legend {
+    color: #263449;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form input,
+body[data-page="vehicle"] #vehicle-booking-form select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 47px;
+    padding: 11px 13px;
+    color: #0b1830;
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form input::placeholder {
+    color: #a0acbb;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form input:hover,
+body[data-page="vehicle"] #vehicle-booking-form select:hover {
+    border-color: #94a3b8;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form input:focus,
+body[data-page="vehicle"] #vehicle-booking-form select:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+body[data-page="vehicle"] #vehicle-booking-form fieldset {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form legend {
+    padding: 0 6px;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form [data-content="configured-extras"] {
+    display: grid;
+    gap: 10px;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form [data-content="configured-extras"] label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form [data-content="configured-extras"] input {
+    width: 17px;
+    min-height: 17px;
+    height: 17px;
+    margin: 0;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form button[type="submit"] {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 5px;
+    border-radius: 9px;
+    font-weight: 750;
+}
+
+body[data-page="vehicle"] #vehicle-booking-form .form-error {
+    margin: 0;
+    color: #dc2626;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   17. BOOKING ESTIMATE
+   ========================================================= */
+
+body[data-page="vehicle"] .booking-estimate {
+    margin-top: 23px;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+}
+
+body[data-page="vehicle"] .booking-estimate h3 {
+    margin: 0 0 17px;
+    font-size: 1.05rem;
+}
+
+body[data-page="vehicle"] .booking-estimate dl {
+    display: grid;
+    gap: 13px;
+    margin: 0;
+}
+
+body[data-page="vehicle"] .booking-estimate dl > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+body[data-page="vehicle"] .booking-estimate dt {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+body[data-page="vehicle"] .booking-estimate dd {
+    margin: 0;
+    color: #0b1830;
+    font-size: 0.82rem;
+    font-weight: 750;
+    text-align: right;
+}
+
+body[data-page="vehicle"] .booking-estimate .estimate-disclaimer {
+    margin: 15px 0;
+    color: #64748b;
+    font-size: 0.74rem;
+    line-height: 1.65;
+}
+
+body[data-page="vehicle"] .booking-estimate .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    text-decoration: none;
+}
+
+/* =========================================================
+   18. SIMILAR VEHICLES
+   ========================================================= */
+
+body[data-page="vehicle"] .similar-vehicles-section {
+    padding: 65px 0;
+    background: #ffffff;
+}
+
+body[data-page="vehicle"] .similar-vehicles-section .section-heading {
+    margin-bottom: 25px;
+}
+
+body[data-page="vehicle"] .similar-vehicles-section .section-eyebrow {
+    margin-bottom: 9px;
+    color: #2563eb;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+body[data-page="vehicle"] .similar-vehicles-section .section-heading h2 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+body[data-page="vehicle"] .similar-vehicles-section .vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* =========================================================
+   19. CUSTOMER REVIEWS
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-reviews-section {
+    padding: 55px 0;
+    background: #f7f9fc;
+}
+
+body[data-page="vehicle"] .vehicle-reviews-section h2 {
+    margin-bottom: 22px;
+    font-size: 1.6rem;
+}
+
+body[data-page="vehicle"] .vehicle-reviews-section [data-content="vehicle-reviews"] {
+    color: #526176;
+    line-height: 1.75;
+}
+
+/* =========================================================
+   20. VEHICLE FAQ
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-faq-section {
+    padding: 55px 0;
+    background: #ffffff;
+}
+
+body[data-page="vehicle"] .vehicle-faq-section h2 {
+    margin-bottom: 22px;
+    font-size: 1.6rem;
+}
+
+body[data-page="vehicle"] .vehicle-faq-section [data-content="vehicle-faq"] {
+    color: #526176;
+    line-height: 1.75;
+}
+
+/* =========================================================
+   21. GALLERY LIGHTBOX DIALOG
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-gallery-dialog {
+    width: min(94vw, 1100px);
+    max-width: none;
+    max-height: 92vh;
+    padding: 20px;
+    margin: auto;
+    overflow: auto;
+    background: #0b1830;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+}
+
+body[data-page="vehicle"] .vehicle-gallery-dialog::backdrop {
+    background: rgba(3, 10, 23, 0.88);
+    backdrop-filter: blur(5px);
+}
+
+body[data-page="vehicle"] .gallery-dialog-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+body[data-page="vehicle"] #vehicle-gallery-dialog-image {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+body[data-page="vehicle"] .gallery-dialog-close {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    padding: 0;
+    color: #ffffff;
+    background: #2563eb;
+    border: 0;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+body[data-page="vehicle"] .gallery-previous,
+body[data-page="vehicle"] .gallery-next {
+    min-height: 40px;
+    padding: 0 13px;
+    color: #ffffff;
+    background: #1d4ed8;
+    border: 0;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body[data-page="vehicle"] .gallery-dialog-counter {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* =========================================================
+   22. DESKTOP RESPONSIVENESS
+   ========================================================= */
+
+@media (min-width: 900px) {
+    body[data-page="vehicle"] .vehicle-details-layout {
+        grid-template-columns: minmax(0, 1.55fr) minmax(310px, 0.8fr);
+        gap: 35px;
+    }
+
+    body[data-page="vehicle"] .vehicle-booking-panel {
+        position: sticky;
+        top: 25px;
+    }
+
+    body[data-page="vehicle"] .vehicle-heading {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    body[data-page="vehicle"] .vehicle-availability {
+        align-self: center;
+    }
+
+    body[data-page="vehicle"] .vehicle-specifications-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+    body[data-page="vehicle"] .vehicle-gallery-main {
+        aspect-ratio: 16 / 8.5;
+    }
+
+    body[data-page="vehicle"] .vehicle-information-section {
+        padding-top: 45px;
+    }
+
+    body[data-page="vehicle"] .vehicle-details-layout {
+        gap: 45px;
+    }
+}
+
+/* =========================================================
+   23. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 899px) {
+    body[data-page="vehicle"] .vehicle-details-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body[data-page="vehicle"] .vehicle-booking-panel {
+        position: static;
+        margin-top: 15px;
+    }
+
+    body[data-page="vehicle"] .booking-panel-card {
+        padding: 25px;
+    }
+
+    body[data-page="vehicle"] .vehicle-specifications-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body[data-page="vehicle"] .similar-vehicles-section .vehicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   24. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 767px) {
+    body[data-page="vehicle"] .vehicle-gallery-section {
+        padding-top: 17px;
+    }
+
+    body[data-page="vehicle"] .vehicle-gallery-main {
+        aspect-ratio: 4 / 3;
+        min-height: 210px;
+        border-radius: 12px;
+    }
+
+    body[data-page="vehicle"] .vehicle-gallery-thumbnails {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    body[data-page="vehicle"] .vehicle-information-section {
+        padding-top: 18px;
+        padding-bottom: 35px;
+    }
+
+    body[data-page="vehicle"] .vehicle-details-layout {
+        gap: 18px;
+    }
+
+    body[data-page="vehicle"] .vehicle-heading h1 {
+        font-size: 1.8rem;
+    }
+
+    body[data-page="vehicle"] .vehicle-specifications-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-page="vehicle"] .vehicle-features-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-page="vehicle"] .vehicle-conditions-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-page="vehicle"] .booking-panel-card {
+        padding: 21px;
+    }
+
+    body[data-page="vehicle"] .similar-vehicles-section {
+        padding: 45px 0;
+    }
+
+    body[data-page="vehicle"] .similar-vehicles-section .vehicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Mobile floating booking bar */
+    body[data-page="vehicle"] .vehicle-mobile-booking-bar {
+        position: fixed;
+        left: 50%;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: calc(100% - 24px);
+        max-width: 480px;
+        min-height: 76px;
+        margin: 0;
+        padding: 11px 14px;
+        background: rgba(255, 255, 255, 0.97);
+        border: 1px solid #e5eaf1;
+        border-radius: 17px;
+        box-shadow: 0 8px 30px rgba(15, 35, 65, 0.15);
+        transform: translateX(-50%);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    body[data-page="vehicle"] .mobile-booking-price {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    body[data-page="vehicle"] .vehicle-mobile-booking-bar .price-label {
+        margin: 0;
+        color: #64748b;
+        font-size: 0.7rem;
+    }
+
+    body[data-page="vehicle"] .vehicle-mobile-booking-bar .vehicle-price {
+        gap: 4px;
+        font-size: 1.15rem;
+    }
+
+    body[data-page="vehicle"] .vehicle-mobile-booking-bar .vehicle-price [data-field="price-unit"] {
+        font-size: 0.68rem;
+    }
+
+    body[data-page="vehicle"] .vehicle-mobile-booking-bar .additional-rates {
+        display: none;
+    }
+
+    body[data-page="vehicle"] .mobile-book-now-button {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        min-width: 125px;
+        min-height: 45px;
+        padding: 0 18px;
+        color: #ffffff;
+        background: #2563eb;
+        border-radius: 25px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    body[data-page="vehicle"] .mobile-book-now-button:hover {
+        color: #ffffff;
+        background: #1d4ed8;
+    }
+
+    /* Space for the floating bar */
+    body[data-page="vehicle"] #main-content {
+        padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* This is a public page; don't show customer navigation */
+    body[data-page="vehicle"] .customer-bottom-nav {
+        display: none;
+    }
+}
+
+/* =========================================================
+   25. SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 480px) {
+    body[data-page="vehicle"] .vehicle-breadcrumb-section {
+        padding: 13px 0;
+    }
+
+    body[data-page="vehicle"] .breadcrumbs li {
+        font-size: 0.73rem;
+    }
+
+    body[data-page="vehicle"] .vehicle-gallery-header {
+        margin-bottom: 13px;
+    }
+
+    body[data-page="vehicle"] .icon-button {
+        width: 39px;
+        height: 39px;
+    }
+
+    body[data-page="vehicle"] .vehicle-gallery-main {
+        min-height: 190px;
+    }
+
+    body[data-page="vehicle"] .vehicle-gallery-thumbnails {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    body[data-page="vehicle"] .vehicle-heading h1 {
+        font-size: 1.6rem;
+    }
+
+    body[data-page="vehicle"] .vehicle-price-summary {
+        padding: 15px;
+    }
+
+    body[data-page="vehicle"] .vehicle-specifications-section,
+    body[data-page="vehicle"] .vehicle-description-section,
+    body[data-page="vehicle"] .vehicle-features-section,
+    body[data-page="vehicle"] .vehicle-conditions-section {
+        margin-top: 22px;
+    }
+
+    body[data-page="vehicle"] .vehicle-description-section,
+    body[data-page="vehicle"] .vehicle-features-section,
+    body[data-page="vehicle"] .vehicle-conditions-section {
+        padding: 17px;
+    }
+
+    body[data-page="vehicle"] .specification-item {
+        min-height: 78px;
+        padding: 12px;
+    }
+
+    body[data-page="vehicle"] .specification-item dd {
+        font-size: 0.82rem;
+    }
+
+    body[data-page="vehicle"] .vehicle-features-list,
+    body[data-page="vehicle"] .vehicle-conditions-list {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="vehicle"] .similar-vehicles-section .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="vehicle"] .vehicle-gallery-dialog {
+        width: 96vw;
+        padding: 12px;
+    }
+
+    body[data-page="vehicle"] .gallery-dialog-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    body[data-page="vehicle"] #vehicle-gallery-dialog-image {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    body[data-page="vehicle"] .gallery-previous,
+    body[data-page="vehicle"] .gallery-next {
+        grid-row: 2;
+    }
+
+    body[data-page="vehicle"] .gallery-previous {
+        grid-column: 1;
+    }
+
+    body[data-page="vehicle"] .gallery-next {
+        grid-column: 2;
+    }
+
+    body[data-page="vehicle"] .gallery-dialog-counter {
+        grid-row: 3;
+    }
+}
+
+/* =========================================================
+   26. VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 360px) {
+    body[data-page="vehicle"] .vehicle-gallery-main {
+        min-height: 165px;
+    }
+
+    body[data-page="vehicle"] .vehicle-heading h1 {
+        font-size: 1.45rem;
+    }
+
+    body[data-page="vehicle"] .vehicle-specifications-grid {
+        gap: 8px;
+    }
+
+    body[data-page="vehicle"] .specification-item {
+        padding: 10px;
+    }
+
+    body[data-page="vehicle"] .specification-item dt {
+        font-size: 0.68rem;
+    }
+
+    body[data-page="vehicle"] .specification-item dd {
+        font-size: 0.77rem;
+    }
+
+    body[data-page="vehicle"] .vehicle-mobile-booking-bar {
+        width: calc(100% - 18px);
+        min-height: 68px;
+        padding: 9px 11px;
+        gap: 8px;
+    }
+
+    body[data-page="vehicle"] .vehicle-mobile-booking-bar .vehicle-price {
+        font-size: 1rem;
+    }
+
+    body[data-page="vehicle"] .mobile-book-now-button {
+        min-width: 112px;
+        min-height: 42px;
+        padding: 0 12px;
+        font-size: 0.73rem;
+    }
+}
+
+/* =========================================================
+   27. ACCESSIBILITY
+   ========================================================= */
+
+body[data-page="vehicle"] .vehicle-details-page button:focus-visible,
+body[data-page="vehicle"] .vehicle-details-page a:focus-visible,
+body[data-page="vehicle"] .vehicle-details-page input:focus-visible,
+body[data-page="vehicle"] .vehicle-details-page select:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.3);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="vehicle"] *,
+    body[data-page="vehicle"] *::before,
+    body[data-page="vehicle"] *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================================
+   28. PUBLIC FOOTER — VEHICLE DETAILS PAGE
+   ========================================================= */
+
+body[data-page="vehicle"] .site-footer {
+    position: relative;
+    width: 100%;
+    margin-top: 0;
+    padding: 60px 0 0;
+    overflow: hidden;
+    color: #cbd5e1;
+    background: #0b1830;
+}
+
+body[data-page="vehicle"] .site-footer .container {
+    width: min(100% - 40px, 1200px);
+    margin-inline: auto;
+}
+
+body[data-page="vehicle"] .footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+body[data-page="vehicle"] .footer-brand {
+    min-width: 0;
+}
+
+body[data-page="vehicle"] .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+    text-decoration: none;
+}
+
+body[data-page="vehicle"] .footer-logo img {
+    display: block;
+    width: auto;
+    max-width: 55px;
+    height: 48px;
+    object-fit: contain;
+}
+
+body[data-page="vehicle"] .footer-brand .brand-name {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+body[data-page="vehicle"] .footer-brand p {
+    max-width: 360px;
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.88rem;
+    line-height: 1.85;
+}
+
+body[data-page="vehicle"] .footer-column {
+    min-width: 0;
+}
+
+body[data-page="vehicle"] .footer-column h3 {
+    margin: 0 0 20px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+body[data-page="vehicle"] .footer-column ul {
+    display: grid;
+    gap: 13px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+body[data-page="vehicle"] .footer-column li {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+body[data-page="vehicle"] .footer-column a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+body[data-page="vehicle"] .footer-column a:hover {
+    color: #60a5fa;
+}
+
+body[data-page="vehicle"] .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 70px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+body[data-page="vehicle"] .footer-bottom p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+body[data-page="vehicle"] .site-footer a:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* Footer tablet layout */
+@media (max-width: 899px) {
+    body[data-page="vehicle"] .site-footer {
+        padding-top: 48px;
+    }
+
+    body[data-page="vehicle"] .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+    }
+
+    body[data-page="vehicle"] .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Footer mobile layout */
+@media (max-width: 600px) {
+    body[data-page="vehicle"] .site-footer {
+        padding-top: 40px;
+    }
+
+    body[data-page="vehicle"] .site-footer .container {
+        width: min(100% - 32px, 1200px);
+    }
+
+    body[data-page="vehicle"] .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+        padding-bottom: 32px;
+    }
+
+    body[data-page="vehicle"] .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    body[data-page="vehicle"] .footer-brand p {
+        max-width: 100%;
+    }
+
+    body[data-page="vehicle"] .footer-column h3 {
+        margin-bottom: 14px;
+        font-size: 0.88rem;
+    }
+
+    body[data-page="vehicle"] .footer-column ul {
+        gap: 11px;
+    }
+
+    body[data-page="vehicle"] .footer-column li {
+        font-size: 0.8rem;
+    }
+
+    body[data-page="vehicle"] .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 7px;
+        padding: 17px 0;
+    }
+}
+
+@media (max-width: 360px) {
+    body[data-page="vehicle"] .footer-main {
+        gap: 25px 14px;
+    }
+
+    body[data-page="vehicle"] .footer-column li {
+        font-size: 0.76rem;
+    }
+}

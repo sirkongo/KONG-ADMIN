@@ -1,0 +1,351 @@
+
+/* =========================================================
+   SIR KONG RIDES — ADMIN UNAUTHORIZED PAGE
+   File: admin/assets/css/pages/unauthorized.css
+   Page: unauthorized.html
+========================================================= */
+
+/* RESET AND PAGE BACKGROUND
+========================================================= */
+
+body[data-page="unauthorized"] {
+    display: block;
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: #f1f5f9;
+}
+
+/* MAIN CONTAINER
+========================================================= */
+
+body[data-page="unauthorized"] #unauthorizedPage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding: 35px 20px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(37, 99, 235, 0.07),
+            transparent 35%
+        ),
+        #f1f5f9;
+}
+
+/* CARD
+========================================================= */
+
+body[data-page="unauthorized"] .unauthorized-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 490px;
+    margin: auto;
+    padding: 38px 35px 25px;
+    box-sizing: border-box;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+    text-align: center;
+}
+
+/* BRAND
+========================================================= */
+
+body[data-page="unauthorized"] .status-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    margin: 0 0 32px;
+}
+
+body[data-page="unauthorized"] .status-brand a {
+    color: #0f172a;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+}
+
+body[data-page="unauthorized"] .status-brand span {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* 403 ICON
+========================================================= */
+
+body[data-page="unauthorized"] .unauthorized-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    margin: 0 0 24px;
+    box-sizing: border-box;
+    border: 1px solid #fecaca;
+    border-radius: 50%;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+body[data-page="unauthorized"] .unauthorized-icon span {
+    color: #dc2626;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* CONTENT
+========================================================= */
+
+body[data-page="unauthorized"] .status-content {
+    width: 100%;
+    margin: 0;
+}
+
+body[data-page="unauthorized"] .status-label {
+    display: inline-block;
+    margin: 0 0 11px;
+    color: #dc2626;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+body[data-page="unauthorized"] .status-content h1 {
+    margin: 0 0 12px;
+    color: #0f172a;
+    font-size: 27px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+body[data-page="unauthorized"] .status-content > p {
+    max-width: 350px;
+    margin: 0 auto;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* REASON MESSAGE
+========================================================= */
+
+body[data-page="unauthorized"] .unauthorized-reason {
+    width: 100%;
+    max-width: 350px;
+    margin: 18px auto 0 !important;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+body[data-page="unauthorized"] .unauthorized-reason[hidden] {
+    display: none !important;
+}
+
+/* ACTION BUTTONS
+========================================================= */
+
+body[data-page="unauthorized"] .status-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+    width: 100%;
+    margin: 29px 0 0;
+}
+
+body[data-page="unauthorized"] .status-actions .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 11px 16px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* PRIMARY */
+
+body[data-page="unauthorized"] .status-actions .btn-primary {
+    border: 1px solid #0f172a;
+    background: #0f172a;
+    color: #ffffff;
+}
+
+body[data-page="unauthorized"] .status-actions .btn-primary:hover {
+    border-color: #1e293b;
+    background: #1e293b;
+}
+
+/* SECONDARY */
+
+body[data-page="unauthorized"] .status-actions .btn-secondary {
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+}
+
+body[data-page="unauthorized"] .status-actions .btn-secondary:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+/* OUTLINE */
+
+body[data-page="unauthorized"] .status-actions .btn-outline {
+    border: 1px solid #cbd5e1;
+    background: transparent;
+    color: #334155;
+}
+
+body[data-page="unauthorized"] .status-actions .btn-outline:hover {
+    background: #f1f5f9;
+}
+
+/* HIDDEN ACTIONS */
+
+body[data-page="unauthorized"] .status-actions [hidden] {
+    display: none !important;
+}
+
+/* FOOTER
+========================================================= */
+
+body[data-page="unauthorized"] .status-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    margin: 30px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+body[data-page="unauthorized"] .status-footer p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+body[data-page="unauthorized"] .status-footer span {
+    color: #cbd5e1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+    body[data-page="unauthorized"] #unauthorizedPage {
+        padding: 25px 18px;
+    }
+
+    body[data-page="unauthorized"] .unauthorized-card {
+        max-width: 460px;
+    }
+}
+
+/* MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+    body[data-page="unauthorized"] #unauthorizedPage {
+        padding: 18px 14px;
+    }
+
+    body[data-page="unauthorized"] .unauthorized-card {
+        max-width: 100%;
+        padding: 30px 20px 22px;
+        border-radius: 13px;
+    }
+
+    body[data-page="unauthorized"] .status-brand {
+        margin-bottom: 27px;
+    }
+
+    body[data-page="unauthorized"] .status-brand a {
+        font-size: 17px;
+    }
+
+    body[data-page="unauthorized"] .unauthorized-icon {
+        width: 85px;
+        height: 85px;
+        margin-bottom: 21px;
+    }
+
+    body[data-page="unauthorized"] .unauthorized-icon span {
+        font-size: 25px;
+    }
+
+    body[data-page="unauthorized"] .status-content h1 {
+        font-size: 23px;
+    }
+
+    body[data-page="unauthorized"] .status-content > p {
+        font-size: 13px;
+    }
+
+    body[data-page="unauthorized"] .status-actions {
+        margin-top: 24px;
+    }
+}
+
+/* SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+    body[data-page="unauthorized"] .unauthorized-card {
+        padding: 26px 16px 20px;
+    }
+
+    body[data-page="unauthorized"] .status-content h1 {
+        font-size: 21px;
+    }
+
+    body[data-page="unauthorized"] .status-actions .btn {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,148 @@
+
+/* =========================================================
+   SIR KONG RIDES — CHAT / MESSAGES
+   ========================================================= */
+
+.chat-page {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 65vh;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.chat-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 65vh;
+}
+
+.chat-conversations {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: white;
+}
+
+.chat-conversation-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .9rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.chat-conversation-item.active {
+    background: var(--color-primary-soft);
+}
+
+.chat-avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    overflow: hidden;
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+    border-radius: 50%;
+}
+
+.chat-conversation-item__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-conversation-item__name {
+    color: var(--color-navy);
+    font-size: .82rem;
+    font-weight: var(--font-semibold);
+}
+
+.chat-conversation-item__preview {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: .7rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 60vh;
+    background: var(--color-surface-soft);
+}
+
+.chat-window__header {
+    padding: .9rem 1rem;
+    background: white;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.chat-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.chat-message {
+    max-width: 82%;
+    padding: .75rem .9rem;
+    color: var(--color-text);
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 14px 14px 14px 3px;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+}
+
+.chat-message--outgoing {
+    align-self: flex-end;
+    color: white;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    border-radius: 14px 14px 3px 14px;
+}
+
+.chat-message__time {
+    display: block;
+    margin-top: .3rem;
+    opacity: .7;
+    font-size: .62rem;
+}
+
+.chat-composer {
+    display: flex;
+    align-items: flex-end;
+    gap: .6rem;
+    padding: .8rem;
+    background: white;
+    border-top: 1px solid var(--color-border);
+}
+
+.chat-composer textarea {
+    flex: 1;
+    min-width: 0;
+    max-height: 120px;
+    padding: .7rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+@media (min-width: 800px) {
+    .chat-layout {
+        grid-template-columns: 300px minmax(0, 1fr);
+    }
+
+    .chat-conversations {
+        border-right: 1px solid var(--color-border);
+    }
+}

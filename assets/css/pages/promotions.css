@@ -1,0 +1,450 @@
+
+/* =========================================================
+   SIR KONG RIDES — PROMOTIONS PAGE
+   File: assets/css/pages/promotions.css
+   ========================================================= */
+
+#promotionsPage {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Page header */
+
+#promotionsPage .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+#promotionsPage .page-header h1 {
+    margin: 0 0 6px;
+    color: #0f172a;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+#promotionsPage .page-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+#promotionsPage #createPromotionButton {
+    min-height: 42px;
+}
+
+/* Alert */
+
+#promotionsAlert:not([hidden]) {
+    display: block;
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+/* Filters */
+
+#promotionsPage .filter-section {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+#promotionsPage .filter-section .form-group {
+    flex: 1 1 220px;
+    min-width: 0;
+    margin: 0;
+}
+
+#promotionsPage .filter-section label,
+#promotionFormDialog label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#promotionsPage .filter-section input,
+#promotionsPage .filter-section select,
+#promotionFormDialog input,
+#promotionFormDialog select,
+#promotionFormDialog textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+    font: inherit;
+    font-size: 14px;
+}
+
+#promotionsPage .filter-section input:focus,
+#promotionsPage .filter-section select:focus,
+#promotionFormDialog input:focus,
+#promotionFormDialog select:focus,
+#promotionFormDialog textarea:focus {
+    border-color: #0f172a;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+#promotionsPage .filter-section > button {
+    min-height: 42px;
+}
+
+/* Campaign table */
+
+#promotionsPage .data-section {
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+#promotionsPage .data-section h2 {
+    margin: 0 0 18px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#promotionsPage .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#promotionsTable {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#promotionsTable th,
+#promotionsTable td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+#promotionsTable th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+}
+
+#promotionsTable td {
+    color: #334155;
+}
+
+#promotionsTable tbody tr:hover {
+    background: #f8fafc;
+}
+
+#promotionsTable tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Loading and empty states */
+
+#promotionsLoading,
+#promotionsEmpty {
+    padding: 22px 10px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+#promotionsPagination {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+/* Promotion dialog */
+
+#promotionFormDialog {
+    width: min(620px, calc(100% - 28px));
+    max-width: 620px;
+    max-height: 90vh;
+    padding: 24px;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+#promotionFormDialog::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(2px);
+}
+
+#promotionFormDialog h2 {
+    margin: 0 0 22px;
+    color: #0f172a;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+#promotionForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#promotionForm .form-group {
+    min-width: 0;
+    margin: 0;
+}
+
+#promotionForm .form-group:nth-child(2),
+#promotionForm .form-group:nth-child(3),
+#promotionForm .form-group:nth-last-child(2) {
+    grid-column: 1 / -1;
+}
+
+#promotionForm textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#promotionFormDialog input[type="number"] {
+    appearance: textfield;
+}
+
+#promotionFormDialog input[type="number"]::-webkit-inner-spin-button,
+#promotionFormDialog input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+}
+
+#promotionForm .promotion-form-actions {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+#promotionForm .promotion-form-actions button {
+    min-height: 42px;
+}
+
+/* Shared sidebar and header */
+
+#adminSidebarContainer {
+    min-height: 100%;
+}
+
+.admin-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-sidebar-brand a {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.admin-sidebar-brand span {
+    color: #94a3b8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px 12px;
+}
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 15px;
+}
+
+.sidebar-section-title {
+    padding: 8px 12px;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 11px 12px;
+    border-radius: 6px;
+    color: #cbd5e1;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.admin-topbar {
+    min-height: 65px;
+}
+
+#adminTopbarContainer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 65px;
+    padding: 0 22px;
+}
+
+.admin-topbar-title {
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.admin-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.admin-menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: #0f172a;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    #promotionsPage {
+        padding: 16px;
+    }
+
+    #promotionsPage .page-header {
+        align-items: flex-start;
+    }
+
+    #promotionsPage #createPromotionButton {
+        width: 100%;
+    }
+
+    #promotionsPage .filter-section {
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    #promotionsPage .filter-section .form-group {
+        flex-basis: 100%;
+    }
+
+    #promotionsPage .filter-section > button {
+        flex: 1 1 100px;
+    }
+
+    #promotionsPage .data-section {
+        padding: 14px;
+    }
+
+    #promotionFormDialog {
+        padding: 19px;
+    }
+
+    #adminLayout.admin-sidebar-open #adminSidebar {
+        transform: translateX(0);
+    }
+
+    #adminSidebar {
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(280px, 85vw);
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    #adminLayout.admin-sidebar-open::after {
+        position: fixed;
+        z-index: 999;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        content: "";
+    }
+
+    .admin-main {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    #promotionForm {
+        grid-template-columns: 1fr;
+    }
+
+    #promotionForm .form-group {
+        grid-column: 1 / -1;
+    }
+
+    #promotionForm .promotion-form-actions {
+        flex-direction: column;
+    }
+
+    #promotionForm .promotion-form-actions button {
+        width: 100%;
+    }
+
+    #promotionsPage .page-header h1 {
+        font-size: 22px;
+    }
+}
