@@ -1,10 +1,11 @@
+
 /* =========================================================
    SIR KONG RIDES — VEHICLE FORM
    File: assets/js/pages/vehicle-form.js
 
    Uses:
    - Existing AdminAPI
-   - Backend vehicle category endpoint
+   - Existing HTML vehicle categories
    - Backend public image upload endpoint
    - Protected administrative vehicle endpoints
 
@@ -42,14 +43,19 @@ function showAlert(message, type = "info") {
 
 function hideAlert() {
     const el = $("vehicleFormAlert");
-    if (el) el.hidden = true;
+
+    if (el) {
+        el.hidden = true;
+    }
 }
 
 function setLoading(value) {
     const loading = $("vehicleFormLoading");
     const button = $("saveVehicleButton");
 
-    if (loading) loading.hidden = !value;
+    if (loading) {
+        loading.hidden = !value;
+    }
 
     if (button) {
         button.disabled = value;
@@ -66,26 +72,32 @@ function setLoading(value) {
 ========================================================= */
 
 function getVehicleId() {
-    return new URLSearchParams(window.location.search).get("id");
+    return new URLSearchParams(
+        window.location.search
+    ).get("id");
 }
 
 function numberValue(id, fallback = null) {
     const value = $(id)?.value.trim();
 
-    if (value === undefined || value === "") return fallback;
+    if (value === undefined || value === "") {
+        return fallback;
+    }
 
     const number = Number(value);
 
-    return Number.isFinite(number) ? number : fallback;
+    return Number.isFinite(number)
+        ? number
+        : fallback;
 }
 
-/*
- * Unwraps common AdminAPI response formats.
- * Supports:
- * { data: {...} }
- * { success: true, data: {...} }
- * { data: { data: {...} } }
- */
+function normalizeArray(value) {
+    return Array.isArray(value) ? value : [];
+}
+
+/* =========================================================
+   API RESPONSE HANDLING
+========================================================= */
 
 function normalizeResponse(result) {
     let data = result;
@@ -136,9 +148,14 @@ function checkApiResponse(result) {
     return data;
 }
 
-function normalizeArray(value) {
-    return Array.isArray(value) ? value : [];
-}
+/* =========================================================
+   CATEGORY HANDLING
+
+   Categories are already defined in vehicle-form.html.
+
+   Do not replace them with backend categories because
+   the backend category records have not been created.
+========================================================= */
 
 function getCategoryId(category) {
     return (
@@ -159,148 +176,55 @@ function getCategoryName(category) {
     );
 }
 
-/* =========================================================
-   CATEGORY RESPONSE HANDLING
-========================================================= */
-
-function extractCategories(result) {
-    const data = checkApiResponse(result);
-
-    if (Array.isArray(data)) {
-        return data;
-    }
-
-    if (!data || typeof data !== "object") {
-        return [];
-    }
-
-    const possibleArrays = [
-        data.categories,
-        data.items,
-        data.results,
-        data.records,
-        data.vehicleCategories
-    ];
-
-    for (const value of possibleArrays) {
-        if (Array.isArray(value)) {
-            return value;
-        }
-    }
-
-    /*
-     * Support Firebase-style category objects:
-     *
-     * {
-     *   categoryId1: { name: "SUV" },
-     *   categoryId2: { name: "Sedan" }
-     * }
-     */
-
-    const source =
-        data.categories ||
-        data.items ||
-        data.records ||
-        data;
-
-    if (
-        source &&
-        typeof source === "object" &&
-        !Array.isArray(source)
-    ) {
-        return Object.entries(source)
-            .filter(([key, value]) => {
-                return (
-                    value &&
-                    typeof value === "object" &&
-                    !Array.isArray(value) &&
-                    ![
-                        "success",
-                        "message",
-                        "pagination",
-                        "meta"
-                    ].includes(key)
-                );
-            })
-            .map(([key, value]) => ({
-                ...value,
-                categoryId:
-                    value.categoryId ||
-                    value.id ||
-                    key
-            }));
-    }
-
-    return [];
-}
-
-/* =========================================================
-   CATEGORY LOADING
-========================================================= */
-
 async function loadVehicleCategories(selectedCategory = "") {
     const select = $("vehicleCategory");
 
     if (!select) return;
 
-    try {
-        const result = await API().request(
-            "/vehicles/categories"
+    /*
+     * Preserve the existing HTML options.
+     * These include SUV, Sedan, Luxury, Economy,
+     * 4x4, Van, Minibus, Pickup and Bus.
+     */
+
+    categories = Array.from(select.options)
+        .filter(option => option.value !== "")
+        .map(option => ({
+            categoryId: option.value,
+            name: option.textContent.trim()
+        }));
+
+    /*
+     * Preserve the existing selection when editing.
+     */
+
+    if (selectedCategory) {
+        const existingOption = Array.from(
+            select.options
+        ).find(
+            option =>
+                option.value === String(selectedCategory)
         );
 
-        categories = extractCategories(result);
+        /*
+         * If the stored category is not one of the
+         * existing HTML options, add it so the current
+         * vehicle's category is not silently lost.
+         */
 
-        select.replaceChildren();
-
-        const placeholder = document.createElement("option");
-
-        placeholder.value = "";
-        placeholder.textContent = "Select category";
-
-        select.appendChild(placeholder);
-
-        categories.forEach(category => {
-            const id = getCategoryId(category);
-            const name = getCategoryName(category);
-
-            if (!id || !name) return;
-
+        if (!existingOption) {
             const option = document.createElement("option");
 
-            option.value = String(id);
-            option.textContent = name;
+            option.value = String(selectedCategory);
+            option.textContent = String(selectedCategory);
 
             select.appendChild(option);
-        });
-
-        if (
-            selectedCategory &&
-            !Array.from(select.options).some(
-                option =>
-                    option.value === String(selectedCategory)
-            )
-        ) {
-            showAlert(
-                "The vehicle's existing category is not available in the published category list. Check the backend category records.",
-                "warning"
-            );
         }
 
-        select.value = selectedCategory
-            ? String(selectedCategory)
-            : "";
-
-    } catch (error) {
-        console.error(
-            "Vehicle categories loading error:",
-            error
-        );
-
-        showAlert(
-            error.message || "Unable to load vehicle categories.",
-            "error"
-        );
+        select.value = String(selectedCategory);
     }
+
+    return categories;
 }
 
 /* =========================================================
@@ -319,7 +243,11 @@ function previewImage(inputId, previewId) {
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
-            showAlert("Please select a valid image.", "error");
+            showAlert(
+                "Please select a valid image.",
+                "error"
+            );
+
             input.value = "";
             return;
         }
@@ -372,12 +300,6 @@ async function uploadVehicleImage(file, purpose) {
 
     const data = checkApiResponse(result);
 
-    /*
-     * Support the different common image response shapes.
-     * A valid public URL is required.
-     * uploadId is not required to save a vehicle image.
-     */
-
     const imageData =
         data?.image ||
         data?.file ||
@@ -423,6 +345,10 @@ async function prepareVehicleImages(isEditing) {
 
     let images = [...existingImages];
 
+    /*
+     * Upload and replace the main image if selected.
+     */
+
     if (mainFile) {
         const uploaded = await uploadVehicleImage(
             mainFile,
@@ -431,11 +357,6 @@ async function prepareVehicleImages(isEditing) {
 
         uploaded.isPrimary = true;
 
-        /*
-         * Replace the previous primary image,
-         * without accidentally removing gallery images.
-         */
-
         images = images.filter(
             image => !image.isPrimary
         );
@@ -443,10 +364,16 @@ async function prepareVehicleImages(isEditing) {
         images.unshift(uploaded);
     }
 
+    /*
+     * Upload additional gallery images.
+     */
+
     const subImages = [];
 
     for (let i = 1; i <= 4; i++) {
-        const file = $(`vehicleSubImage${i}`)?.files?.[0];
+        const file = $(
+            `vehicleSubImage${i}`
+        )?.files?.[0];
 
         if (!file) continue;
 
@@ -477,7 +404,7 @@ async function prepareVehicleImages(isEditing) {
     }
 
     /*
-     * Keep the primary image first.
+     * Ensure the primary image is first.
      */
 
     const mainIndex = images.findIndex(
@@ -486,6 +413,7 @@ async function prepareVehicleImages(isEditing) {
 
     if (mainIndex > 0) {
         const [main] = images.splice(mainIndex, 1);
+
         images.unshift(main);
     }
 
@@ -594,9 +522,17 @@ function validateVehicleForm(isEditing) {
 ========================================================= */
 
 function buildVehiclePayload(images) {
-    const hourlyPrice = numberValue("vehicleHourlyPrice");
-    const securityDeposit = numberValue("vehicleSecurityDeposit");
-    const mileage = numberValue("vehicleMileage");
+    const hourlyPrice = numberValue(
+        "vehicleHourlyPrice"
+    );
+
+    const securityDeposit = numberValue(
+        "vehicleSecurityDeposit"
+    );
+
+    const mileage = numberValue(
+        "vehicleMileage"
+    );
 
     const engineCapacity =
         $("vehicleEngineCapacity")?.value.trim();
@@ -610,20 +546,30 @@ function buildVehiclePayload(images) {
 
         year: numberValue("vehicleYear"),
 
+        /*
+         * Sends the selected HTML category value.
+         * Example: SUV, Sedan, Luxury.
+         */
+
         categoryId: $("vehicleCategory").value,
 
-        description: $("vehicleDescription").value.trim(),
+        description:
+            $("vehicleDescription").value.trim(),
 
         registrationNumber:
             $("vehicleRegistration").value.trim(),
 
-        transmission: $("vehicleTransmission").value,
+        transmission:
+            $("vehicleTransmission").value,
 
-        fuelType: $("vehicleFuelType").value,
+        fuelType:
+            $("vehicleFuelType").value,
 
-        seats: numberValue("vehicleSeats"),
+        seats:
+            numberValue("vehicleSeats"),
 
-        doors: numberValue("vehicleDoors"),
+        doors:
+            numberValue("vehicleDoors"),
 
         luggageCapacity:
             numberValue("vehicleLuggageCapacity"),
@@ -704,7 +650,7 @@ async function loadExistingVehicle(vehicleId) {
     populateForm(vehicle);
 
     await loadVehicleCategories(
-        vehicle.categoryId || ""
+        vehicle.categoryId || vehicle.category || ""
     );
 
     const mainInput = $("vehicleMainImage");
@@ -723,7 +669,8 @@ function populateForm(vehicle) {
     const capacity = vehicle.capacity || {};
 
     const fields = {
-        vehicleId: vehicle.vehicleId || vehicle.id,
+        vehicleId:
+            vehicle.vehicleId || vehicle.id,
 
         vehicleName:
             vehicle.displayName || vehicle.name,
@@ -731,9 +678,11 @@ function populateForm(vehicle) {
         vehicleMake:
             vehicle.brand || vehicle.make,
 
-        vehicleModel: vehicle.model,
+        vehicleModel:
+            vehicle.model,
 
-        vehicleYear: vehicle.year,
+        vehicleYear:
+            vehicle.year,
 
         vehicleRegistration:
             vehicle.registrationNumber || vehicle.registration,
@@ -741,9 +690,11 @@ function populateForm(vehicle) {
         vehicleCategory:
             vehicle.categoryId || vehicle.category,
 
-        vehicleTransmission: vehicle.transmission,
+        vehicleTransmission:
+            vehicle.transmission,
 
-        vehicleFuelType: vehicle.fuelType,
+        vehicleFuelType:
+            vehicle.fuelType,
 
         vehicleSeats:
             vehicle.seats || capacity.passengers,
@@ -751,9 +702,11 @@ function populateForm(vehicle) {
         vehicleDoors:
             vehicle.doors || capacity.doors,
 
-        vehicleMileage: vehicle.mileage,
+        vehicleMileage:
+            vehicle.mileage,
 
-        vehicleEngineCapacity: vehicle.engineCapacity,
+        vehicleEngineCapacity:
+            vehicle.engineCapacity,
 
         vehicleLuggageCapacity:
             vehicle.luggageCapacity ?? capacity.luggage,
@@ -776,9 +729,11 @@ function populateForm(vehicle) {
         vehicleStatus:
             vehicle.availabilityStatus || vehicle.status,
 
-        vehicleDescription: vehicle.description,
+        vehicleDescription:
+            vehicle.description,
 
-        vehicleOtherFeatures: vehicle.otherFeatures
+        vehicleOtherFeatures:
+            vehicle.otherFeatures
     };
 
     Object.entries(fields).forEach(([id, value]) => {
@@ -821,6 +776,7 @@ function populateForm(vehicle) {
         $("vehicleMainImagePreview")
     ) {
         $("vehicleMainImagePreview").src = mainImage.url;
+
         $("vehicleMainImagePreview").hidden = false;
     }
 
@@ -879,7 +835,9 @@ async function saveVehicle(event) {
                 "Preparing vehicle images...";
         }
 
-        const images = await prepareVehicleImages(isEditing);
+        const images = await prepareVehicleImages(
+            isEditing
+        );
 
         if (status) {
             status.textContent =
@@ -889,10 +847,10 @@ async function saveVehicle(event) {
         const payload = buildVehiclePayload(images);
 
         /*
-         * Vehicle creation:
+         * CREATE:
          * POST /api/v1/admin/vehicles
          *
-         * Vehicle update:
+         * UPDATE:
          * PUT /api/v1/admin/vehicles/:vehicleId
          */
 
@@ -908,9 +866,13 @@ async function saveVehicle(event) {
 
         const saved = checkApiResponse(result);
 
-        if (!saved) {
+        if (
+            saved === null ||
+            saved === undefined ||
+            saved === false
+        ) {
             throw new Error(
-                "The backend did not return the saved vehicle."
+                "The backend did not confirm that the vehicle was saved."
             );
         }
 
@@ -962,16 +924,19 @@ async function initializeVehicleForm() {
 
     if (!form) return;
 
+    const adminAPI = API();
+
     if (
-        !API()?.request ||
-        !API()?.upload ||
-        !API()?.post ||
-        !API()?.put
+        !adminAPI?.request ||
+        !adminAPI?.upload ||
+        !adminAPI?.post ||
+        !adminAPI?.put
     ) {
         showAlert(
             "Admin API is not initialized correctly or is missing a required method.",
             "error"
         );
+
         return;
     }
 
@@ -997,16 +962,28 @@ async function initializeVehicleForm() {
         );
     }
 
-    $("backToVehiclesButton")?.addEventListener("click", () => {
-        window.location.href = "vehicles.html";
-    });
+    $("backToVehiclesButton")?.addEventListener(
+        "click",
+        () => {
+            window.location.href = "vehicles.html";
+        }
+    );
 
-    $("cancelVehicleForm")?.addEventListener("click", () => {
-        window.location.href = "vehicles.html";
-    });
+    $("cancelVehicleForm")?.addEventListener(
+        "click",
+        () => {
+            window.location.href = "vehicles.html";
+        }
+    );
 
     try {
         setLoading(true);
+
+        /*
+         * Load the existing HTML categories.
+         * No backend category records are required
+         * just to display these options.
+         */
 
         await loadVehicleCategories();
 
@@ -1014,7 +991,10 @@ async function initializeVehicleForm() {
             await loadExistingVehicle(vehicleId);
         }
 
-        form.addEventListener("submit", saveVehicle);
+        form.addEventListener(
+            "submit",
+            saveVehicle
+        );
 
     } catch (error) {
         console.error(
