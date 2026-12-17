@@ -1,18 +1,14 @@
-
 /* =========================================================
    SIR KONG RIDES — VEHICLE FORM
    File: assets/js/pages/vehicle-form.js
 
-   Features:
-   - Load vehicle categories
-   - Upload main and gallery images
-   - Create vehicles
-   - Update existing vehicles
-   - Preserve existing HTML IDs and form hooks
-   - Display backend errors
+   Uses:
+   - Existing AdminAPI
+   - Backend vehicle category endpoint
+   - Backend public image upload endpoint
+   - Protected administrative vehicle endpoints
 
-   IMPORTANT:
-   Existing HTML IDs are preserved.
+   Existing HTML IDs and names are preserved.
 ========================================================= */
 
 const $ = (id) => document.getElementById(id);
@@ -32,11 +28,7 @@ let submitting = false;
 
 function showAlert(message, type = "info") {
     const el = $("vehicleFormAlert");
-
-    if (!el) {
-        console[type === "error" ? "error" : "log"](message);
-        return;
-    }
+    if (!el) return;
 
     el.textContent = message;
     el.dataset.type = type;
@@ -50,19 +42,14 @@ function showAlert(message, type = "info") {
 
 function hideAlert() {
     const el = $("vehicleFormAlert");
-
-    if (el) {
-        el.hidden = true;
-    }
+    if (el) el.hidden = true;
 }
 
 function setLoading(value) {
     const loading = $("vehicleFormLoading");
     const button = $("saveVehicleButton");
 
-    if (loading) {
-        loading.hidden = !value;
-    }
+    if (loading) loading.hidden = !value;
 
     if (button) {
         button.disabled = value;
@@ -79,33 +66,31 @@ function setLoading(value) {
 ========================================================= */
 
 function getVehicleId() {
-    return new URLSearchParams(
-        window.location.search
-    ).get("id");
+    return new URLSearchParams(window.location.search).get("id");
 }
 
 function numberValue(id, fallback = null) {
-    const value = $(id)?.value?.trim();
+    const value = $(id)?.value.trim();
 
-    if (value === undefined || value === "") {
-        return fallback;
-    }
+    if (value === undefined || value === "") return fallback;
 
     const number = Number(value);
 
-    return Number.isFinite(number)
-        ? number
-        : fallback;
+    return Number.isFinite(number) ? number : fallback;
 }
 
-function normalizeArray(value) {
-    return Array.isArray(value) ? value : [];
-}
+/*
+ * Unwraps common AdminAPI response formats.
+ * Supports:
+ * { data: {...} }
+ * { success: true, data: {...} }
+ * { data: { data: {...} } }
+ */
 
 function normalizeResponse(result) {
     let data = result;
 
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
         if (
             data &&
             typeof data === "object" &&
@@ -121,35 +106,42 @@ function normalizeResponse(result) {
     return data;
 }
 
-function getErrorMessage(error) {
-    const response = normalizeResponse(
-        error?.response?.data || error?.data
-    );
-
-    if (typeof response === "string") {
-        return response;
+function checkApiResponse(result) {
+    if (
+        result &&
+        typeof result === "object" &&
+        result.success === false
+    ) {
+        throw new Error(
+            result.message ||
+            result.error ||
+            "The server rejected the request."
+        );
     }
 
-    if (Array.isArray(response?.errors)) {
-        return response.errors
-            .map(item =>
-                item.message ||
-                item.msg ||
-                String(item)
-            )
-            .join(". ");
+    const data = normalizeResponse(result);
+
+    if (
+        data &&
+        typeof data === "object" &&
+        data.success === false
+    ) {
+        throw new Error(
+            data.message ||
+            data.error ||
+            "The server rejected the request."
+        );
     }
 
-    return (
-        response?.message ||
-        response?.error ||
-        error?.message ||
-        "An unexpected error occurred."
-    );
+    return data;
+}
+
+function normalizeArray(value) {
+    return Array.isArray(value) ? value : [];
 }
 
 function getCategoryId(category) {
-    return String(
+    return (
         category?.categoryId ||
         category?.id ||
         category?.key ||
@@ -167,28 +159,12 @@ function getCategoryName(category) {
     );
 }
 
-function getImageUrl(image) {
-    return (
-        image?.url ||
-        image?.secureUrl ||
-        image?.imageUrl ||
-        ""
-    );
-}
-
 /* =========================================================
-   CATEGORY RESPONSE NORMALIZATION
-
-   Supports:
-   - Array of categories
-   - { categories: [] }
-   - { items: [] }
-   - { data: [] }
-   - Firebase object records
+   CATEGORY RESPONSE HANDLING
 ========================================================= */
 
-function extractCategories(response) {
-    const data = normalizeResponse(response);
+function extractCategories(result) {
+    const data = checkApiResponse(result);
 
     if (Array.isArray(data)) {
         return data;
@@ -203,7 +179,7 @@ function extractCategories(response) {
         data.items,
         data.results,
         data.records,
-        data.vehicles
+        data.vehicleCategories
     ];
 
     for (const value of possibleArrays) {
@@ -213,108 +189,63 @@ function extractCategories(response) {
     }
 
     /*
-     * Firebase Realtime Database may return:
+     * Support Firebase-style category objects:
      *
      * {
-     *   "category-id-1": {...},
-     *   "category-id-2": {...}
+     *   categoryId1: { name: "SUV" },
+     *   categoryId2: { name: "Sedan" }
      * }
-     *
-     * Convert that structure into an array while
-     * preserving each Firebase key.
      */
 
-    const reservedKeys = [
-        "success",
-        "message",
-        "status",
-        "count",
-        "pagination"
-    ];
+    const source =
+        data.categories ||
+        data.items ||
+        data.records ||
+        data;
 
-    const entries = Object.entries(data)
-        .filter(([key, value]) =>
-            !reservedKeys.includes(key) &&
-            value &&
-            typeof value === "object" &&
-            !Array.isArray(value)
-        );
-
-    if (entries.length) {
-        return entries.map(([key, value]) => ({
-            ...value,
-            categoryId:
-                value.categoryId ||
-                value.id ||
-                key
-        }));
+    if (
+        source &&
+        typeof source === "object" &&
+        !Array.isArray(source)
+    ) {
+        return Object.entries(source)
+            .filter(([key, value]) => {
+                return (
+                    value &&
+                    typeof value === "object" &&
+                    !Array.isArray(value) &&
+                    ![
+                        "success",
+                        "message",
+                        "pagination",
+                        "meta"
+                    ].includes(key)
+                );
+            })
+            .map(([key, value]) => ({
+                ...value,
+                categoryId:
+                    value.categoryId ||
+                    value.id ||
+                    key
+            }));
     }
 
     return [];
 }
 
 /* =========================================================
-   ADMIN API VALIDATION
-========================================================= */
-
-function validateAdminAPI() {
-    const api = API();
-
-    if (!api) {
-        throw new Error(
-            "AdminAPI is not initialized. Check your admin API script."
-        );
-    }
-
-    const requiredMethods = [
-        "request",
-        "upload",
-        "post",
-        "put"
-    ];
-
-    const missing = requiredMethods.filter(
-        method => typeof api[method] !== "function"
-    );
-
-    if (missing.length) {
-        throw new Error(
-            `AdminAPI is missing: ${missing.join(", ")}.`
-        );
-    }
-
-    return api;
-}
-
-/* =========================================================
    CATEGORY LOADING
-
-   Existing HTML ID:
-   vehicleCategory
-
-   Endpoint:
-   GET /vehicles/categories
 ========================================================= */
 
 async function loadVehicleCategories(selectedCategory = "") {
     const select = $("vehicleCategory");
 
-    if (!select) {
-        console.error(
-            "Vehicle category select was not found. Expected ID: vehicleCategory"
-        );
-
-        return;
-    }
+    if (!select) return;
 
     try {
         const result = await API().request(
             "/vehicles/categories"
-        );
-
-        console.log(
-            "Vehicle categories API response:",
-            result
         );
 
         categories = extractCategories(result);
@@ -332,56 +263,41 @@ async function loadVehicleCategories(selectedCategory = "") {
             const id = getCategoryId(category);
             const name = getCategoryName(category);
 
-            if (!id || !name) {
-                console.warn(
-                    "Skipping invalid vehicle category:",
-                    category
-                );
-
-                return;
-            }
+            if (!id || !name) return;
 
             const option = document.createElement("option");
 
-            option.value = id;
+            option.value = String(id);
             option.textContent = name;
 
             select.appendChild(option);
         });
 
-        if (selectedCategory) {
-            const exists = Array.from(
-                select.options
-            ).some(option =>
-                option.value === String(selectedCategory)
-            );
-
-            if (exists) {
-                select.value = String(selectedCategory);
-            } else {
-                showAlert(
-                    "The existing vehicle category is not available. Please check the category records.",
-                    "warning"
-                );
-            }
-        }
-
-        if (!categories.length) {
+        if (
+            selectedCategory &&
+            !Array.from(select.options).some(
+                option =>
+                    option.value === String(selectedCategory)
+            )
+        ) {
             showAlert(
-                "No vehicle categories were returned by the backend. Check the vehicle categories endpoint.",
+                "The vehicle's existing category is not available in the published category list. Check the backend category records.",
                 "warning"
             );
         }
 
+        select.value = selectedCategory
+            ? String(selectedCategory)
+            : "";
+
     } catch (error) {
         console.error(
-            "Vehicle category loading error:",
+            "Vehicle categories loading error:",
             error
         );
 
         showAlert(
-            getErrorMessage(error) ||
-            "Unable to load vehicle categories.",
+            error.message || "Unable to load vehicle categories.",
             "error"
         );
     }
@@ -403,11 +319,7 @@ function previewImage(inputId, previewId) {
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
-            showAlert(
-                "Please select a valid image.",
-                "error"
-            );
-
+            showAlert("Please select a valid image.", "error");
             input.value = "";
             return;
         }
@@ -434,11 +346,15 @@ function previewImage(inputId, previewId) {
    IMAGE UPLOAD
 
    Backend:
-   POST /uploads/public-image
+   POST /api/v1/uploads/public-image
 
    Multipart fields:
    file
    purpose
+
+   Allowed purposes:
+   public_vehicle_photos
+   public_gallery_images
 ========================================================= */
 
 async function uploadVehicleImage(file, purpose) {
@@ -454,27 +370,46 @@ async function uploadVehicleImage(file, purpose) {
         formData
     );
 
-    const data = normalizeResponse(result);
+    const data = checkApiResponse(result);
 
-    const imageData = data?.image || data;
+    /*
+     * Support the different common image response shapes.
+     * A valid public URL is required.
+     * uploadId is not required to save a vehicle image.
+     */
 
-    const url = getImageUrl(imageData);
+    const imageData =
+        data?.image ||
+        data?.file ||
+        data;
 
-    if (!url || !/^https:\/\//i.test(url)) {
+    const imageUrl =
+        imageData?.url ||
+        imageData?.imageUrl ||
+        imageData?.publicUrl ||
+        data?.url ||
+        data?.imageUrl;
+
+    if (!imageUrl) {
+        console.error(
+            "Image upload response:",
+            result
+        );
+
         throw new Error(
-            `Image upload failed for ${file.name}. No valid HTTPS image URL was returned.`
+            "The image upload did not return a valid public image URL."
         );
     }
 
     return {
-        url,
+        url: imageUrl,
         alt: file.name || "Vehicle image",
         isPrimary: false
     };
 }
 
 /* =========================================================
-   PREPARE VEHICLE IMAGES
+   UPLOAD ALL VEHICLE IMAGES
 ========================================================= */
 
 async function prepareVehicleImages(isEditing) {
@@ -486,9 +421,7 @@ async function prepareVehicleImages(isEditing) {
         );
     }
 
-    let images = existingImages.map(image => ({
-        ...image
-    }));
+    let images = [...existingImages];
 
     if (mainFile) {
         const uploaded = await uploadVehicleImage(
@@ -498,10 +431,16 @@ async function prepareVehicleImages(isEditing) {
 
         uploaded.isPrimary = true;
 
-        images = [
-            uploaded,
-            ...images.filter(image => !image.isPrimary)
-        ];
+        /*
+         * Replace the previous primary image,
+         * without accidentally removing gallery images.
+         */
+
+        images = images.filter(
+            image => !image.isPrimary
+        );
+
+        images.unshift(uploaded);
     }
 
     const subImages = [];
@@ -522,29 +461,32 @@ async function prepareVehicleImages(isEditing) {
     }
 
     if (subImages.length) {
-        const mainImage = images.find(
+        const mainImages = images.filter(
             image => image.isPrimary
         );
 
-        const gallery = images.filter(
+        const galleryImages = images.filter(
             image => !image.isPrimary
         );
 
         images = [
-            ...(mainImage ? [mainImage] : []),
-            ...gallery,
+            ...mainImages,
+            ...galleryImages,
             ...subImages
         ];
     }
 
-    if (!images.length) {
-        throw new Error(
-            "At least one vehicle image is required."
-        );
-    }
+    /*
+     * Keep the primary image first.
+     */
 
-    if (!images.some(image => image.isPrimary)) {
-        images[0].isPrimary = true;
+    const mainIndex = images.findIndex(
+        image => image.isPrimary
+    );
+
+    if (mainIndex > 0) {
+        const [main] = images.splice(mainIndex, 1);
+        images.unshift(main);
     }
 
     return images;
@@ -596,19 +538,21 @@ function validateVehicleForm(isEditing) {
     for (const id of requiredFields) {
         const field = $(id);
 
-        if (!field || !String(field.value).trim()) {
+        if (!field || !field.value.trim()) {
             field?.focus();
 
-            const label =
-                field?.labels?.[0]?.textContent?.trim() || id;
-
             throw new Error(
-                `Please complete the ${label} field.`
+                `Please complete the ${
+                    field?.labels?.[0]?.textContent?.trim() || id
+                } field.`
             );
         }
     }
 
-    if (!isEditing && !$("vehicleMainImage")?.files?.length) {
+    if (
+        !isEditing &&
+        !$("vehicleMainImage")?.files?.length
+    ) {
         throw new Error(
             "A main vehicle image is required."
         );
@@ -634,33 +578,13 @@ function validateVehicleForm(isEditing) {
         );
     }
 
-    const numericFields = [
-        "vehicleHourlyPrice",
-        "vehicleDailyPrice",
-        "vehicleWeeklyPrice",
-        "vehicleMonthlyPrice",
-        "vehicleSecurityDeposit",
-        "vehicleMileage",
-        "vehicleDoors",
-        "vehicleLuggageCapacity"
-    ];
+    const dailyPrice = numberValue("vehicleDailyPrice");
 
-    numericFields.forEach(id => {
-        const field = $(id);
-
-        if (!field || !field.value.trim()) return;
-
-        const value = Number(field.value);
-
-        if (
-            !Number.isSafeInteger(value) ||
-            value < 0
-        ) {
-            throw new Error(
-                `Please enter a valid value for ${field.labels?.[0]?.textContent?.trim() || id}.`
-            );
-        }
-    });
+    if (dailyPrice < 0) {
+        throw new Error(
+            "Daily price cannot be negative."
+        );
+    }
 
     return true;
 }
@@ -670,6 +594,13 @@ function validateVehicleForm(isEditing) {
 ========================================================= */
 
 function buildVehiclePayload(images) {
+    const hourlyPrice = numberValue("vehicleHourlyPrice");
+    const securityDeposit = numberValue("vehicleSecurityDeposit");
+    const mileage = numberValue("vehicleMileage");
+
+    const engineCapacity =
+        $("vehicleEngineCapacity")?.value.trim();
+
     const payload = {
         name: $("vehicleName").value.trim(),
 
@@ -681,32 +612,25 @@ function buildVehiclePayload(images) {
 
         categoryId: $("vehicleCategory").value,
 
-        description:
-            $("vehicleDescription")?.value.trim() || "",
+        description: $("vehicleDescription").value.trim(),
 
         registrationNumber:
             $("vehicleRegistration").value.trim(),
 
-        transmission:
-            $("vehicleTransmission").value,
+        transmission: $("vehicleTransmission").value,
 
-        fuelType:
-            $("vehicleFuelType").value,
+        fuelType: $("vehicleFuelType").value,
 
-        seats:
-            numberValue("vehicleSeats"),
+        seats: numberValue("vehicleSeats"),
 
-        doors:
-            numberValue("vehicleDoors"),
+        doors: numberValue("vehicleDoors"),
 
         luggageCapacity:
             numberValue("vehicleLuggageCapacity"),
 
-        mileage:
-            numberValue("vehicleMileage"),
+        mileage,
 
-        engineCapacity:
-            $("vehicleEngineCapacity")?.value.trim() || "",
+        engineCapacity,
 
         currency: CURRENCY,
 
@@ -721,14 +645,11 @@ function buildVehiclePayload(images) {
                 numberValue("vehicleMonthlyPrice", 0)
         },
 
-        hourlyPrice:
-            numberValue("vehicleHourlyPrice"),
+        hourlyPrice,
 
-        securityDeposit:
-            numberValue("vehicleSecurityDeposit"),
+        securityDeposit,
 
-        features:
-            getSelectedFeatures(),
+        features: getSelectedFeatures(),
 
         otherFeatures:
             $("vehicleOtherFeatures")?.value.trim() || "",
@@ -736,12 +657,9 @@ function buildVehiclePayload(images) {
         images,
 
         availabilityStatus:
-            $("vehicleStatus")?.value === "inactive"
+            $("vehicleStatus").value === "inactive"
                 ? "unavailable"
-                : (
-                    $("vehicleStatus")?.value ||
-                    "available"
-                )
+                : $("vehicleStatus").value
     };
 
     return payload;
@@ -756,11 +674,19 @@ async function loadExistingVehicle(vehicleId) {
         "/admin/vehicles?limit=50"
     );
 
-    const data = normalizeResponse(result);
+    const data = checkApiResponse(result);
 
-    const vehicles = normalizeArray(
-        data?.vehicles || data?.items
-    );
+    const vehicles =
+        data?.vehicles ||
+        data?.items ||
+        data?.results ||
+        [];
+
+    if (!Array.isArray(vehicles)) {
+        throw new Error(
+            "The backend returned an invalid vehicle list."
+        );
+    }
 
     const vehicle = vehicles.find(item =>
         String(item.vehicleId || item.id) ===
@@ -797,8 +723,7 @@ function populateForm(vehicle) {
     const capacity = vehicle.capacity || {};
 
     const fields = {
-        vehicleId:
-            vehicle.vehicleId || vehicle.id,
+        vehicleId: vehicle.vehicleId || vehicle.id,
 
         vehicleName:
             vehicle.displayName || vehicle.name,
@@ -806,11 +731,9 @@ function populateForm(vehicle) {
         vehicleMake:
             vehicle.brand || vehicle.make,
 
-        vehicleModel:
-            vehicle.model,
+        vehicleModel: vehicle.model,
 
-        vehicleYear:
-            vehicle.year,
+        vehicleYear: vehicle.year,
 
         vehicleRegistration:
             vehicle.registrationNumber || vehicle.registration,
@@ -818,23 +741,19 @@ function populateForm(vehicle) {
         vehicleCategory:
             vehicle.categoryId || vehicle.category,
 
-        vehicleTransmission:
-            vehicle.transmission,
+        vehicleTransmission: vehicle.transmission,
 
-        vehicleFuelType:
-            vehicle.fuelType,
+        vehicleFuelType: vehicle.fuelType,
 
         vehicleSeats:
-            vehicle.seats ?? capacity.passengers,
+            vehicle.seats || capacity.passengers,
 
         vehicleDoors:
-            vehicle.doors ?? capacity.doors,
+            vehicle.doors || capacity.doors,
 
-        vehicleMileage:
-            vehicle.mileage,
+        vehicleMileage: vehicle.mileage,
 
-        vehicleEngineCapacity:
-            vehicle.engineCapacity,
+        vehicleEngineCapacity: vehicle.engineCapacity,
 
         vehicleLuggageCapacity:
             vehicle.luggageCapacity ?? capacity.luggage,
@@ -857,11 +776,9 @@ function populateForm(vehicle) {
         vehicleStatus:
             vehicle.availabilityStatus || vehicle.status,
 
-        vehicleDescription:
-            vehicle.description,
+        vehicleDescription: vehicle.description,
 
-        vehicleOtherFeatures:
-            vehicle.otherFeatures
+        vehicleOtherFeatures: vehicle.otherFeatures
     };
 
     Object.entries(fields).forEach(([id, value]) => {
@@ -876,22 +793,9 @@ function populateForm(vehicle) {
         }
     });
 
-    existingImages = normalizeArray(
-        vehicle.images
-    ).map(image => ({
-        ...image
-    }));
+    existingImages = normalizeArray(vehicle.images);
 
-    if (
-        existingImages.length &&
-        !existingImages.some(image => image.isPrimary)
-    ) {
-        existingImages[0].isPrimary = true;
-    }
-
-    const features = normalizeArray(
-        vehicle.features
-    );
+    const features = normalizeArray(vehicle.features);
 
     const featureMap = {
         vehicleHasAC: "airConditioning",
@@ -908,18 +812,16 @@ function populateForm(vehicle) {
         }
     });
 
-    const mainImage =
-        existingImages.find(image => image.isPrimary) ||
-        existingImages[0];
+    const mainImage = existingImages.find(
+        image => image.isPrimary
+    ) || existingImages[0];
 
-    if (mainImage) {
-        const preview = $("vehicleMainImagePreview");
-        const url = getImageUrl(mainImage);
-
-        if (preview && url) {
-            preview.src = url;
-            preview.hidden = false;
-        }
+    if (
+        mainImage?.url &&
+        $("vehicleMainImagePreview")
+    ) {
+        $("vehicleMainImagePreview").src = mainImage.url;
+        $("vehicleMainImagePreview").hidden = false;
     }
 
     const gallery = existingImages.filter(
@@ -931,10 +833,8 @@ function populateForm(vehicle) {
             `vehicleSubImagePreview${index + 1}`
         );
 
-        const url = getImageUrl(image);
-
-        if (preview && url) {
-            preview.src = url;
+        if (preview && image.url) {
+            preview.src = image.url;
             preview.hidden = false;
         }
     });
@@ -955,9 +855,20 @@ async function saveVehicle(event) {
     const isEditing = Boolean(vehicleId);
 
     try {
-        validateAdminAPI();
-
         validateVehicleForm(isEditing);
+
+        const adminAPI = API();
+
+        if (
+            !adminAPI?.request ||
+            !adminAPI?.upload ||
+            !adminAPI?.post ||
+            !adminAPI?.put
+        ) {
+            throw new Error(
+                "Admin API is missing a required request, upload, POST or PUT method."
+            );
+        }
 
         setLoading(true);
 
@@ -968,9 +879,7 @@ async function saveVehicle(event) {
                 "Preparing vehicle images...";
         }
 
-        const images = await prepareVehicleImages(
-            isEditing
-        );
+        const images = await prepareVehicleImages(isEditing);
 
         if (status) {
             status.textContent =
@@ -979,30 +888,29 @@ async function saveVehicle(event) {
 
         const payload = buildVehiclePayload(images);
 
-        let result;
+        /*
+         * Vehicle creation:
+         * POST /api/v1/admin/vehicles
+         *
+         * Vehicle update:
+         * PUT /api/v1/admin/vehicles/:vehicleId
+         */
 
-        if (isEditing) {
-            result = await API().put(
+        const result = isEditing
+            ? await adminAPI.put(
                 `/admin/vehicles/${encodeURIComponent(vehicleId)}`,
                 payload
-            );
-        } else {
-            result = await API().post(
+            )
+            : await adminAPI.post(
                 "/admin/vehicles",
                 payload
             );
-        }
 
-        const saved = normalizeResponse(result);
+        const saved = checkApiResponse(result);
 
-        if (
-            saved === null ||
-            saved === undefined ||
-            saved?.success === false
-        ) {
+        if (!saved) {
             throw new Error(
-                saved?.message ||
-                "The backend did not confirm that the vehicle was saved."
+                "The backend did not return the saved vehicle."
             );
         }
 
@@ -1018,7 +926,7 @@ async function saveVehicle(event) {
             "success"
         );
 
-        window.setTimeout(() => {
+        setTimeout(() => {
             window.location.href = "vehicles.html";
         }, 1200);
 
@@ -1029,7 +937,7 @@ async function saveVehicle(event) {
         );
 
         showAlert(
-            getErrorMessage(error),
+            error.message || "Unable to save vehicle.",
             "error"
         );
 
@@ -1054,52 +962,50 @@ async function initializeVehicleForm() {
 
     if (!form) return;
 
-    try {
-        validateAdminAPI();
+    if (
+        !API()?.request ||
+        !API()?.upload ||
+        !API()?.post ||
+        !API()?.put
+    ) {
+        showAlert(
+            "Admin API is not initialized correctly or is missing a required method.",
+            "error"
+        );
+        return;
+    }
 
-        const vehicleId = getVehicleId();
+    const vehicleId = getVehicleId();
 
-        const title = $("vehicleFormTitle");
-        const description = $("vehicleFormDescription");
+    $("vehicleFormTitle").textContent = vehicleId
+        ? "Edit Vehicle"
+        : "Add Vehicle";
 
-        if (title) {
-            title.textContent = vehicleId
-                ? "Edit Vehicle"
-                : "Add Vehicle";
-        }
+    $("vehicleFormDescription").textContent = vehicleId
+        ? "Review and update the vehicle information."
+        : "Enter vehicle details, images and rental prices.";
 
-        if (description) {
-            description.textContent = vehicleId
-                ? "Review and update the vehicle information."
-                : "Enter vehicle details, images and rental prices.";
-        }
+    previewImage(
+        "vehicleMainImage",
+        "vehicleMainImagePreview"
+    );
 
+    for (let i = 1; i <= 4; i++) {
         previewImage(
-            "vehicleMainImage",
-            "vehicleMainImagePreview"
+            `vehicleSubImage${i}`,
+            `vehicleSubImagePreview${i}`
         );
+    }
 
-        for (let i = 1; i <= 4; i++) {
-            previewImage(
-                `vehicleSubImage${i}`,
-                `vehicleSubImagePreview${i}`
-            );
-        }
+    $("backToVehiclesButton")?.addEventListener("click", () => {
+        window.location.href = "vehicles.html";
+    });
 
-        $("backToVehiclesButton")?.addEventListener(
-            "click",
-            () => {
-                window.location.href = "vehicles.html";
-            }
-        );
+    $("cancelVehicleForm")?.addEventListener("click", () => {
+        window.location.href = "vehicles.html";
+    });
 
-        $("cancelVehicleForm")?.addEventListener(
-            "click",
-            () => {
-                window.location.href = "vehicles.html";
-            }
-        );
-
+    try {
         setLoading(true);
 
         await loadVehicleCategories();
@@ -1108,14 +1014,7 @@ async function initializeVehicleForm() {
             await loadExistingVehicle(vehicleId);
         }
 
-        if (form.dataset.vehicleSubmitBound !== "true") {
-            form.addEventListener(
-                "submit",
-                saveVehicle
-            );
-
-            form.dataset.vehicleSubmitBound = "true";
-        }
+        form.addEventListener("submit", saveVehicle);
 
     } catch (error) {
         console.error(
@@ -1124,7 +1023,7 @@ async function initializeVehicleForm() {
         );
 
         showAlert(
-            getErrorMessage(error),
+            error.message || "Unable to initialize vehicle form.",
             "error"
         );
 
@@ -1133,12 +1032,5 @@ async function initializeVehicleForm() {
     }
 }
 
-/* =========================================================
-   EXPORTS
-========================================================= */
-
 export default initializeVehicleForm;
-
-export {
-    initializeVehicleForm
-};
+export { initializeVehicleForm };
