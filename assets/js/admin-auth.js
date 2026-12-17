@@ -9,8 +9,12 @@ let currentUser = null;
 let refreshPromise = null;
 
 // API_BASE_URL already includes /api/v1.
-// The backend login route is /auth/login.
+// The backend must map /auth/login to adminLogin.
 const AUTH_ENDPOINT = "/auth";
+
+/* =========================================================
+   API URL
+========================================================= */
 
 function getApiUrl(path) {
     const baseUrl = String(API_BASE_URL || "").replace(/\/+$/, "");
@@ -19,10 +23,13 @@ function getApiUrl(path) {
     return `${baseUrl}${endpoint}`;
 }
 
-/* AUTHENTICATION REQUEST */
+/* =========================================================
+   AUTHENTICATION REQUEST
+========================================================= */
 
 async function authRequest(path, options = {}) {
     const headers = {
+        Accept: "application/json",
         ...(options.headers || {})
     };
 
@@ -42,16 +49,22 @@ async function authRequest(path, options = {}) {
     let result = {};
 
     try {
-        result = await response.json();
+        const responseText = await response.text();
+
+        if (responseText) {
+            result = JSON.parse(responseText);
+        }
     } catch {
-        throw new Error("The server returned an invalid response.");
+        throw new Error(
+            "The server returned an invalid response."
+        );
     }
 
     if (!response.ok || result.success === false) {
         const error = new Error(
             result.error?.message ||
             result.message ||
-            "Authentication request failed."
+            `Authentication request failed (${response.status}).`
         );
 
         error.status = response.status;
@@ -65,7 +78,9 @@ async function authRequest(path, options = {}) {
     return result;
 }
 
-/* RESPONSE HELPERS */
+/* =========================================================
+   RESPONSE HELPERS
+========================================================= */
 
 function extractData(response) {
     return response?.data || {};
@@ -76,17 +91,19 @@ function getUserRole(user) {
         user?.role ||
         user?.account?.role ||
         ""
-    ).toLowerCase();
+    ).trim().toLowerCase();
 }
 
 function isAuthorizedRole(role) {
     return Array.isArray(ADMIN_ROLES) &&
         ADMIN_ROLES.includes(
-            String(role || "").toLowerCase()
+            String(role || "").trim().toLowerCase()
         );
 }
 
-/* ACCESS TOKEN */
+/* =========================================================
+   ACCESS TOKEN
+========================================================= */
 
 export function setAccessToken(token) {
     accessToken =
@@ -114,9 +131,12 @@ export function hasAdminAccess() {
     );
 }
 
-/* REFRESH ACCESS TOKEN */
+/* =========================================================
+   REFRESH ACCESS TOKEN
+========================================================= */
 
 export async function refreshAccessToken() {
+    // Prevent multiple simultaneous refresh requests.
     if (refreshPromise) {
         return refreshPromise;
     }
@@ -132,7 +152,10 @@ export async function refreshAccessToken() {
 
             const data = extractData(response);
 
-            if (!data.accessToken) {
+            if (
+                typeof data.accessToken !== "string" ||
+                !data.accessToken.trim()
+            ) {
                 throw new Error(
                     "The server did not provide an access token."
                 );
@@ -156,7 +179,9 @@ export async function refreshAccessToken() {
     return refreshPromise;
 }
 
-/* ADMIN LOGIN */
+/* =========================================================
+   ADMIN LOGIN
+========================================================= */
 
 export async function login(email, password) {
     if (
@@ -170,8 +195,9 @@ export async function login(email, password) {
         );
     }
 
-    // Actual backend route:
     // POST /api/v1/auth/login
+    // Backend route must use authController.adminLogin.
+
     const response = await authRequest(
         `${AUTH_ENDPOINT}/login`,
         {
@@ -195,8 +221,7 @@ export async function login(email, password) {
     const role = getUserRole(user);
 
     if (!isAuthorizedRole(role)) {
-        setAccessToken(null);
-        currentUser = null;
+        clearSession();
 
         throw new Error(
             "This account does not have administrator access."
@@ -213,12 +238,15 @@ export async function login(email, password) {
     return currentUser;
 }
 
-/* RESTORE ADMIN SESSION */
+/* =========================================================
+   RESTORE ADMIN SESSION
+========================================================= */
 
 export async function restoreSession() {
     try {
-        // The refresh token is supplied through the
-        // secure HTTP-only cookie issued by the backend.
+        // The browser sends the HttpOnly refresh cookie.
+        // The refresh token is never read by JavaScript.
+
         await refreshAccessToken();
 
         const response = await authRequest(
@@ -233,13 +261,14 @@ export async function restoreSession() {
 
         const data = extractData(response);
         const user = data.user;
-        const role = getUserRole(user);
 
         if (!user) {
             throw new Error(
                 "The server did not return the authenticated user."
             );
         }
+
+        const role = getUserRole(user);
 
         if (!isAuthorizedRole(role)) {
             throw new Error(
@@ -255,14 +284,14 @@ export async function restoreSession() {
         return currentUser;
 
     } catch (error) {
-        setAccessToken(null);
-        currentUser = null;
-
+        clearSession();
         throw error;
     }
 }
 
-/* ENSURE ACCESS TOKEN */
+/* =========================================================
+   ENSURE ACCESS TOKEN
+========================================================= */
 
 export async function ensureAccessToken() {
     if (accessToken) {
@@ -272,38 +301,58 @@ export async function ensureAccessToken() {
     return refreshAccessToken();
 }
 
-/* LOGOUT */
+/* =========================================================
+   LOGOUT
+========================================================= */
 
 export async function logout() {
     const token = accessToken;
 
     try {
-        if (token) {
-            await fetch(
-                getApiUrl(`${AUTH_ENDPOINT}/logout`),
-                {
-                    method: "POST",
-                    credentials: "include",
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
+        // Always contact the backend so it can clear the
+        // HttpOnly refresh cookie, even if no access token
+        // remains in JavaScript memory.
+
+        await fetch(
+            getApiUrl(`${AUTH_ENDPOINT}/logout`),
+            {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                    Accept: "application/json",
+                    ...(token
+                        ? {
+                            Authorization: `Bearer ${token}`
+                        }
+                        : {})
                 }
-            );
-        }
+            }
+        );
+
+    } catch (error) {
+        console.error(
+            "Backend logout request failed:",
+            error
+        );
+
     } finally {
         clearSession();
         window.location.replace("login.html");
     }
 }
 
-/* CLEAR LOCAL SESSION */
+/* =========================================================
+   CLEAR LOCAL SESSION
+========================================================= */
 
 export function clearSession() {
     setAccessToken(null);
     currentUser = null;
 }
 
-/* DEFAULT EXPORT */
+/* =========================================================
+   DEFAULT EXPORT
+========================================================= */
 
 export default {
     login,
