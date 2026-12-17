@@ -1,6 +1,9 @@
+/* =========================================================
+   SIR KONG RIDES — ADMIN DASHBOARD
+   File: assets/js/pages/dashboard.js
+========================================================= */
 
 const API = () => window.AdminAPI;
-
 const $ = (id) => document.getElementById(id);
 
 function showAlert(message, type = "info") {
@@ -12,9 +15,16 @@ function showAlert(message, type = "info") {
     el.hidden = false;
 }
 
+function hideAlert() {
+    const el = $("dashboardAlert");
+    if (el) el.hidden = true;
+}
+
 function setText(id, value) {
     const el = $(id);
-    if (el) el.textContent = value ?? "—";
+    if (el) {
+        el.textContent = value ?? "—";
+    }
 }
 
 function setLoading(loading) {
@@ -22,156 +32,162 @@ function setLoading(loading) {
     if (el) el.hidden = !loading;
 }
 
-async function initializeDashboard() {
-    const startDate = $("dashboardStartDate");
-    const endDate = $("dashboardEndDate");
+function clearRecentRecords() {
+    const bookingsBody = $("recentBookingsBody");
+    const paymentsBody = $("recentPaymentsBody");
 
+    if (bookingsBody) bookingsBody.replaceChildren();
+    if (paymentsBody) paymentsBody.replaceChildren();
+
+    if ($("recentBookingsEmpty")) {
+        $("recentBookingsEmpty").hidden = false;
+    }
+
+    if ($("recentPaymentsEmpty")) {
+        $("recentPaymentsEmpty").hidden = false;
+    }
+}
+
+function resetDashboard() {
+    const ids = [
+        "totalVehicles",
+        "availableVehicles",
+        "bookedVehicles",
+        "maintenanceVehicles",
+        "totalBookings",
+        "pendingBookings",
+        "confirmedBookings",
+        "cancelledBookings",
+        "activeRentals",
+        "upcomingRentals",
+        "overdueRentals",
+        "totalCustomers",
+        "grossRevenue",
+        "netRevenue",
+        "paidRevenue",
+        "outstandingBalance"
+    ];
+
+    ids.forEach(id => setText(id, "—"));
+
+    clearRecentRecords();
+}
+
+function renderDashboard(data) {
+    if (!data || typeof data !== "object") {
+        throw new Error("The backend returned invalid dashboard data.");
+    }
+
+    // Statistics supplied by admin-dashboard.service.js.
+    setText("totalVehicles", data.vehicles);
+    setText("totalBookings", data.bookings);
+    setText("pendingBookings", data.pendingBookings);
+    setText("totalCustomers", data.customers);
+
+    // These detailed breakdowns are not currently supplied
+    // by the backend dashboard endpoint.
+    setText("availableVehicles", "—");
+    setText("bookedVehicles", "—");
+    setText("maintenanceVehicles", "—");
+
+    setText("confirmedBookings", "—");
+    setText("cancelledBookings", "—");
+
+    setText("activeRentals", "—");
+    setText("upcomingRentals", "—");
+    setText("overdueRentals", "—");
+
+    setText("grossRevenue", "—");
+    setText("netRevenue", "—");
+    setText("paidRevenue", "—");
+    setText("outstandingBalance", "—");
+
+    // The current overview endpoint returns aggregate counts,
+    // not individual booking/payment records.
+    clearRecentRecords();
+
+    // Show available additional information without inventing values.
+    const alertsList = $("dashboardAlertsList");
+    const alertsEmpty = $("dashboardAlertsEmpty");
+
+    if (alertsList) {
+        alertsList.replaceChildren();
+
+        const details = [
+            `Staff accounts: ${Number(data.staff) || 0}`,
+            `Total rentals: ${Number(data.rentals) || 0}`,
+            `Reviews: ${Number(data.reviews) || 0}`,
+            `Active promotions: ${Number(data.activePromotions) || 0}`
+        ];
+
+        details.forEach(message => {
+            const item = document.createElement("p");
+            item.textContent = message;
+            alertsList.appendChild(item);
+        });
+    }
+
+    if (alertsEmpty) alertsEmpty.hidden = true;
+
+    const chart = $("revenueChart");
+
+    if (chart) {
+        chart.textContent =
+            "Revenue trend data is not yet provided by the dashboard endpoint.";
+    }
+}
+
+async function initializeDashboard() {
     async function loadDashboard() {
         setLoading(true);
+        hideAlert();
 
         try {
-            if (!API()?.request) {
-                throw new Error("The admin API client is not initialized.");
+            if (typeof API()?.request !== "function") {
+                throw new Error("Admin API client is not initialized.");
             }
 
-            // The current backend has no dedicated dashboard statistics
-            // endpoint. Do not fabricate financial or operational totals.
-            const [bookingsResult, paymentsResult, vehiclesResult] =
-                await Promise.allSettled([
-                    API().request("/admin/bookings?limit=10"),
-                    API().request("/admin/payments?limit=10"),
-                    API().request("/vehicles?limit=10")
-                ]);
+            const response = await API().request(
+                "/admin/dashboard/overview"
+            );
 
-            const bookings = bookingsResult.status === "fulfilled"
-                ? bookingsResult.value?.data
-                : null;
+            // Backend sendSuccess() returns { success, message, data }.
+            const dashboardData = response?.data;
 
-            const payments = paymentsResult.status === "fulfilled"
-                ? paymentsResult.value?.data
-                : null;
-
-            const vehicles = vehiclesResult.status === "fulfilled"
-                ? vehiclesResult.value?.data
-                : null;
-
-            const bookingRows = Array.isArray(bookings)
-                ? bookings
-                : bookings?.items || bookings?.bookings || [];
-
-            const paymentRows = Array.isArray(payments)
-                ? payments
-                : payments?.items || payments?.payments || [];
-
-            const vehicleRows = Array.isArray(vehicles)
-                ? vehicles
-                : vehicles?.items || vehicles?.vehicles || [];
-
-            renderRecentBookings(bookingRows);
-            renderRecentPayments(paymentRows);
-
-            if (bookingRows.length || paymentRows.length || vehicleRows.length) {
-                showAlert(
-                    "Showing available records. Complete dashboard statistics require a dedicated backend analytics endpoint.",
-                    "warning"
-                );
-            } else {
-                showAlert(
-                    "No dashboard statistics are currently available from the backend.",
-                    "warning"
+            if (!dashboardData) {
+                throw new Error(
+                    "The backend did not return dashboard statistics."
                 );
             }
+
+            renderDashboard(dashboardData);
+
+            showAlert(
+                "Dashboard overview loaded successfully. Some detailed statistics are not yet available.",
+                "info"
+            );
+
         } catch (error) {
-            showAlert(error.message || "Unable to load dashboard.", "error");
+            console.error("Dashboard loading failed:", error);
+
+            resetDashboard();
+
+            showAlert(
+                error.message || "Unable to load dashboard statistics.",
+                "error"
+            );
+
         } finally {
             setLoading(false);
         }
     }
 
-    function renderRecentBookings(rows) {
-        const body = $("recentBookingsBody");
-        const empty = $("recentBookingsEmpty");
+    const refreshButton = $("refreshDashboardButton");
 
-        if (!body) return;
-
-        body.replaceChildren();
-
-        if (!rows.length) {
-            if (empty) empty.hidden = false;
-            return;
-        }
-
-        if (empty) empty.hidden = true;
-
-        rows.slice(0, 10).forEach((booking) => {
-            const tr = document.createElement("tr");
-
-            const values = [
-                booking.reference || booking.bookingReference || booking.id,
-                booking.customerName || booking.customer?.name || "—",
-                booking.vehicleName || booking.vehicle?.name || "—",
-                booking.status || "—",
-                booking.createdAt || booking.created_at
-            ];
-
-            values.forEach((value, index) => {
-                const td = document.createElement("td");
-
-                td.textContent = index === 4 && value
-                    ? new Date(value).toLocaleDateString()
-                    : String(value ?? "—");
-
-                tr.appendChild(td);
-            });
-
-            body.appendChild(tr);
-        });
+    if (refreshButton && refreshButton.dataset.initialized !== "true") {
+        refreshButton.dataset.initialized = "true";
+        refreshButton.addEventListener("click", loadDashboard);
     }
-
-    function renderRecentPayments(rows) {
-        const body = $("recentPaymentsBody");
-        const empty = $("recentPaymentsEmpty");
-
-        if (!body) return;
-
-        body.replaceChildren();
-
-        if (!rows.length) {
-            if (empty) empty.hidden = false;
-            return;
-        }
-
-        if (empty) empty.hidden = true;
-
-        rows.slice(0, 10).forEach((payment) => {
-            const tr = document.createElement("tr");
-
-            const values = [
-                payment.reference || payment.id,
-                payment.customerName || payment.customer?.name || "—",
-                payment.amountFormatted ||
-                    (payment.amountMinor != null
-                        ? `${payment.currency || ""} ${(payment.amountMinor / 100).toFixed(2)}`
-                        : "—"),
-                payment.status || "—"
-            ];
-
-            values.forEach((value) => {
-                const td = document.createElement("td");
-                td.textContent = String(value ?? "—");
-                tr.appendChild(td);
-            });
-
-            body.appendChild(tr);
-        });
-    }
-
-    $("refreshDashboardButton")?.addEventListener("click", loadDashboard);
-
-    $("dashboardDateRange")?.addEventListener("change", loadDashboard);
-
-    $("dashboardStartDate")?.addEventListener("change", loadDashboard);
-    $("dashboardEndDate")?.addEventListener("change", loadDashboard);
 
     await loadDashboard();
 }
