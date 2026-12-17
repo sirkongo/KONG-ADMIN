@@ -460,7 +460,8 @@ function validateVehicleForm(isEditing) {
         "vehicleTransmission",
         "vehicleFuelType",
         "vehicleSeats",
-        "vehicleDailyPrice"
+        "vehicleDailyPrice",
+        "vehicleDescription"
     ];
 
     for (const id of requiredFields) {
@@ -475,6 +476,11 @@ function validateVehicleForm(isEditing) {
                 } field.`
             );
         }
+    }
+
+    if ($("vehicleDescription").value.trim().length > 5000) {
+        $("vehicleDescription").focus();
+        throw new Error("Vehicle description must not exceed 5000 characters.");
     }
 
     if (
@@ -508,9 +514,9 @@ function validateVehicleForm(isEditing) {
 
     const dailyPrice = numberValue("vehicleDailyPrice");
 
-    if (dailyPrice < 0) {
+    if (!Number.isSafeInteger(dailyPrice) || dailyPrice < 0) {
         throw new Error(
-            "Daily price cannot be negative."
+            "Please enter a valid daily rental price."
         );
     }
 
@@ -522,91 +528,67 @@ function validateVehicleForm(isEditing) {
 ========================================================= */
 
 function buildVehiclePayload(images) {
-    const hourlyPrice = numberValue(
-        "vehicleHourlyPrice"
-    );
-
-    const securityDeposit = numberValue(
-        "vehicleSecurityDeposit"
-    );
-
-    const mileage = numberValue(
-        "vehicleMileage"
-    );
-
-    const engineCapacity =
-        $("vehicleEngineCapacity")?.value.trim();
-
     const payload = {
         name: $("vehicleName").value.trim(),
-
         make: $("vehicleMake").value.trim(),
-
         model: $("vehicleModel").value.trim(),
-
         year: numberValue("vehicleYear"),
-
-        /*
-         * Sends the selected HTML category value.
-         * Example: SUV, Sedan, Luxury.
-         */
-
         categoryId: $("vehicleCategory").value,
-
-        description:
-            $("vehicleDescription").value.trim(),
-
-        registrationNumber:
-            $("vehicleRegistration").value.trim(),
-
-        transmission:
-            $("vehicleTransmission").value,
-
-        fuelType:
-            $("vehicleFuelType").value,
-
-        seats:
-            numberValue("vehicleSeats"),
-
-        doors:
-            numberValue("vehicleDoors"),
-
-        luggageCapacity:
-            numberValue("vehicleLuggageCapacity"),
-
-        mileage,
-
-        engineCapacity,
-
+        description: $("vehicleDescription").value.trim(),
+        registrationNumber: $("vehicleRegistration").value.trim(),
+        transmission: $("vehicleTransmission").value,
+        fuelType: $("vehicleFuelType").value,
+        seats: numberValue("vehicleSeats"),
         currency: CURRENCY,
-
         rates: {
-            dailyRateMinor:
-                numberValue("vehicleDailyPrice", 0),
-
-            weeklyRateMinor:
-                numberValue("vehicleWeeklyPrice", 0),
-
-            monthlyRateMinor:
-                numberValue("vehicleMonthlyPrice", 0)
+            dailyRateMinor: numberValue("vehicleDailyPrice", 0),
+            weeklyRateMinor: numberValue("vehicleWeeklyPrice", 0),
+            monthlyRateMinor: numberValue("vehicleMonthlyPrice", 0)
         },
-
-        hourlyPrice,
-
-        securityDeposit,
-
         features: getSelectedFeatures(),
-
-        otherFeatures:
-            $("vehicleOtherFeatures")?.value.trim() || "",
-
         images,
-
         availabilityStatus:
             $("vehicleStatus").value === "inactive"
                 ? "unavailable"
                 : $("vehicleStatus").value
     };
+
+    /*
+     * The backend rejects null for optional numeric fields.
+     * Only include these properties when the administrator
+     * actually entered a value.
+     */
+    const optionalNumbers = {
+        doors: "vehicleDoors",
+        luggageCapacity: "vehicleLuggageCapacity",
+        mileage: "vehicleMileage",
+        hourlyPrice: "vehicleHourlyPrice",
+        securityDeposit: "vehicleSecurityDeposit"
+    };
+
+    Object.entries(optionalNumbers).forEach(([field, inputId]) => {
+        const value = numberValue(inputId);
+
+        if (value !== null) {
+            payload[field] = value;
+        }
+    });
+
+    /*
+     * The backend rejects empty strings for optional text
+     * fields, so omit them when no value was entered.
+     */
+    const engineCapacity = $("vehicleEngineCapacity")?.value.trim();
+
+    if (engineCapacity) {
+        payload.engineCapacity = engineCapacity;
+    }
+
+    const otherFeatures = $("vehicleOtherFeatures")?.value.trim();
+
+    if (otherFeatures) {
+        payload.otherFeatures = otherFeatures;
+    }
 
     return payload;
 }
@@ -898,8 +880,20 @@ async function saveVehicle(event) {
             error
         );
 
+        const validationDetails = Array.isArray(error.details)
+            ? error.details
+                .map(item => {
+                    const field = item.field || "field";
+                    const message = item.message || "Invalid value.";
+                    return `${field}: ${message}`;
+                })
+                .join(" | ")
+            : "";
+
         showAlert(
-            error.message || "Unable to save vehicle.",
+            validationDetails
+                ? `${error.message || "Unable to save vehicle."} ${validationDetails}`
+                : (error.message || "Unable to save vehicle."),
             "error"
         );
 
