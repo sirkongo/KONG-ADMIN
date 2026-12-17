@@ -2,8 +2,7 @@
 import {
     API_BASE_URL,
     API_PREFIX,
-    ADMIN_ROLES,
-    STORAGE_KEYS
+    ADMIN_ROLES
 } from "./utils/constants.js";
 
 let accessToken = null;
@@ -17,33 +16,100 @@ function getApiUrl(path) {
 }
 
 async function authRequest(path, options = {}) {
-    const response = await fetch(getApiUrl(path), {
-        method: options.method || "POST",
-        credentials: "include",
-        headers: {
-            "Content-Type": "application/json",
-            ...(options.headers || {})
-        },
-        body: options.body ? JSON.stringify(options.body) : undefined
-    });
+    const url = getApiUrl(path);
+    let response;
 
-    let result = {};
+    try {
+        response = await fetch(url, {
+            method: options.method || "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                ...(options.headers || {})
+            },
+            body: options.body !== undefined
+                ? JSON.stringify(options.body)
+                : undefined
+        });
+    } catch (error) {
+        console.error("Authentication network request failed:", {
+            url,
+            method: options.method || "POST",
+            error
+        });
+
+        throw new Error(
+            "Unable to connect to the authentication server. Please check your internet connection and try again."
+        );
+    }
+
+    let result;
 
     try {
         result = await response.json();
     } catch {
-        throw new Error("The server returned an invalid response.");
+        throw new Error(
+            `The authentication server returned an invalid response (HTTP ${response.status}).`
+        );
     }
 
     if (!response.ok || result.success === false) {
         throw new Error(
             result.error?.message ||
             result.message ||
-            "Authentication request failed."
+            `Authentication request failed (HTTP ${response.status}).`
         );
     }
 
     return result;
+}
+
+async function apiRequest(path, options = {}) {
+    const url = getApiUrl(path);
+
+    try {
+        const response = await fetch(url, {
+            ...options,
+            credentials: "include"
+        });
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error(
+                `The server returned an invalid response (HTTP ${response.status}).`
+            );
+        }
+
+        if (!response.ok || result.success === false) {
+            throw new Error(
+                result.error?.message ||
+                result.message ||
+                `Request failed (HTTP ${response.status}).`
+            );
+        }
+
+        return result;
+    } catch (error) {
+        if (
+            error instanceof TypeError ||
+            error.message === "Failed to fetch" ||
+            error.message === "Load failed"
+        ) {
+            console.error("API network request failed:", {
+                url,
+                error
+            });
+
+            throw new Error(
+                "Unable to connect to the server. Please try again."
+            );
+        }
+
+        throw error;
+    }
 }
 
 function extractData(response) {
@@ -51,7 +117,9 @@ function extractData(response) {
 }
 
 function isAuthorizedRole(role) {
-    return ADMIN_ROLES.includes(String(role || "").toLowerCase());
+    return ADMIN_ROLES.includes(
+        String(role || "").toLowerCase()
+    );
 }
 
 export function setAccessToken(token) {
@@ -94,14 +162,18 @@ export async function refreshAccessToken() {
             const data = extractData(response);
 
             if (!data.accessToken) {
-                throw new Error("The server did not provide an access token.");
+                throw new Error(
+                    "The server did not provide an access token."
+                );
             }
 
             setAccessToken(data.accessToken);
+
             return data.accessToken;
         } catch (error) {
             setAccessToken(null);
             currentUser = null;
+
             throw error;
         } finally {
             refreshPromise = null;
@@ -112,34 +184,54 @@ export async function refreshAccessToken() {
 }
 
 export async function login(email, password) {
-    const response = await authRequest(`${AUTH_ENDPOINT}/login`, {
-        method: "POST",
-        body: { email, password }
-    });
+    if (!email || !password) {
+        throw new Error("Email and password are required.");
+    }
+
+    const response = await authRequest(
+        `${AUTH_ENDPOINT}/login`,
+        {
+            method: "POST",
+            body: {
+                email: email.trim(),
+                password
+            }
+        }
+    );
 
     const data = extractData(response);
     const user = data.user;
 
     if (!data.accessToken || !user) {
-        throw new Error("The login response is incomplete.");
+        throw new Error(
+            "The login response is incomplete."
+        );
     }
 
     if (!isAuthorizedRole(user.role)) {
-        setAccessToken(data.accessToken);
-
         try {
-            await authRequest(`${AUTH_ENDPOINT}/logout`, {
-                method: "POST",
-                headers: {
-                    Authorization: `Bearer ${data.accessToken}`
+            await authRequest(
+                `${AUTH_ENDPOINT}/logout`,
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${data.accessToken}`
+                    }
                 }
-            });
-        } catch {
-            // Access is still denied locally.
+            );
+        } catch (error) {
+            console.warn(
+                "Unable to revoke unauthorized login session:",
+                error
+            );
         }
 
         setAccessToken(null);
-        throw new Error("This account does not have administrator access.");
+        currentUser = null;
+
+        throw new Error(
+            "This account does not have administrator access."
+        );
     }
 
     setAccessToken(data.accessToken);
@@ -150,35 +242,39 @@ export async function login(email, password) {
 
 export async function restoreSession() {
     try {
-        await refreshAccessToken();
+        const token = await refreshAccessToken();
 
-        const response = await fetch(getApiUrl(`${AUTH_ENDPOINT}/me`), {
-            method: "GET",
-            credentials: "include",
-            headers: {
-                Authorization: `Bearer ${accessToken}`
+        const result = await apiRequest(
+            `${AUTH_ENDPOINT}/me`,
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
             }
-        });
-
-        const result = await response.json();
-
-        if (!response.ok || result.success === false) {
-            throw new Error(
-                result.error?.message || "Your session is no longer valid."
-            );
-        }
+        );
 
         const user = result.data?.user;
 
-        if (!user || !isAuthorizedRole(user.role)) {
-            throw new Error("Administrator access is not permitted.");
+        if (!user) {
+            throw new Error(
+                "The server did not return the authenticated user."
+            );
+        }
+
+        if (!isAuthorizedRole(user.role)) {
+            throw new Error(
+                "Administrator access is not permitted."
+            );
         }
 
         currentUser = user;
+
         return user;
     } catch (error) {
         setAccessToken(null);
         currentUser = null;
+
         throw error;
     }
 }
@@ -195,18 +291,26 @@ export async function logout() {
     const token = accessToken;
 
     try {
-        if (token) {
-            await fetch(getApiUrl(`${AUTH_ENDPOINT}/logout`), {
+        await authRequest(
+            `${AUTH_ENDPOINT}/logout`,
+            {
                 method: "POST",
-                credentials: "include",
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            });
-        }
+                headers: token
+                    ? {
+                        Authorization: `Bearer ${token}`
+                    }
+                    : {}
+            }
+        );
+    } catch (error) {
+        console.warn(
+            "Server logout request failed:",
+            error
+        );
     } finally {
         setAccessToken(null);
         currentUser = null;
+        refreshPromise = null;
     }
 
     window.location.replace("login.html");
