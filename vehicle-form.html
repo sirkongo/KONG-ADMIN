@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
+    
     <meta name="theme-color" content="#0f172a">
 
     <title>Vehicle Form | SIR-KONG-RIDES Admin</title>
@@ -32,852 +32,498 @@
 
 <body data-page="vehicle-form">
 
-    <div class="admin-layout" id="adminLayout">
+<div class="admin-layout" id="adminLayout">
 
-        <!-- SIDEBAR -->
-        <aside id="adminSidebar" class="admin-sidebar">
+    <!-- SIDEBAR -->
+    <aside id="adminSidebar" class="admin-sidebar">
 
-            <div id="adminSidebarContainer">
+        <div id="adminSidebarContainer">
+            <div class="admin-sidebar-content">
 
-                <div class="admin-sidebar-content">
+                <div class="admin-sidebar-brand">
+                    <a href="dashboard.html">SIR KONG RIDES</a>
+                    <span>ADMIN PANEL</span>
+                </div>
 
-                    <div class="admin-sidebar-brand">
-                        <a href="dashboard.html">SIR KONG RIDES</a>
-                        <span>ADMIN PANEL</span>
+                <nav class="admin-sidebar-nav">
+
+                    <div class="admin-nav-group">
+                        <span class="admin-nav-heading">MAIN MENU</span>
+
+                        <a href="dashboard.html" class="admin-nav-link">
+                            Dashboard
+                        </a>
                     </div>
 
-                    <nav class="admin-sidebar-nav">
+                    <div class="admin-nav-group">
+                        <span class="admin-nav-heading">
+                            PLATFORM MANAGEMENT
+                        </span>
 
-                        <!-- MAIN MENU -->
-                        <div class="admin-nav-group">
+                        <a href="vehicles.html"
+                           class="admin-nav-link active"
+                           aria-current="page">
+                            Vehicles
+                        </a>
 
-                            <span class="admin-nav-heading">
-                                MAIN MENU
-                            </span>
+                        <a href="bookings.html" class="admin-nav-link">Bookings</a>
+                        <a href="rentals.html" class="admin-nav-link">Rentals</a>
+                        <a href="customers.html" class="admin-nav-link">Customers</a>
+                        <a href="verification.html" class="admin-nav-link">Verification</a>
+                        <a href="payments.html" class="admin-nav-link">Payments</a>
+                        <a href="transactions.html" class="admin-nav-link">Transactions</a>
+                        <a href="pricing.html" class="admin-nav-link">Pricing</a>
+                        <a href="promotions.html" class="admin-nav-link">Promotions</a>
+                        <a href="destinations.html" class="admin-nav-link">Destinations</a>
+                        <a href="notifications.html" class="admin-nav-link">Notifications</a>
+                        <a href="messages.html" class="admin-nav-link">Messages</a>
+                        <a href="support.html" class="admin-nav-link">Support</a>
+                        <a href="reviews.html" class="admin-nav-link">Reviews</a>
+                    </div>
 
-                            <a href="dashboard.html" class="admin-nav-link">
-                                Dashboard
-                            </a>
+                    <div class="admin-nav-group">
+                        <span class="admin-nav-heading">ADMINISTRATION</span>
 
-                        </div>
+                        <a href="website-content.html" class="admin-nav-link">Website Content</a>
+                        <a href="staff.html" class="admin-nav-link">Staff</a>
+                        <a href="roles-permissions.html" class="admin-nav-link">Roles &amp; Permissions</a>
+                        <a href="reports.html" class="admin-nav-link">Reports</a>
+                        <a href="settings.html" class="admin-nav-link">Settings</a>
+                        <a href="audit-logs.html" class="admin-nav-link">Audit Logs</a>
+                    </div>
 
-                        <!-- PLATFORM MANAGEMENT -->
-                        <div class="admin-nav-group">
+                </nav>
+            </div>
+        </div>
+    </aside>
 
-                            <span class="admin-nav-heading">
-                                PLATFORM MANAGEMENT
-                            </span>
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
 
-                            <a
-                                href="vehicles.html"
-                                class="admin-nav-link active"
-                                aria-current="page">
-                                Vehicles
-                            </a>
+        <!-- TOPBAR -->
+        <header id="adminTopbar" class="admin-topbar">
 
-                            <a href="bookings.html" class="admin-nav-link">
-                                Bookings
-                            </a>
+            <div class="vehicle-form-topbar">
 
-                            <a href="rentals.html" class="admin-nav-link">
-                                Rentals
-                            </a>
+                <button
+                    type="button"
+                    id="adminMenuToggle"
+                    class="admin-menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-controls="adminSidebar"
+                    aria-expanded="false">
 
-                            <a href="customers.html" class="admin-nav-link">
-                                Customers
-                            </a>
+                    <span></span>
+                    <span></span>
+                    <span></span>
 
-                            <a href="verification.html" class="admin-nav-link">
-                                Verification
-                            </a>
+                </button>
 
-                            <a href="payments.html" class="admin-nav-link">
-                                Payments
-                            </a>
+                <div id="adminTopbarContainer"></div>
 
-                            <a href="transactions.html" class="admin-nav-link">
-                                Transactions
-                            </a>
+            </div>
+        </header>
 
-                            <a href="pricing.html" class="admin-nav-link">
-                                Pricing
-                            </a>
+        <!-- PAGE CONTENT -->
+        <main class="admin-content vehicle-form-page"
+              id="vehicleFormPage">
 
-                            <a href="promotions.html" class="admin-nav-link">
-                                Promotions
-                            </a>
+            <div class="page-header vehicle-form-page-header">
 
-                            <a href="destinations.html" class="admin-nav-link">
-                                Destinations
-                            </a>
+                <div>
+                    <h1 id="vehicleFormTitle">Add Vehicle</h1>
 
-                            <a href="notifications.html" class="admin-nav-link">
-                                Notifications
-                            </a>
-
-                            <a href="messages.html" class="admin-nav-link">
-                                Messages
-                            </a>
-
-                            <a href="support.html" class="admin-nav-link">
-                                Support
-                            </a>
-
-                            <a href="reviews.html" class="admin-nav-link">
-                                Reviews
-                            </a>
-
-                        </div>
-
-                        <!-- ADMINISTRATION -->
-                        <div class="admin-nav-group">
-
-                            <span class="admin-nav-heading">
-                                ADMINISTRATION
-                            </span>
-
-                            <a href="website-content.html" class="admin-nav-link">
-                                Website Content
-                            </a>
-
-                            <a href="staff.html" class="admin-nav-link">
-                                Staff
-                            </a>
-
-                            <a href="roles-permissions.html" class="admin-nav-link">
-                                Roles &amp; Permissions
-                            </a>
-
-                            <a href="reports.html" class="admin-nav-link">
-                                Reports
-                            </a>
-
-                            <a href="settings.html" class="admin-nav-link">
-                                Settings
-                            </a>
-
-                            <a href="audit-logs.html" class="admin-nav-link">
-                                Audit Logs
-                            </a>
-
-                        </div>
-
-                    </nav>
-
+                    <p id="vehicleFormDescription">
+                        Enter vehicle details, images and rental prices.
+                    </p>
                 </div>
+
+                <a href="vehicles.html"
+                   id="backToVehiclesButton"
+                   class="btn btn-secondary">
+                    Back to Vehicles
+                </a>
 
             </div>
 
-        </aside>
+            <!-- ALERT -->
+            <div
+                id="vehicleFormAlert"
+                class="vehicle-form-alert"
+                role="alert"
+                aria-live="polite"
+                hidden>
+            </div>
 
-        <!-- MAIN CONTENT -->
-        <div class="admin-main">
+            <!-- VEHICLE FORM -->
+            <form
+                id="vehicleForm"
+                class="vehicle-form"
+                enctype="multipart/form-data"
+                novalidate>
 
-            <!-- TOPBAR -->
-            <header id="adminTopbar" class="admin-topbar">
+                <input type="hidden" id="vehicleId" name="vehicleId">
 
-                <div class="vehicle-form-topbar">
+                <!-- BASIC INFORMATION -->
+                <section class="form-section vehicle-form-section">
 
-                    <button
-                        type="button"
-                        id="adminMenuToggle"
-                        class="admin-menu-toggle"
-                        aria-label="Toggle navigation"
-                        aria-controls="adminSidebar"
-                        aria-expanded="false">
-
-                        <span></span>
-                        <span></span>
-                        <span></span>
-
-                    </button>
-
-                    <div id="adminTopbarContainer"></div>
-
-                </div>
-
-            </header>
-
-            <!-- PAGE CONTENT -->
-            <main
-                class="admin-content vehicle-form-page"
-                id="vehicleFormPage">
-
-                <!-- PAGE HEADER -->
-                <div class="page-header vehicle-form-page-header">
-
-                    <div>
-                        <h1 id="vehicleFormTitle">
-                            Add Vehicle
-                        </h1>
-
-                        <p id="vehicleFormDescription">
-                            Enter vehicle details, images and rental prices.
-                        </p>
+                    <div class="vehicle-section-heading">
+                        <h2>Basic Information</h2>
+                        <p>Enter the vehicle's identification details.</p>
                     </div>
 
-                    <a
-                        href="vehicles.html"
-                        id="backToVehiclesButton"
-                        class="btn btn-secondary">
-
-                        Back to Vehicles
-
-                    </a>
-
-                </div>
-
-                <!-- FORM ALERT -->
-                <div
-                    id="vehicleFormAlert"
-                    class="vehicle-form-alert"
-                    role="alert"
-                    aria-live="polite"
-                    hidden>
-                </div>
-
-                <!-- VEHICLE FORM -->
-                <form
-                    id="vehicleForm"
-                    class="vehicle-form"
-                    enctype="multipart/form-data"
-                    novalidate>
-
-                    <input
-                        type="hidden"
-                        id="vehicleId"
-                        name="vehicleId">
-
-                    <!-- BASIC INFORMATION -->
-                    <section class="form-section vehicle-form-section">
-
-                        <div class="vehicle-section-heading">
-                            <h2>Basic Information</h2>
-
-                            <p>
-                                Enter the vehicle's identification details.
-                            </p>
-                        </div>
-
-                        <div class="vehicle-form-grid">
-
-                            <div class="form-group">
-                                <label for="vehicleName">
-                                    Vehicle display name
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="vehicleName"
-                                    name="name"
-                                    required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleMake">
-                                    Make / Brand
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="vehicleMake"
-                                    name="make"
-                                    required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleModel">
-                                    Model
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="vehicleModel"
-                                    name="model"
-                                    required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleYear">
-                                    Year
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="vehicleYear"
-                                    name="year"
-                                    min="1900"
-                                    required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleRegistration">
-                                    Registration number
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="vehicleRegistration"
-                                    name="registrationNumber"
-                                    required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleCategory">
-                                    Category
-                                </label>
-
-                                <select
-                                    id="vehicleCategory"
-                                    name="category"
-                                    required>
-
-                                    <option value="">
-                                        Select category
-                                    </option>
-
-                                </select>
-                            </div>
-
-                        </div>
-
-                    </section>
-
-                    <!-- VEHICLE SPECIFICATIONS -->
-                    <section class="form-section vehicle-form-section">
-
-                        <div class="vehicle-section-heading">
-                            <h2>Vehicle Specifications</h2>
-
-                            <p>
-                                Provide the technical details of the vehicle.
-                            </p>
-                        </div>
-
-                        <div class="vehicle-form-grid">
-
-                            <div class="form-group">
-                                <label for="vehicleTransmission">
-                                    Transmission
-                                </label>
-
-                                <select
-                                    id="vehicleTransmission"
-                                    name="transmission"
-                                    required>
-
-                                    <option value="">
-                                        Select transmission
-                                    </option>
-
-                                    <option value="automatic">
-                                        Automatic
-                                    </option>
-
-                                    <option value="manual">
-                                        Manual
-                                    </option>
-
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleFuelType">
-                                    Fuel type
-                                </label>
-
-                                <select
-                                    id="vehicleFuelType"
-                                    name="fuelType"
-                                    required>
-
-                                    <option value="">
-                                        Select fuel type
-                                    </option>
-
-                                    <option value="petrol">
-                                        Petrol
-                                    </option>
-
-                                    <option value="diesel">
-                                        Diesel
-                                    </option>
-
-                                    <option value="hybrid">
-                                        Hybrid
-                                    </option>
-
-                                    <option value="electric">
-                                        Electric
-                                    </option>
-
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleSeats">
-                                    Number of seats
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="vehicleSeats"
-                                    name="seats"
-                                    min="1"
-                                    required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleDoors">
-                                    Number of doors
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="vehicleDoors"
-                                    name="doors"
-                                    min="1">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleMileage">
-                                    Mileage
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="vehicleMileage"
-                                    name="mileage"
-                                    min="0">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleEngineCapacity">
-                                    Engine capacity
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="vehicleEngineCapacity"
-                                    name="engineCapacity">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleLuggageCapacity">
-                                    Luggage capacity
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="vehicleLuggageCapacity"
-                                    name="luggageCapacity">
-                            </div>
-
-                        </div>
-
-                    </section>
-
-                    <!-- VEHICLE IMAGES -->
-                    <section class="form-section vehicle-form-section">
-
-                        <div class="vehicle-section-heading">
-                            <h2>Vehicle Images</h2>
-
-                            <p>
-                                Upload one main image and up to four additional
-                                gallery images.
-                            </p>
-                        </div>
-
-                        <div class="vehicle-image-grid">
-
-                            <!-- MAIN IMAGE -->
-                            <div class="form-group vehicle-image-field">
-
-                                <label for="vehicleMainImage">
-                                    Main vehicle image
-                                </label>
-
-                                <input
-                                    type="file"
-                                    id="vehicleMainImage"
-                                    name="mainImage"
-                                    accept="image/*"
-                                    required>
-
-                                <img
-                                    id="vehicleMainImagePreview"
-                                    class="vehicle-image-preview"
-                                    alt="Main vehicle image preview"
-                                    hidden>
-
-                            </div>
-
-                            <!-- SUB IMAGE 1 -->
-                            <div class="form-group vehicle-image-field">
-
-                                <label for="vehicleSubImage1">
-                                    Sub image 1
-                                </label>
-
-                                <input
-                                    type="file"
-                                    id="vehicleSubImage1"
-                                    name="subImages"
-                                    accept="image/*">
-
-                                <img
-                                    id="vehicleSubImagePreview1"
-                                    class="vehicle-image-preview"
-                                    alt="Sub image 1 preview"
-                                    hidden>
-
-                            </div>
-
-                            <!-- SUB IMAGE 2 -->
-                            <div class="form-group vehicle-image-field">
-
-                                <label for="vehicleSubImage2">
-                                    Sub image 2
-                                </label>
-
-                                <input
-                                    type="file"
-                                    id="vehicleSubImage2"
-                                    name="subImages"
-                                    accept="image/*">
-
-                                <img
-                                    id="vehicleSubImagePreview2"
-                                    class="vehicle-image-preview"
-                                    alt="Sub image 2 preview"
-                                    hidden>
-
-                            </div>
-
-                            <!-- SUB IMAGE 3 -->
-                            <div class="form-group vehicle-image-field">
-
-                                <label for="vehicleSubImage3">
-                                    Sub image 3
-                                </label>
-
-                                <input
-                                    type="file"
-                                    id="vehicleSubImage3"
-                                    name="subImages"
-                                    accept="image/*">
-
-                                <img
-                                    id="vehicleSubImagePreview3"
-                                    class="vehicle-image-preview"
-                                    alt="Sub image 3 preview"
-                                    hidden>
-
-                            </div>
-
-                            <!-- SUB IMAGE 4 -->
-                            <div class="form-group vehicle-image-field">
-
-                                <label for="vehicleSubImage4">
-                                    Sub image 4
-                                </label>
-
-                                <input
-                                    type="file"
-                                    id="vehicleSubImage4"
-                                    name="subImages"
-                                    accept="image/*">
-
-                                <img
-                                    id="vehicleSubImagePreview4"
-                                    class="vehicle-image-preview"
-                                    alt="Sub image 4 preview"
-                                    hidden>
-
-                            </div>
-
-                        </div>
-
-                        <p
-                            id="vehicleImageUploadStatus"
-                            class="vehicle-image-upload-status"
-                            role="status"
-                            aria-live="polite">
-                        </p>
-
-                    </section>
-
-                    <!-- VEHICLE FEATURES -->
-                    <section class="form-section vehicle-form-section">
-
-                        <div class="vehicle-section-heading">
-                            <h2>Vehicle Features</h2>
-
-                            <p>
-                                Select the features available in this vehicle.
-                            </p>
-                        </div>
-
-                        <div class="vehicle-features-grid">
-
-                            <label class="vehicle-feature-option">
-
-                                <input
-                                    type="checkbox"
-                                    id="vehicleHasAC"
-                                    name="features"
-                                    value="airConditioning">
-
-                                <span>Air conditioning</span>
-
-                            </label>
-
-                            <label class="vehicle-feature-option">
-
-                                <input
-                                    type="checkbox"
-                                    id="vehicleHasGPS"
-                                    name="features"
-                                    value="gps">
-
-                                <span>GPS</span>
-
-                            </label>
-
-                            <label class="vehicle-feature-option">
-
-                                <input
-                                    type="checkbox"
-                                    id="vehicleHasBluetooth"
-                                    name="features"
-                                    value="bluetooth">
-
-                                <span>Bluetooth</span>
-
-                            </label>
-
-                            <label class="vehicle-feature-option">
-
-                                <input
-                                    type="checkbox"
-                                    id="vehicleHasUSB"
-                                    name="features"
-                                    value="usb">
-
-                                <span>USB connectivity</span>
-
-                            </label>
-
-                        </div>
-
-                        <div class="form-group vehicle-other-features">
-
-                            <label for="vehicleOtherFeatures">
-                                Other features
-                            </label>
-
-                            <textarea
-                                id="vehicleOtherFeatures"
-                                name="otherFeatures"
-                                rows="4">
-                            </textarea>
-
-                        </div>
-
-                    </section>
-
-                    <!-- RENTAL PRICING -->
-                    <section class="form-section vehicle-form-section">
-
-                        <div class="vehicle-section-heading">
-                            <h2>Rental Pricing</h2>
-
-                            <p>
-                                Set the prices applicable to this particular vehicle.
-                                The backend must validate and calculate booking totals.
-                            </p>
-                        </div>
-
-                        <div class="vehicle-form-grid">
-
-                            <div class="form-group">
-                                <label for="vehicleHourlyPrice">
-                                    Hourly price (UGX)
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="vehicleHourlyPrice"
-                                    name="hourlyPrice"
-                                    min="0">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleDailyPrice">
-                                    Daily price (UGX)
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="vehicleDailyPrice"
-                                    name="dailyPrice"
-                                    min="0"
-                                    required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleWeeklyPrice">
-                                    Weekly price (UGX)
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="vehicleWeeklyPrice"
-                                    name="weeklyPrice"
-                                    min="0">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleMonthlyPrice">
-                                    Monthly price (UGX)
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="vehicleMonthlyPrice"
-                                    name="monthlyPrice"
-                                    min="0">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="vehicleSecurityDeposit">
-                                    Security deposit (UGX)
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="vehicleSecurityDeposit"
-                                    name="securityDeposit"
-                                    min="0">
-                            </div>
-
-                        </div>
-
-                    </section>
-
-                    <!-- AVAILABILITY AND STATUS -->
-                    <section class="form-section vehicle-form-section">
-
-                        <div class="vehicle-section-heading">
-                            <h2>Availability and Status</h2>
-
-                            <p>
-                                Choose the current operating status of this vehicle.
-                            </p>
+                    <div class="vehicle-form-grid">
+
+                        <div class="form-group">
+                            <label for="vehicleName">Vehicle display name</label>
+                            <input type="text" id="vehicleName" name="name" required>
                         </div>
 
                         <div class="form-group">
+                            <label for="vehicleMake">Make / Brand</label>
+                            <input type="text" id="vehicleMake" name="make" required>
+                        </div>
 
-                            <label for="vehicleStatus">
-                                Vehicle status
-                            </label>
+                        <div class="form-group">
+                            <label for="vehicleModel">Model</label>
+                            <input type="text" id="vehicleModel" name="model" required>
+                        </div>
 
-                            <select
-                                id="vehicleStatus"
-                                name="status"
-                                required>
+                        <div class="form-group">
+                            <label for="vehicleYear">Year</label>
+                            <input type="number" id="vehicleYear" name="year" min="1900" required>
+                        </div>
 
-                                <option value="available">
-                                    Available
-                                </option>
+                        <div class="form-group">
+                            <label for="vehicleRegistration">Registration number</label>
+                            <input type="text" id="vehicleRegistration" name="registrationNumber" required>
+                        </div>
 
-                                <option value="maintenance">
-                                    Maintenance
-                                </option>
+                        <div class="form-group">
+                            <label for="vehicleCategory">Vehicle category</label>
 
-                                <option value="inactive">
-                                    Inactive
-                                </option>
-
+                            <select id="vehicleCategory" name="category" required>
+                                <option value="">Select category</option>
+                                <option value="SUV">SUV</option>
+                                <option value="Sedan">Sedan</option>
+                                <option value="Luxury">Luxury</option>
+                                <option value="Economy">Economy</option>
+                                <option value="4x4">4x4</option>
+                                <option value="Van">Van</option>
+                                <option value="Minibus">Minibus</option>
+                                <option value="Pickup">Pickup</option>
+                                <option value="Bus">Bus</option>
                             </select>
-
                         </div>
 
-                    </section>
+                    </div>
+                </section>
 
-                    <!-- DESCRIPTION -->
-                    <section class="form-section vehicle-form-section">
+                <!-- SPECIFICATIONS -->
+                <section class="form-section vehicle-form-section">
 
-                        <div class="vehicle-section-heading">
-                            <h2>Description</h2>
+                    <div class="vehicle-section-heading">
+                        <h2>Vehicle Specifications</h2>
+                        <p>Provide the technical details of the vehicle.</p>
+                    </div>
 
-                            <p>
-                                Write a description that customers can see.
-                            </p>
+                    <div class="vehicle-form-grid">
+
+                        <div class="form-group">
+                            <label for="vehicleTransmission">Transmission</label>
+                            <select id="vehicleTransmission" name="transmission" required>
+                                <option value="">Select transmission</option>
+                                <option value="automatic">Automatic</option>
+                                <option value="manual">Manual</option>
+                            </select>
                         </div>
 
                         <div class="form-group">
-
-                            <label for="vehicleDescription">
-                                Vehicle description
-                            </label>
-
-                            <textarea
-                                id="vehicleDescription"
-                                name="description"
-                                rows="6">
-                            </textarea>
-
+                            <label for="vehicleFuelType">Fuel type</label>
+                            <select id="vehicleFuelType" name="fuelType" required>
+                                <option value="">Select fuel type</option>
+                                <option value="petrol">Petrol</option>
+                                <option value="diesel">Diesel</option>
+                                <option value="hybrid">Hybrid</option>
+                                <option value="electric">Electric</option>
+                            </select>
                         </div>
 
-                    </section>
+                        <div class="form-group">
+                            <label for="vehicleSeats">Number of seats</label>
+                            <input type="number" id="vehicleSeats" name="seats" min="1" required>
+                        </div>
 
-                    <!-- FORM ACTIONS -->
-                    <div class="form-actions vehicle-form-actions">
+                        <div class="form-group">
+                            <label for="vehicleDoors">Number of doors</label>
+                            <input type="number" id="vehicleDoors" name="doors" min="1">
+                        </div>
 
-                        <button
-                            type="submit"
-                            id="saveVehicleButton"
-                            class="btn btn-primary">
+                        <div class="form-group">
+                            <label for="vehicleMileage">Mileage</label>
+                            <input type="number" id="vehicleMileage" name="mileage" min="0">
+                        </div>
 
-                            Save Vehicle
+                        <div class="form-group">
+                            <label for="vehicleEngineCapacity">Engine capacity</label>
+                            <input type="text" id="vehicleEngineCapacity" name="engineCapacity">
+                        </div>
 
-                        </button>
+                        <div class="form-group">
+                            <label for="vehicleLuggageCapacity">Luggage capacity</label>
+                            <input type="text" id="vehicleLuggageCapacity" name="luggageCapacity">
+                        </div>
 
-                        <button
-                            type="button"
-                            id="cancelVehicleForm"
-                            class="btn btn-secondary">
+                    </div>
+                </section>
 
-                            Cancel
+                <!-- IMAGES -->
+                <section class="form-section vehicle-form-section">
 
-                        </button>
+                    <div class="vehicle-section-heading">
+                        <h2>Vehicle Images</h2>
+                        <p>
+                            Upload one main image and up to four additional gallery images.
+                            Existing images will be retained when editing unless replaced.
+                        </p>
+                    </div>
+
+                    <div class="vehicle-image-grid">
+
+                        <div class="form-group vehicle-image-field">
+                            <label for="vehicleMainImage">Main vehicle image</label>
+
+                            <input
+                                type="file"
+                                id="vehicleMainImage"
+                                name="mainImage"
+                                accept="image/jpeg,image/png,image/webp">
+
+                            <img
+                                id="vehicleMainImagePreview"
+                                class="vehicle-image-preview"
+                                alt="Main vehicle image preview"
+                                hidden>
+                        </div>
+
+                        <div class="form-group vehicle-image-field">
+                            <label for="vehicleSubImage1">Sub image 1</label>
+
+                            <input type="file" id="vehicleSubImage1" name="subImages"
+                                   accept="image/jpeg,image/png,image/webp">
+
+                            <img id="vehicleSubImagePreview1"
+                                 class="vehicle-image-preview"
+                                 alt="Sub image 1 preview" hidden>
+                        </div>
+
+                        <div class="form-group vehicle-image-field">
+                            <label for="vehicleSubImage2">Sub image 2</label>
+
+                            <input type="file" id="vehicleSubImage2" name="subImages"
+                                   accept="image/jpeg,image/png,image/webp">
+
+                            <img id="vehicleSubImagePreview2"
+                                 class="vehicle-image-preview"
+                                 alt="Sub image 2 preview" hidden>
+                        </div>
+
+                        <div class="form-group vehicle-image-field">
+                            <label for="vehicleSubImage3">Sub image 3</label>
+
+                            <input type="file" id="vehicleSubImage3" name="subImages"
+                                   accept="image/jpeg,image/png,image/webp">
+
+                            <img id="vehicleSubImagePreview3"
+                                 class="vehicle-image-preview"
+                                 alt="Sub image 3 preview" hidden>
+                        </div>
+
+                        <div class="form-group vehicle-image-field">
+                            <label for="vehicleSubImage4">Sub image 4</label>
+
+                            <input type="file" id="vehicleSubImage4" name="subImages"
+                                   accept="image/jpeg,image/png,image/webp">
+
+                            <img id="vehicleSubImagePreview4"
+                                 class="vehicle-image-preview"
+                                 alt="Sub image 4 preview" hidden>
+                        </div>
 
                     </div>
 
-                    <!-- LOADING STATUS -->
                     <p
-                        id="vehicleFormLoading"
-                        class="vehicle-form-loading"
+                        id="vehicleImageUploadStatus"
+                        class="vehicle-image-upload-status"
                         role="status"
-                        aria-live="polite"
-                        hidden>
-
-                        Saving vehicle...
-
+                        aria-live="polite">
                     </p>
 
-                </form>
+                </section>
 
-            </main>
+                <!-- FEATURES -->
+                <section class="form-section vehicle-form-section">
 
-        </div>
+                    <div class="vehicle-section-heading">
+                        <h2>Vehicle Features</h2>
+                        <p>Select the features available in this vehicle.</p>
+                    </div>
 
+                    <div class="vehicle-features-grid">
+
+                        <label class="vehicle-feature-option">
+                            <input type="checkbox" id="vehicleHasAC"
+                                   name="features" value="airConditioning">
+                            <span>Air conditioning</span>
+                        </label>
+
+                        <label class="vehicle-feature-option">
+                            <input type="checkbox" id="vehicleHasGPS"
+                                   name="features" value="gps">
+                            <span>GPS</span>
+                        </label>
+
+                        <label class="vehicle-feature-option">
+                            <input type="checkbox" id="vehicleHasBluetooth"
+                                   name="features" value="bluetooth">
+                            <span>Bluetooth</span>
+                        </label>
+
+                        <label class="vehicle-feature-option">
+                            <input type="checkbox" id="vehicleHasUSB"
+                                   name="features" value="usb">
+                            <span>USB connectivity</span>
+                        </label>
+
+                    </div>
+
+                    <div class="form-group vehicle-other-features">
+                        <label for="vehicleOtherFeatures">Other features</label>
+
+                        <textarea id="vehicleOtherFeatures"
+                                  name="otherFeatures"
+                                  rows="4"></textarea>
+                    </div>
+
+                </section>
+
+                <!-- RENTAL PRICING -->
+                <section class="form-section vehicle-form-section">
+
+                    <div class="vehicle-section-heading">
+                        <h2>Rental Pricing</h2>
+                        <p>
+                            Set the prices applicable to this particular vehicle.
+                            The backend must validate and calculate booking totals.
+                        </p>
+                    </div>
+
+                    <div class="vehicle-form-grid">
+
+                        <div class="form-group">
+                            <label for="vehicleHourlyPrice">Hourly price (UGX)</label>
+                            <input type="number" id="vehicleHourlyPrice"
+                                   name="hourlyPrice" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicleDailyPrice">Daily price (UGX)</label>
+                            <input type="number" id="vehicleDailyPrice"
+                                   name="dailyPrice" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicleWeeklyPrice">Weekly price (UGX)</label>
+                            <input type="number" id="vehicleWeeklyPrice"
+                                   name="weeklyPrice" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicleMonthlyPrice">Monthly price (UGX)</label>
+                            <input type="number" id="vehicleMonthlyPrice"
+                                   name="monthlyPrice" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicleSecurityDeposit">Security deposit (UGX)</label>
+                            <input type="number" id="vehicleSecurityDeposit"
+                                   name="securityDeposit" min="0">
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- AVAILABILITY -->
+                <section class="form-section vehicle-form-section">
+
+                    <div class="vehicle-section-heading">
+                        <h2>Availability and Status</h2>
+                        <p>Choose the current operating status of this vehicle.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleStatus">Vehicle status</label>
+
+                        <select id="vehicleStatus" name="status" required>
+                            <option value="available">Available</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                </section>
+
+                <!-- DESCRIPTION -->
+                <section class="form-section vehicle-form-section">
+
+                    <div class="vehicle-section-heading">
+                        <h2>Description</h2>
+                        <p>Write a description that customers can see.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleDescription">Vehicle description</label>
+
+                        <textarea id="vehicleDescription"
+                                  name="description"
+                                  rows="6"></textarea>
+                    </div>
+
+                </section>
+
+                <!-- ACTIONS -->
+                <div class="form-actions vehicle-form-actions">
+
+                    <button type="submit"
+                            id="saveVehicleButton"
+                            class="btn btn-primary">
+                        Save Vehicle
+                    </button>
+
+                    <button type="button"
+                            id="cancelVehicleForm"
+                            class="btn btn-secondary">
+                        Cancel
+                    </button>
+
+                </div>
+
+                <p
+                    id="vehicleFormLoading"
+                    class="vehicle-form-loading"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                    Saving vehicle...
+                </p>
+
+            </form>
+
+        </main>
     </div>
+</div>
 
-    <!-- ADMIN APPLICATION -->
-    <script type="module" src="assets/js/admin-app.js"></script>
+<script type="module" src="assets/js/admin-app.js"></script>
 
 </body>
 </html>
