@@ -5,11 +5,106 @@ import {
     ADMIN_ROLES
 } from "./utils/constants.js";
 
+/* =========================================================
+   SIR KONG RIDES — ADMIN AUTHENTICATION
+   File: assets/js/admin-auth.js
+========================================================= */
+
+const STORAGE_KEYS = {
+    accessToken: "skr_admin_access_token",
+    currentUser: "skr_admin_current_user",
+    sessionActive: "skr_admin_session_active"
+};
+
+const AUTH_ENDPOINT = `${API_PREFIX.replace(/\/+$/, "")}/auth`;
+
 let accessToken = null;
 let currentUser = null;
 let refreshPromise = null;
 
-const AUTH_ENDPOINT = `${API_PREFIX.replace(/\/+$/, "")}/auth`;
+/* =========================================================
+   SESSION STORAGE
+========================================================= */
+
+function getStorage() {
+    try {
+        return window.sessionStorage;
+    } catch {
+        return null;
+    }
+}
+
+function saveSession() {
+    const storage = getStorage();
+
+    if (!storage) return;
+
+    try {
+        if (accessToken) {
+            storage.setItem(STORAGE_KEYS.accessToken, accessToken);
+            storage.setItem(STORAGE_KEYS.sessionActive, "true");
+        }
+
+        if (currentUser) {
+            storage.setItem(
+                STORAGE_KEYS.currentUser,
+                JSON.stringify(currentUser)
+            );
+        }
+    } catch (error) {
+        console.warn("Unable to persist admin session:", error);
+    }
+}
+
+function loadSession() {
+    const storage = getStorage();
+
+    if (!storage) return;
+
+    try {
+        accessToken = storage.getItem(STORAGE_KEYS.accessToken);
+
+        const savedUser = storage.getItem(STORAGE_KEYS.currentUser);
+
+        currentUser = savedUser
+            ? JSON.parse(savedUser)
+            : null;
+
+        if (!accessToken) {
+            currentUser = null;
+        }
+    } catch (error) {
+        console.warn("Unable to restore saved admin session:", error);
+
+        accessToken = null;
+        currentUser = null;
+    }
+}
+
+function clearStoredSession() {
+    const storage = getStorage();
+
+    if (!storage) return;
+
+    try {
+        Object.values(STORAGE_KEYS).forEach(key => {
+            storage.removeItem(key);
+        });
+    } catch (error) {
+        console.warn("Unable to clear stored session:", error);
+    }
+}
+
+function persistSession() {
+    saveSession();
+}
+
+// Restore the short-lived access token when a new page loads.
+loadSession();
+
+/* =========================================================
+   API URL
+========================================================= */
 
 function getApiUrl(path) {
     const base = String(API_BASE_URL || "").replace(/\/+$/, "");
@@ -23,8 +118,8 @@ function getApiUrl(path) {
         ? path
         : `/${path}`;
 
-    // Prevent duplicate /api/v1 when the base URL already contains it.
-    const cleanPath = prefix &&
+    const cleanPath =
+        prefix &&
         base.endsWith(prefix) &&
         normalizedPath.startsWith(`${prefix}/`)
             ? normalizedPath.slice(prefix.length)
@@ -32,6 +127,10 @@ function getApiUrl(path) {
 
     return `${base}${cleanPath}`;
 }
+
+/* =========================================================
+   RESPONSE HANDLING
+========================================================= */
 
 async function parseResponse(response) {
     const text = await response.text();
@@ -42,22 +141,34 @@ async function parseResponse(response) {
         try {
             result = JSON.parse(text);
         } catch {
-            throw new Error(
-                `Backend returned an invalid response (HTTP ${response.status}).`
+            const error = new Error(
+                `Invalid backend response (HTTP ${response.status}).`
             );
+
+            error.status = response.status;
+            throw error;
         }
     }
 
     if (!response.ok || result.success === false) {
-        throw new Error(
+        const error = new Error(
             result.error?.message ||
             result.message ||
             `Backend request failed (HTTP ${response.status}).`
         );
+
+        error.status = response.status;
+        error.code = result.error?.code || "REQUEST_FAILED";
+
+        throw error;
     }
 
     return result;
 }
+
+/* =========================================================
+   API REQUEST
+========================================================= */
 
 async function apiRequest(path, options = {}) {
     const url = getApiUrl(path);
@@ -75,28 +186,22 @@ async function apiRequest(path, options = {}) {
         headers.Authorization = `Bearer ${accessToken}`;
     }
 
-    const requestOptions = {
-        method: options.method || "GET",
-        credentials: "include",
-        headers,
-        ...(options.body !== undefined
-            ? { body: JSON.stringify(options.body) }
-            : {})
-    };
-
     let response;
 
     try {
-        response = await fetch(url, requestOptions);
-    } catch (error) {
-        console.error("Backend connection failed:", {
-            url,
-            method: requestOptions.method,
-            error
+        response = await fetch(url, {
+            method: options.method || "GET",
+            credentials: "include",
+            headers,
+            ...(options.body !== undefined
+                ? { body: JSON.stringify(options.body) }
+                : {})
         });
+    } catch (error) {
+        console.error("Backend connection failed:", error);
 
         throw new Error(
-            "Unable to connect to the backend. Check the backend URL, internet connection and browser network permissions."
+            "Unable to connect to the backend. Check your internet connection."
         );
     }
 
@@ -114,16 +219,49 @@ function extractData(response) {
     return response?.data || {};
 }
 
+/* =========================================================
+   ADMIN ROLE VALIDATION
+========================================================= */
+
 function isAuthorizedRole(role) {
     return ADMIN_ROLES.includes(
         String(role || "").toLowerCase()
     );
 }
 
+/* =========================================================
+   ACCESS TOKEN MANAGEMENT
+========================================================= */
+
 export function setAccessToken(token) {
-    accessToken = typeof token === "string" && token.trim()
-        ? token.trim()
-        : null;
+    accessToken =
+        typeof token === "string" && token.trim()
+            ? token.trim()
+            : null;
+
+    if (accessToken) {
+        const storage = getStorage();
+
+        try {
+            storage?.setItem(
+                STORAGE_KEYS.accessToken,
+                accessToken
+            );
+
+            storage?.setItem(
+                STORAGE_KEYS.sessionActive,
+                "true"
+            );
+        } catch (error) {
+            console.warn("Unable to save access token:", error);
+        }
+    } else {
+        const storage = getStorage();
+
+        try {
+            storage?.removeItem(STORAGE_KEYS.accessToken);
+        } catch {}
+    }
 }
 
 export function getAccessToken() {
@@ -145,11 +283,12 @@ export function hasAdminAccess() {
     );
 }
 
-/**
- * Refresh the access token using the HttpOnly refresh cookie.
- * Refresh tokens are never stored in localStorage.
- */
+/* =========================================================
+   REFRESH ACCESS TOKEN
+========================================================= */
+
 export async function refreshAccessToken() {
+    // Prevent duplicate refresh requests on the same page.
     if (refreshPromise) {
         return refreshPromise;
     }
@@ -174,11 +313,16 @@ export async function refreshAccessToken() {
             setAccessToken(data.accessToken);
 
             return data.accessToken;
+
         } catch (error) {
-            setAccessToken(null);
-            currentUser = null;
+
+            // Clear the session only when authentication is rejected.
+            if ([400, 401, 403].includes(error.status)) {
+                clearSession();
+            }
 
             throw error;
+
         } finally {
             refreshPromise = null;
         }
@@ -187,13 +331,17 @@ export async function refreshAccessToken() {
     return refreshPromise;
 }
 
-/**
- * Administrator login.
- */
+/* =========================================================
+   ADMIN LOGIN
+========================================================= */
+
 export async function login(email, password) {
     if (!email || !password) {
         throw new Error("Email and password are required.");
     }
+
+    // Remove any previous administrator session.
+    clearSession();
 
     const response = await authRequest(
         `${AUTH_ENDPOINT}/login`,
@@ -216,6 +364,7 @@ export async function login(email, password) {
     }
 
     if (!isAuthorizedRole(user.role)) {
+
         try {
             await authRequest(
                 `${AUTH_ENDPOINT}/logout`,
@@ -233,36 +382,82 @@ export async function login(email, password) {
             );
         }
 
-        setAccessToken(null);
-        currentUser = null;
+        clearSession();
 
         throw new Error(
             "This account does not have administrator access."
         );
     }
 
-    setAccessToken(data.accessToken);
+    accessToken = data.accessToken;
     currentUser = user;
+
+    persistSession();
 
     return user;
 }
 
-/**
- * Restore an existing administrator session.
- */
-export async function restoreSession() {
-    try {
-        const token = await refreshAccessToken();
+/* =========================================================
+   RESTORE ADMIN SESSION
+========================================================= */
 
-        const response = await apiRequest(
-            `${AUTH_ENDPOINT}/me`,
-            {
-                method: "GET",
-                headers: {
-                    Authorization: `Bearer ${token}`
+export async function restoreSession() {
+    const storage = getStorage();
+
+    const previousSession = storage?.getItem(
+        STORAGE_KEYS.sessionActive
+    ) === "true";
+
+    // Never refresh when no previous admin session exists.
+    if (!accessToken && !previousSession) {
+        throw new Error("No active administrator session.");
+    }
+
+    try {
+        let response;
+
+        // First try the existing access token.
+        if (accessToken) {
+            try {
+                response = await apiRequest(
+                    `${AUTH_ENDPOINT}/me`,
+                    {
+                        method: "GET"
+                    }
+                );
+            } catch (error) {
+
+                if (error.status !== 401) {
+                    throw error;
                 }
+
+                // Access token expired: refresh it once.
+                const newToken = await refreshAccessToken();
+
+                response = await apiRequest(
+                    `${AUTH_ENDPOINT}/me`,
+                    {
+                        method: "GET",
+                        headers: {
+                            Authorization: `Bearer ${newToken}`
+                        }
+                    }
+                );
             }
-        );
+        } else {
+            // Recover an existing session if its access token is missing.
+            const newToken = await refreshAccessToken();
+
+            response = await apiRequest(
+                `${AUTH_ENDPOINT}/me`,
+                {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${newToken}`
+                    }
+                }
+            );
+        }
 
         const user = extractData(response).user;
 
@@ -273,6 +468,8 @@ export async function restoreSession() {
         }
 
         if (!isAuthorizedRole(user.role)) {
+            clearSession();
+
             throw new Error(
                 "Administrator access is not permitted."
             );
@@ -280,29 +477,46 @@ export async function restoreSession() {
 
         currentUser = user;
 
+        persistSession();
+
         return user;
+
     } catch (error) {
-        setAccessToken(null);
-        currentUser = null;
+
+        if ([400, 401, 403].includes(error.status)) {
+            clearSession();
+        }
 
         throw error;
     }
 }
 
-/**
- * Return the current access token or refresh it.
- */
+/* =========================================================
+   ENSURE ACCESS TOKEN
+========================================================= */
+
 export async function ensureAccessToken() {
     if (accessToken) {
         return accessToken;
     }
 
+    const storage = getStorage();
+
+    const previousSession = storage?.getItem(
+        STORAGE_KEYS.sessionActive
+    ) === "true";
+
+    if (!previousSession) {
+        throw new Error("Administrator authentication is required.");
+    }
+
     return refreshAccessToken();
 }
 
-/**
- * Authenticated GET request for retrieving backend resources.
- */
+/* =========================================================
+   AUTHENTICATED API HELPERS
+========================================================= */
+
 export async function getEndpoint(path) {
     await ensureAccessToken();
 
@@ -311,9 +525,6 @@ export async function getEndpoint(path) {
     });
 }
 
-/**
- * Authenticated POST request.
- */
 export async function postEndpoint(path, body = {}) {
     await ensureAccessToken();
 
@@ -323,9 +534,6 @@ export async function postEndpoint(path, body = {}) {
     });
 }
 
-/**
- * Authenticated PUT request.
- */
 export async function putEndpoint(path, body = {}) {
     await ensureAccessToken();
 
@@ -335,9 +543,6 @@ export async function putEndpoint(path, body = {}) {
     });
 }
 
-/**
- * Authenticated PATCH request.
- */
 export async function patchEndpoint(path, body = {}) {
     await ensureAccessToken();
 
@@ -347,9 +552,6 @@ export async function patchEndpoint(path, body = {}) {
     });
 }
 
-/**
- * Authenticated DELETE request.
- */
 export async function deleteEndpoint(path) {
     await ensureAccessToken();
 
@@ -358,9 +560,10 @@ export async function deleteEndpoint(path) {
     });
 }
 
-/**
- * Logout and clear the refresh cookie through the backend.
- */
+/* =========================================================
+   LOGOUT
+========================================================= */
+
 export async function logout() {
     const token = accessToken;
 
@@ -379,18 +582,25 @@ export async function logout() {
     } catch (error) {
         console.warn("Backend logout request failed:", error);
     } finally {
-        setAccessToken(null);
-        currentUser = null;
-        refreshPromise = null;
+        clearSession();
+        window.location.replace("login.html");
     }
-
-    window.location.replace("login.html");
 }
+
+/* =========================================================
+   CLEAR SESSION
+========================================================= */
 
 export function clearSession() {
-    setAccessToken(null);
+    accessToken = null;
     currentUser = null;
+
+    clearStoredSession();
 }
+
+/* =========================================================
+   DEFAULT EXPORT
+========================================================= */
 
 export default {
     login,
