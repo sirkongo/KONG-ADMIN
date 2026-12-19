@@ -1,139 +1,71 @@
-/* =========================================================
-   SIR KONG RIDES — ADMIN BOOKINGS
-   Uses the existing HTML IDs and the backend cursor API.
-========================================================= */
 
 const $ = (id) => document.getElementById(id);
-const PAGE_SIZE = 25;
 
 function showAlert(message, type = "info") {
-    const element = $("bookingsAlert");
-    if (!element) return;
-    element.textContent = message;
-    element.dataset.type = type;
-    element.hidden = false;
-}
+    const el = $("bookingsAlert");
+    if (!el) return;
 
-function hideAlert() {
-    const element = $("bookingsAlert");
-    if (element) {
-        element.hidden = true;
-        element.textContent = "";
-    }
+    el.textContent = message;
+    el.dataset.type = type;
+    el.hidden = false;
 }
 
 function setLoading(value) {
-    const element = $("bookingsLoading");
-    if (element) element.hidden = !value;
-    ["applyBookingFilters", "resetBookingFilters"].forEach((id) => {
-        const button = $(id);
-        if (button) button.disabled = value;
-    });
-}
-
-function asDate(value) {
-    if (!value) return null;
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? null : date;
-}
-
-function formatDate(value) {
-    const date = asDate(value);
-    if (!date) return "—";
-    return new Intl.DateTimeFormat("en-UG", {
-        day: "2-digit", month: "short", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
-    }).format(date);
-}
-
-function formatMoney(minor, currency = "UGX") {
-    if (minor === null || minor === undefined || minor === "") return "—";
-    const amount = Number(minor);
-    if (!Number.isFinite(amount)) return "—";
-    try {
-        return new Intl.NumberFormat("en-UG", {
-            style: "currency", currency, maximumFractionDigits: 0
-        }).format(amount / 100);
-    } catch {
-        return `${currency} ${Math.round(amount / 100).toLocaleString("en-UG")}`;
-    }
-}
-
-function customerName(booking) {
-    const driver = booking.driverDetails || {};
-    const full = [driver.firstName, driver.lastName].filter(Boolean).join(" ");
-    return booking.customerName || booking.customer?.name || driver.fullName || full || booking.uid || "—";
-}
-
-function vehicleName(booking) {
-    const vehicle = booking.vehicleSnapshot || {};
-    return vehicle.displayName || [vehicle.brand, vehicle.model].filter(Boolean).join(" ") || booking.vehicleName || booking.vehicleId || "—";
-}
-
-function bookingAmount(booking) {
-    const price = booking.priceSnapshot || {};
-    return price.totalMinor ?? price.totalAmountMinor ?? booking.totalAmountMinor ?? null;
+    const el = $("bookingsLoading");
+    if (el) el.hidden = !value;
 }
 
 async function initializeBookings() {
     const API = window.AdminAPI;
+
     if (!API?.request) {
         showAlert("Admin API client is unavailable.", "error");
         return;
     }
 
-    let cursorStack = [];
-    let nextCursor = null;
-    const unsupportedApprovedOption = $("bookingStatusFilter")?.querySelector('option[value="approved"]');
-    if (unsupportedApprovedOption) unsupportedApprovedOption.remove();
-    let loading = false;
+    let currentPage = 1;
 
-    function buildParams(cursor = null) {
-        const params = {
-            limit: PAGE_SIZE
-        };
-        const status = $("bookingStatusFilter")?.value?.trim();
-        const search = $("bookingSearch")?.value?.trim();
-        const startDate = $("bookingStartDate")?.value;
-        const endDate = $("bookingEndDate")?.value;
-
-        if (status) params.status = status;
-        if (search) params.search = search;
-        if (startDate) params.startDate = startDate;
-        if (endDate) params.endDate = endDate;
-        if (cursor) params.cursor = cursor;
-        return params;
-    }
-
-    async function loadBookings(cursor = null) {
-        if (loading) return;
-        loading = true;
+    async function loadBookings() {
         setLoading(true);
-        hideAlert();
 
         try {
-            const result = await API.request("/admin/bookings", {
-                params: buildParams(cursor)
+            const params = new URLSearchParams({
+                page: String(currentPage),
+                limit: "25"
             });
+
+            const search = $("bookingSearch")?.value.trim();
+            const status = $("bookingStatusFilter")?.value;
+            const start = $("bookingStartDate")?.value;
+            const end = $("bookingEndDate")?.value;
+
+            if (search) params.set("search", search);
+            if (status) params.set("status", status);
+            if (start) params.set("startDate", start);
+            if (end) params.set("endDate", end);
+
+            const result = await API.request(
+                `/admin/bookings?${params.toString()}`
+            );
+
             const data = result?.data;
-            const rows = Array.isArray(data?.bookings) ? data.bookings : [];
-            nextCursor = data?.nextCursor || null;
+
+            const rows = Array.isArray(data)
+                ? data
+                : data?.items || data?.bookings || [];
+
             renderBookings(rows);
-            renderPagination();
 
             const count = $("bookingResultsCount");
-            if (count) count.textContent = `${rows.length} bookings on this page`;
+            if (count) count.textContent = `${rows.length} bookings`;
 
-            if (data?.truncated) {
-                showAlert("Some results were limited by the backend search window. Refine your filters to narrow the results.", "warning");
-            }
+            renderPagination(result?.meta || data?.meta || {});
         } catch (error) {
-            console.error("Bookings loading error:", error);
-            showAlert(error.message || "Unable to load bookings.", "error");
-            renderBookings([]);
-            renderPagination();
+            showAlert(
+                error.message || "Unable to load bookings.",
+                "error"
+            );
         } finally {
-            loading = false;
             setLoading(false);
         }
     }
@@ -141,124 +73,110 @@ async function initializeBookings() {
     function renderBookings(rows) {
         const body = $("bookingsTableBody");
         const empty = $("bookingsEmpty");
+
         if (!body) return;
+
         body.replaceChildren();
 
         if (!rows.length) {
             if (empty) empty.hidden = false;
             return;
         }
+
         if (empty) empty.hidden = true;
 
         rows.forEach((booking) => {
-            const row = document.createElement("tr");
-            const reference = booking.bookingReference || booking.reference || booking.bookingId || "—";
-            const pickup = booking.pickupAt || booking.pickup?.scheduledAt;
-            const returned = booking.returnAt || booking.return?.scheduledAt;
-            const status = booking.status || "—";
-            const cells = [
+            const tr = document.createElement("tr");
+
+            const reference =
+                booking.reference ||
+                booking.bookingReference ||
+                booking.id ||
+                booking.bookingId;
+
+            const values = [
                 reference,
-                customerName(booking),
-                vehicleName(booking),
-                formatDate(pickup),
-                formatDate(returned),
-                formatMoney(bookingAmount(booking), booking.currency || booking.priceSnapshot?.currency || "UGX"),
-                status
+                booking.customerName || booking.customer?.name || booking.customer?.fullName || "Name unavailable",
+                booking.vehicleName || booking.vehicle?.name || "—",
+                booking.pickupDate || booking.startDate || "—",
+                booking.returnDate || booking.endDate || "—",
+                booking.status || "—"
             ];
 
-            cells.forEach((value) => {
-                const cell = document.createElement("td");
-                cell.textContent = String(value ?? "—");
-                row.appendChild(cell);
+            values.forEach((value) => {
+                const td = document.createElement("td");
+                td.textContent = String(value ?? "—");
+                tr.appendChild(td);
             });
 
             const actionCell = document.createElement("td");
-            const view = document.createElement("a");
-            const id = booking.bookingId;
+            const view = document.createElement("button");
+
+            view.type = "button";
             view.textContent = "View details";
-            view.className = "btn btn-secondary";
-            view.href = id
-                ? `booking-details.html?id=${encodeURIComponent(id)}`
-                : "#";
-            if (!id) {
-                view.setAttribute("aria-disabled", "true");
-                view.addEventListener("click", (event) => {
-                    event.preventDefault();
-                    showAlert("This booking record has no bookingId.", "error");
-                });
-            }
+
+            view.addEventListener("click", () => {
+                const id = booking.id || booking.bookingId;
+
+                if (!id) {
+                    showAlert("This booking has no usable identifier.", "error");
+                    return;
+                }
+
+                window.location.href =
+                    `booking-details.html?id=${encodeURIComponent(id)}`;
+            });
+
             actionCell.appendChild(view);
-            row.appendChild(actionCell);
-            body.appendChild(row);
+            tr.appendChild(actionCell);
+            body.appendChild(tr);
         });
     }
 
-    function renderPagination() {
+    function renderPagination(meta) {
         const container = $("bookingsPagination");
         if (!container) return;
+
         container.replaceChildren();
 
-        if (cursorStack.length) {
-            const previous = document.createElement("button");
-            previous.type = "button";
-            previous.className = "btn btn-secondary";
-            previous.textContent = "Previous";
-            previous.addEventListener("click", async () => {
-                const cursor = cursorStack.pop() || null;
-                currentCursor = cursor;
-                await loadBookings(cursor);
+        const next = meta?.nextCursor;
+        const previous = meta?.previousCursor;
+
+        if (previous) {
+            const button = document.createElement("button");
+            button.textContent = "Previous";
+            button.addEventListener("click", () => {
+                currentPage = Math.max(1, currentPage - 1);
+                loadBookings();
             });
-            container.appendChild(previous);
+            container.appendChild(button);
         }
 
-        if (nextCursor) {
-            const next = document.createElement("button");
-            next.type = "button";
-            next.className = "btn btn-secondary";
-            next.textContent = "Next";
-            next.addEventListener("click", async () => {
-                cursorStack.push(currentCursor);
-                currentCursor = nextCursor;
-                await loadBookings(currentCursor);
+        if (next || currentPage > 1) {
+            const button = document.createElement("button");
+            button.textContent = "Next";
+            button.disabled = !next;
+            button.addEventListener("click", () => {
+                currentPage++;
+                loadBookings();
             });
-            container.appendChild(next);
+            container.appendChild(button);
         }
-    }
-
-    let currentCursor = null;
-
-    function resetPagination() {
-        cursorStack = [];
-        currentCursor = null;
-        nextCursor = null;
     }
 
     $("applyBookingFilters")?.addEventListener("click", () => {
-        const start = $("bookingStartDate")?.value;
-        const end = $("bookingEndDate")?.value;
-        if (start && end && start > end) {
-            showAlert("The start date cannot be later than the end date.", "warning");
-            return;
-        }
-        resetPagination();
+        currentPage = 1;
         loadBookings();
     });
 
     $("resetBookingFilters")?.addEventListener("click", () => {
-        ["bookingSearch", "bookingStatusFilter", "bookingStartDate", "bookingEndDate"].forEach((id) => {
+        ["bookingSearch", "bookingStatusFilter",
+            "bookingStartDate", "bookingEndDate"].forEach((id) => {
             if ($(id)) $(id).value = "";
         });
-        resetPagination();
-        loadBookings();
-    });
 
-    // Search with Enter; keep the existing Apply Filters button too.
-    $("bookingSearch")?.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            resetPagination();
-            loadBookings();
-        }
+        currentPage = 1;
+        loadBookings();
     });
 
     await loadBookings();
